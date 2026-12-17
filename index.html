@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f5132">
-<title>APP COCHO CENTRAL V7.7.0 SUPABASE</title>
-<link rel="manifest" href="./manifest.json?v=7.7.0">
+<title>APP COCHO CENTRAL V7.8.0 SUPABASE</title>
+<link rel="manifest" href="./manifest.json?v=7.8.0">
 <script src="./vendor/supabase-2.89.0.js"></script>
 <style>
 :root{--g:#0f5132;--g2:#198754;--bg:#eef6ef;--card:#fff;--line:#cfe3d2;--ink:#10291c;--r:#dc3545;--b:#0d6efd;--am:#ffc107;--muted:#607060}
@@ -57,6 +57,15 @@ body{font-family:system-ui,sans-serif;background:#f3f6f3}
 #acesso input,#acesso button{min-height:48px;font-size:16px}
 #acesso summary{margin:16px 0;cursor:pointer;color:#13513a;font-weight:650}
 @media(max-width:720px){#diaCard .dupla{grid-template-columns:1fr}#diaCard{padding:14px}}
+
+.fundoMapa{display:flex;padding:3px;background:#fff;border-radius:12px;box-shadow:0 1px 7px #001d2355}
+.fundoMapa button{background:#fff;color:#183c31;padding:0 13px;font:700 14px system-ui;min-height:42px;margin:0;border:0;border-radius:9px;cursor:pointer}
+.fundoMapa button[aria-pressed=true]{background:#10553e;color:white}
+.fundoMapa button:focus-visible{outline:3px solid #f2b23d}
+.avisoFundo{position:absolute;right:0;top:54px;background:#fff4d9;color:#603d09;width:180px;padding:8px;border-radius:8px;font:13px system-ui}
+.avisoFundo:empty{display:none}
+.leaflet-control-attribution{max-width:80%;overflow-wrap:anywhere}
+#mapaCochos,#mapaCochosIntegrado{isolation:isolate}
 </style>
 <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
 <script src="./vendor/leaflet/leaflet.js"></script>
@@ -172,10 +181,9 @@ if('serviceWorker' in navigator) navigator.serviceWorker.register('./service-wor
       Fluxo principal: veja o mapa, selecione o cocho, confira a ficha, edite/arquive/mescle e acompanhe o consumo do lote vinculado. O cocho é o ponto físico fixo; a análise gerencial é do lote.
     </div>
     <div class="grid">
-      <div class="col-3"><label>Mostrar</label><select id="cmFiltro"><option value="TODOS">Todos</option><option value="ATIVOS">Ativos</option><option value="PROVISORIOS">Provisórios</option><option value="ARQUIVADOS">Arquivados</option></select></div>
-      <div class="col-3"><label>Mapa base</label><select id="cmBase"><option value="OSM">Padrão</option><option value="SAT">Satélite</option></select></div>
-      <div class="col-3"><label>Raio alerta duplicidade (m)</label><input id="cmRaioDup" type="number" value="15"></div>
-      <div class="col-3"><label>Diagnóstico</label><select id="cmDiag"><option value="NAO">Oculto</option><option value="SIM">Mostrar</option></select></div>
+      <div class="col-4"><label>Mostrar</label><select id="cmFiltro"><option value="TODOS">Todos</option><option value="ATIVOS">Ativos</option><option value="PROVISORIOS">Provisórios</option><option value="ARQUIVADOS">Arquivados</option></select></div>
+      <div class="col-4"><label>Raio alerta duplicidade (m)</label><input id="cmRaioDup" type="number" value="15"></div>
+      <div class="col-4"><label>Diagnóstico</label><select id="cmDiag"><option value="NAO">Oculto</option><option value="SIM">Mostrar</option></select></div>
     </div>
     <button class="blue" onclick="cmCarregarTudo(this)">Carregar cochos</button>
     <button class="green" onclick="cmCentralizar()">Centralizar mapa</button>
@@ -227,7 +235,7 @@ if('serviceWorker' in navigator) navigator.serviceWorker.register('./service-wor
       <div><label>Largura da boca (m) opcional</label><input id="cm_largura" type="number" step="0.01"></div>
       <div><label>Foto URL/base64 opcional</label><input id="cm_foto"></div>
       <div class="col-12"><label>Observações</label><input id="cm_obs"></div>
-      <div class="col-12"><label>Motivo da alteração/arquivamento</label><input id="cm_motivo" value="Ajuste pela Central V7.7.0"></div>
+      <div class="col-12"><label>Motivo da alteração/arquivamento</label><input id="cm_motivo" value="Ajuste pela Central V7.8.0"></div>
     </div>
     <div class="fichaActions">
       <button class="green" onclick="cmSalvarEdicao(this)">Salvar edição</button>
@@ -261,9 +269,8 @@ if('serviceWorker' in navigator) navigator.serviceWorker.register('./service-wor
     <h2>Mapa de Cochos</h2>
     <div class="okbox">O cocho é o ponto físico fixo de coleta. Use o mapa para conferir posição, duplicidade, provisórios e vínculo com lote antes de confirmar ou mesclar.</div>
     <div class="grid">
-      <div class="col-4"><label>Mostrar</label><select id="mapFiltro"><option value="TODOS">Todos</option><option value="ATIVOS">Apenas ativos</option><option value="PROVISORIOS">Provisórios</option><option value="ARQUIVADOS">Arquivados</option></select></div>
-      <div class="col-4"><label>Raio alerta duplicidade (m)</label><input id="mapRaioDup" type="number" value="15"></div>
-      <div class="col-4"><label>Mapa base</label><select id="mapBase"><option value="OSM">Padrão</option><option value="SAT">Satélite</option></select></div>
+      <div class="col-6"><label>Mostrar</label><select id="mapFiltro"><option value="TODOS">Todos</option><option value="ATIVOS">Apenas ativos</option><option value="PROVISORIOS">Provisórios</option><option value="ARQUIVADOS">Arquivados</option></select></div>
+      <div class="col-6"><label>Raio alerta duplicidade (m)</label><input id="mapRaioDup" type="number" value="15"></div>
     </div>
     <button class="blue" onclick="carregarMapaCochos(this)">Carregar mapa de cochos</button>
     <button class="green" onclick="centralizarMapaCochos()">Centralizar</button>
@@ -290,7 +297,7 @@ if('serviceWorker' in navigator) navigator.serviceWorker.register('./service-wor
     <button class="blue" onclick="diagnosticoCochosSeguro(this)">Puxar cochos agora</button>
     <button class="green" onclick="listarDuplicadosCochos(this)">Listar duplicados</button>
     <button onclick="limparHigieneCochos()">Limpar</button>
-    <pre id="higieneOut">Sem consulta.</pre><div class="small">Na V7.7.0 a consulta roda automaticamente ao abrir a aba. Se continuar “Sem consulta”, o JS não executou.</div>
+    <pre id="higieneOut">Sem consulta.</pre><div class="small">Na V7.8.0 a consulta roda automaticamente ao abrir a aba. Se continuar “Sem consulta”, o JS não executou.</div>
   </div>
   <div class="card tablewrap">
     <h3>Grupos suspeitos</h3>
@@ -491,12 +498,12 @@ if('serviceWorker' in navigator) navigator.serviceWorker.register('./service-wor
 <div id="view-campo" class="view hidden"><div class="card"><h2>Base para App Campo V1.0</h2><p class="small">Mostra o que o App Campo deverá baixar antes do serviço para funcionar offline.</p><div class="sessionbar"><b>Propriedade ativa:</b> <span id="campoPropAtiva">-</span><br><b>Chave:</b> <span id="campoChave">-</span><br><b>Última atualização:</b> <span id="campoAtualizacao">-</span></div><div class="kpirow"><div class="kpi"><b id="bcUsuarios">0</b><br><span class="small">Usuários</span></div><div class="kpi"><b id="bcProdutos">0</b><br><span class="small">Produtos</span></div><div class="kpi"><b id="bcLotes">0</b><br><span class="small">Lotes</span></div><div class="kpi"><b id="bcCochos">0</b><br><span class="small">Cochos</span></div><div class="kpi"><b id="bcAreas">0</b><br><span class="small">Áreas</span></div><div class="kpi"><b id="bcStatus">-</b><br><span class="small">Status</span></div></div><button class="blue" onclick="montarBaseCampo(this)">Montar Base Campo</button><button onclick="baixarBaseCampo()">Baixar JSON da Base</button><button class="gray" onclick="limparBaseCampo()">Limpar Base Local</button><pre id="campoOut">Monte a base depois de ativar uma propriedade.</pre></div></div>
 
 <div id="view-diagnostico" class="view hidden"><div class="card"><h2>Diagnóstico</h2><button class="blue" onclick="testSupabase(this)">Testar conexão</button><button onclick="diagnostico()">Diagnóstico completo</button><button class="gray" onclick="downloadLocalState()">Baixar estado local</button><pre id="diagOut">Sem diagnóstico.</pre></div></div>
-<div class="footer">APP COCHO CENTRAL V7.7.0 SUPABASE — Listar Provisórios Cloud Fix • HTML single-file • GitHub Pages • Supabase</div>
+<div class="footer">APP COCHO CENTRAL V7.8.0 SUPABASE — Listar Provisórios Cloud Fix • HTML single-file • GitHub Pages • Supabase</div>
 </main>
 <script>
 (function(){
 'use strict';
-var APP_VERSION='APP COCHO CENTRAL V7.7.0 SUPABASE — BOTÕES FIX';
+var APP_VERSION='APP COCHO CENTRAL V7.8.0 SUPABASE — BOTÕES FIX';
 var DEFAULT_URL='https://wxnsyozjiosbdwxpodbf.supabase.co';
 var LS_CFG='APP_COCHO_SUPABASE_CFG_V1';
 var LS_SESSION='APP_COCHO_SUPABASE_SESSION_V1';
@@ -652,6 +659,55 @@ function carregarSelectEstoque(){
   });
 }
 function hojeISO(){return new Date().toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'});}
+// Troca somente a camada de fundo. Mantém o enquadramento e as geometrias.
+function instalarFundo(mapa){
+  const chave='COCHO_FUNDO_'+mapa.getContainer().id;
+  const fundos={
+    SAT:L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{
+      maxNativeZoom:18,maxZoom:21,attribution:'Esri World Imagery · Maxar, Earthstar Geographics e parceiros'
+    }),
+    OSM:L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
+      maxNativeZoom:19,maxZoom:21,attribution:'© OpenStreetMap contributors'
+    })
+  };
+  let atual=null, preferido='SAT';
+  try{if(localStorage.getItem(chave)==='OSM')preferido='OSM';}catch(e){}
+  const controle=L.control({position:'topright'});
+  controle.onAdd=function(){
+    const caixa=L.DomUtil.create('div','fundoMapa');
+    caixa.setAttribute('role','group');
+    caixa.setAttribute('aria-label','Imagem de fundo');
+    L.DomEvent.disableClickPropagation(caixa);
+    L.DomEvent.disableScrollPropagation(caixa);
+    const aviso=L.DomUtil.create('div','avisoFundo');
+    aviso.setAttribute('role','status');
+    const botoes={};
+    function trocar(id){
+      if(atual===id)return;
+      aviso.textContent='';
+      if(atual)mapa.removeLayer(fundos[atual]);
+      atual=id;
+      fundos[id].addTo(mapa).bringToBack();
+      Object.keys(botoes).forEach(k=>botoes[k].setAttribute('aria-pressed',String(k===id)));
+      try{localStorage.setItem(chave,id);}catch(e){}
+    }
+    for(const id of ['OSM','SAT']){
+      const b=L.DomUtil.create('button','',caixa);
+      b.type='button';
+      b.textContent=id==='SAT'?'Satélite':'Mapa';
+      b.onclick=()=>trocar(id);
+      botoes[id]=b;
+      fundos[id].on('loading',()=>{if(atual===id)aviso.textContent='';});
+      fundos[id].on('tileerror',()=>{
+        if(atual===id)aviso.textContent=id==='SAT'?'Imagem indisponível em parte da área. Tente Mapa.':'Falha ao carregar o mapa. Confira sua conexão.';
+      });
+    }
+    caixa.append(aviso);
+    trocar(preferido);
+    return caixa;
+  };
+  controle.addTo(mapa);
+}
 var mapaDia,pontosDia,consultaDia=0;
 var limitesDia,versaoLimites=0;
 async function mostrarLimitesDia(){
@@ -702,7 +758,7 @@ window.carregarDia=async function(){
     var linhas='',bounds=[];
     if(!mapaDia&&window.L){
       mapaDia=L.map('mapaDia').setView([-14,-51],4);
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(mapaDia);
+      instalarFundo(mapaDia);
       pontosDia=L.layerGroup().addTo(mapaDia);
     }
     rows.forEach(x=>{
@@ -2074,23 +2130,22 @@ window.executarMesclagemManualSegura=function(btn){
 };
 
 
-var _mapaCochos=null,_mapaMarkers=[],_mapaLayerBase=null,_mapaBounds=null;
+var _mapaCochos=null,_mapaMarkers=[],_mapaBounds=null;
 function statusClasseCocho(c){var st=String(c.status_cocho||'').toUpperCase(),tp=String(c.tipo_cocho||'').toUpperCase();if(st.indexOf('ARQUIVADO')>=0||st.indexOf('CONFIRMADO')>=0)return 'arquivado';if(tp.indexOf('PROVISORIO')>=0||st.indexOf('PROVISORIO')>=0)return 'provisorio';if(st==='ATIVO')return 'ativo';return 'alerta';}
 function corCochoMapa(c,alerta){if(alerta)return '#dc3545';var cl=statusClasseCocho(c);if(cl==='ativo')return '#198754';if(cl==='provisorio')return '#ffc107';if(cl==='arquivado')return '#6c757d';return '#0d6efd';}
 function limparMapaCochos(){if(!_mapaCochos)return;_mapaMarkers.forEach(function(m){try{_mapaCochos.removeLayer(m);}catch(e){}});_mapaMarkers=[];}
-function prepararMapaCochos(){if(!window.L){setOut('mapOut',{ok:false,erro:'LEAFLET_NAO_CARREGOU'});return false;}if(!_mapaCochos){_mapaCochos=L.map('mapaCochos',{zoomControl:true}).setView([-1.769237,-47.4373567],16);}if(_mapaLayerBase){try{_mapaCochos.removeLayer(_mapaLayerBase);}catch(e){}}var base=($('mapBase')&&$('mapBase').value)||'OSM';_mapaLayerBase=base==='SAT'?L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:20,attribution:'Esri'}):L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:20,attribution:'OSM'});_mapaLayerBase.addTo(_mapaCochos);setTimeout(function(){try{_mapaCochos.invalidateSize();}catch(e){}},300);return true;}
+function prepararMapaCochos(){if(!window.L){setOut('mapOut',{ok:false,erro:'LEAFLET_NAO_CARREGOU'});return false;}if(!_mapaCochos){_mapaCochos=L.map('mapaCochos',{zoomControl:true}).setView([-1.769237,-47.4373567],16);instalarFundo(_mapaCochos);}setTimeout(function(){try{_mapaCochos.invalidateSize();}catch(e){}},300);return true;}
 window.carregarMapaCochos=function(btn){if(!propRequired('mapOut'))return;btnLock(btn,'Carregando...');setOut('mapOut',{ok:true,fase:'CARREGANDO_MAPA_COCHOS'});try{if((!session||!session.propriedade||!session.propriedade.id)&&typeof loadSession==='function'){loadSession();}if(!session||!session.propriedade||!session.propriedade.id){setOut('mapOut',{ok:false,erro:'SEM_PROPRIEDADE_INTERNA'});btnUnlock(btn);return;}if(!prepararMapaCochos()){btnUnlock(btn);return;}var sb=getClient(),pid=session.propriedade.id;sb.from('cochos').select('*').eq('propriedade_id',pid).limit(5000).then(function(r){if(r.error)throw r.error;var rows=r.data||[],filtro=($('mapFiltro')&&$('mapFiltro').value)||'TODOS';rows=rows.filter(function(c){var cl=statusClasseCocho(c);if(filtro==='ATIVOS')return cl==='ativo';if(filtro==='PROVISORIOS')return cl==='provisorio';if(filtro==='ARQUIVADOS')return cl==='arquivado';return true;}).filter(function(c){return c.gps_lat&&c.gps_lng;});limparMapaCochos();var raio=Number(($('mapRaioDup')&&$('mapRaioDup').value)||15),alertas={};for(var i=0;i<rows.length;i++){for(var j=i+1;j<rows.length;j++){var d=distanciaMetros(rows[i].gps_lat,rows[i].gps_lng,rows[j].gps_lat,rows[j].gps_lng);if(d!==null&&d<=raio&&statusClasseCocho(rows[i])!=='arquivado'&&statusClasseCocho(rows[j])!=='arquivado'){alertas[rows[i].id]=true;alertas[rows[j].id]=true;}}}var bounds=[];rows.forEach(function(c){var lat=Number(c.gps_lat),lng=Number(c.gps_lng);if(!isFinite(lat)||!isFinite(lng))return;var alerta=!!alertas[c.id],marker=L.circleMarker([lat,lng],{radius:10,weight:2,color:'#0b2e1d',fillColor:corCochoMapa(c,alerta),fillOpacity:0.9});var nome=(c.nome_cocho||'')+' | '+(c.codigo_cocho||'');var popup='<b>'+esc(nome)+'</b><br>Tipo: '+esc(c.tipo_cocho||'')+'<br>Status: '+esc(c.status_cocho||'')+'<br>GPS: '+esc(c.gps_lat)+', '+esc(c.gps_lng)+'<br>Raio: '+esc(c.raio_aceito_m||'')+' m<br><div class="mapActions"><button onclick="selecionarPrincipalManual(&quot;'+esc(c.id)+'&quot;)">Usar como principal</button><button onclick="adicionarDuplicadoManual(&quot;'+esc(c.id)+'&quot;)">Marcar duplicado</button></div>';marker.bindPopup(popup);marker.addTo(_mapaCochos);_mapaMarkers.push(marker);bounds.push([lat,lng]);if(c.raio_aceito_m&&Number(c.raio_aceito_m)>0){var circ=L.circle([lat,lng],{radius:Number(c.raio_aceito_m),color:corCochoMapa(c,alerta),weight:1,fillOpacity:0.05});circ.addTo(_mapaCochos);_mapaMarkers.push(circ);}});if(bounds.length){_mapaBounds=L.latLngBounds(bounds);_mapaCochos.fitBounds(_mapaBounds,{padding:[30,30]});}renderDetalhesMapaCochos(rows,alertas,raio);setOut('mapOut',{ok:true,total_cochos_mapa:rows.length,alertas_duplicidade:Object.keys(alertas).length,raio_alerta_m:raio});}).catch(function(e){setOut('mapOut',{ok:false,erro:String(e.message||e),fase:'ERRO_MAPA_COCHOS'});}).finally(function(){btnUnlock(btn);});}catch(e){setOut('mapOut',{ok:false,erro:String(e.message||e),fase:'ERRO_GERAL_MAPA'});btnUnlock(btn);}};
 window.centralizarMapaCochos=function(){if(_mapaCochos&&_mapaBounds){_mapaCochos.fitBounds(_mapaBounds,{padding:[30,30]});setTimeout(function(){_mapaCochos.invalidateSize();},200);}};
 function renderDetalhesMapaCochos(rows,alertas,raio){var h='<table><tr><th>Cocho</th><th>Status</th><th>GPS</th><th>Alerta</th></tr>';rows.forEach(function(c){h+='<tr><td>'+esc((c.nome_cocho||'')+' | '+(c.codigo_cocho||''))+'<br><span class="small">'+esc(c.id)+'</span></td><td>'+esc(c.status_cocho||'')+'</td><td>'+esc(c.gps_lat)+', '+esc(c.gps_lng)+'</td><td>'+(alertas[c.id]?'POSSÍVEL DUPLICADO até '+raio+' m':'-')+'</td></tr>';});setHTML('mapDetalhes',h+'</table>');}
 
 
-var _cmMap=null,_cmLayer=null,_cmMarkers=[],_cmBounds=null,_cmData=[],_cmSelecionado=null,_cmLotes=[];
+var _cmMap=null,_cmMarkers=[],_cmBounds=null,_cmData=[],_cmSelecionado=null,_cmLotes=[];
 function cmClass(c){var st=String(c.status_cocho||'').toUpperCase(),tp=String(c.tipo_cocho||'').toUpperCase();if(st.indexOf('ARQUIVADO')>=0||st.indexOf('CONFIRMADO')>=0)return 'arquivado';if(tp.indexOf('PROVISORIO')>=0||st.indexOf('PROVISORIO')>=0)return 'provisorio';if(st==='ATIVO')return 'ativo';return 'alerta';}
 function cmCor(c,alerta){if(alerta)return '#dc3545';var k=cmClass(c);if(k==='ativo')return '#198754';if(k==='provisorio')return '#ffc107';if(k==='arquivado')return '#6c757d';return '#0d6efd';}
 function cmSetDiag(id,obj){var el=$(id);if(!el)return;el.textContent=JSON.stringify(obj,null,2);var show=($('cmDiag')&&$('cmDiag').value)==='SIM';if(show){el.classList.add('open');}else{el.classList.remove('open');}}
 var painelMapas=null;
-$('cmBase').onchange=()=>cmPrepararMapa();
-function cmPrepararMapa(){if(!window.L){cmSetDiag('cmOut',{ok:false,erro:'LEAFLET_NAO_CARREGOU'});return false;}if(!_cmMap){_cmMap=L.map('mapaCochosIntegrado',{zoomControl:true}).setView([-1.769237,-47.4373567],16);}if(_cmLayer){try{_cmMap.removeLayer(_cmLayer);}catch(e){}}var base=($('cmBase')&&$('cmBase').value)||'OSM';_cmLayer=base==='SAT'?L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:20,attribution:'Esri'}):L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:20,attribution:'OSM'});_cmLayer.addTo(_cmMap);
+function cmPrepararMapa(){if(!window.L){cmSetDiag('cmOut',{ok:false,erro:'LEAFLET_NAO_CARREGOU'});return false;}if(!_cmMap){_cmMap=L.map('mapaCochosIntegrado',{zoomControl:true}).setView([-1.769237,-47.4373567],16);instalarFundo(_cmMap);}
 if(session.propriedade?.id){
   if(!painelMapas)painelMapas=MapasFazenda.criar(_cmMap,getClient(),session.propriedade.id);
   painelMapas.abrir();
@@ -2105,8 +2160,8 @@ function cmRender(){var rows=cmFiltrados();var alertas=cmAlertas(rows);cmLimparM
 function cmRenderLista(rows,alertas){var h='<table><tr><th>Ação</th><th>Cocho</th><th>Status</th><th>GPS</th><th>Alerta</th></tr>';rows.forEach(function(c){h+='<tr class="cochoListaLinha"><td><button onclick="cmSelecionar(&quot;'+esc(c.id)+'&quot;)">Selecionar</button></td><td>'+esc((c.nome_cocho||'')+' | '+(c.codigo_cocho||''))+'<br><span class="small">'+esc(c.id)+'</span></td><td>'+esc(c.status_cocho||'')+'</td><td>'+esc(c.gps_lat||'')+', '+esc(c.gps_lng||'')+'</td><td>'+(alertas[c.id]?'POSSÍVEL DUPLICADO':'-')+'</td></tr>';});setHTML('cmLista',h+'</table>');}
 function cmSelecionar(id){var c=null;_cmData.forEach(function(x){if(String(x.id)===String(id))c=x;});if(!c)return;_cmSelecionado=c;setVal('cm_nome',c.nome_cocho||'');setVal('cm_codigo',c.codigo_cocho||'');setVal('cm_tipo',c.tipo_cocho||'COCHO_SAL');setVal('cm_status',c.status_cocho||'ATIVO');setVal('cm_lote',c.lote_id||'');setVal('cm_raio',c.raio_aceito_m||50);setVal('cm_lat',c.gps_lat||'');setVal('cm_lng',c.gps_lng||'');setVal('cm_acc',c.gps_precisao_m||'');setVal('cm_comprimento',c.comprimento_m||'');setVal('cm_largura',c.largura_boca_m||'');setVal('cm_foto',c.foto_url||'');setVal('cm_obs',c.observacoes||'');setHTML('cmFichaResumo','<b>'+esc((c.nome_cocho||'')+' | '+(c.codigo_cocho||''))+'</b><br>Status: '+esc(c.status_cocho||'')+' · Tipo: '+esc(c.tipo_cocho||'')+'<br>GPS: '+esc(c.gps_lat||'')+', '+esc(c.gps_lng||''));cmSetDiag('cmFichaOut',{ok:true,selecionado:c});}
 function cmDadosFicha(){return {nome_cocho:($('cm_nome')&&$('cm_nome').value||'').trim(),codigo_cocho:($('cm_codigo')&&$('cm_codigo').value||'').trim(),tipo_cocho:($('cm_tipo')&&$('cm_tipo').value)||'COCHO_SAL',status_cocho:($('cm_status')&&$('cm_status').value)||'ATIVO',lote_id:($('cm_lote')&&$('cm_lote').value)||null,raio_aceito_m:Number(($('cm_raio')&&$('cm_raio').value)||50),comprimento_m:($('cm_comprimento')&&$('cm_comprimento').value)?Number($('cm_comprimento').value):null,largura_boca_m:($('cm_largura')&&$('cm_largura').value)?Number($('cm_largura').value):null,foto_url:($('cm_foto')&&$('cm_foto').value||'').trim(),observacoes:($('cm_obs')&&$('cm_obs').value||'').trim()};}
-function cmSalvarEdicao(btn){if(!_cmSelecionado){cmSetDiag('cmFichaOut',{ok:false,erro:'SELECIONE_COCHO'});return;}var d=cmDadosFicha();var motivo=($('cm_motivo')&&$('cm_motivo').value)||'Edição Central V7.7.0';btnLock(btn,'Salvando...');getClient().from('cochos').update(d).eq('id',_cmSelecionado.id).then(function(r){if(r.error)throw r.error;cmSetDiag('cmFichaOut',{ok:true,mensagem:'Cocho atualizado.',motivo:motivo,antes:_cmSelecionado,depois:d});cmCarregarTudo();}).catch(function(e){cmSetDiag('cmFichaOut',{ok:false,erro:String(e.message||e)});}).finally(function(){btnUnlock(btn);});}
-function cmArquivarSelecionado(btn){if(!_cmSelecionado){cmSetDiag('cmFichaOut',{ok:false,erro:'SELECIONE_COCHO'});return;}if(!confirm('Arquivar/inativar este cocho? O histórico não será apagado.'))return;btnLock(btn,'Arquivando...');getClient().from('cochos').update({status_cocho:'DUPLICADO_ARQUIVADO',observacoes:(($('cm_obs')&&$('cm_obs').value)||'')+' | Arquivado V7.7.0: '+(($('cm_motivo')&&$('cm_motivo').value)||'sem motivo')}).eq('id',_cmSelecionado.id).then(function(r){if(r.error)throw r.error;cmSetDiag('cmFichaOut',{ok:true,mensagem:'Cocho arquivado sem apagar histórico.'});cmCarregarTudo();}).catch(function(e){cmSetDiag('cmFichaOut',{ok:false,erro:String(e.message||e)});}).finally(function(){btnUnlock(btn);});}
+function cmSalvarEdicao(btn){if(!_cmSelecionado){cmSetDiag('cmFichaOut',{ok:false,erro:'SELECIONE_COCHO'});return;}var d=cmDadosFicha();var motivo=($('cm_motivo')&&$('cm_motivo').value)||'Edição Central V7.8.0';btnLock(btn,'Salvando...');getClient().from('cochos').update(d).eq('id',_cmSelecionado.id).then(function(r){if(r.error)throw r.error;cmSetDiag('cmFichaOut',{ok:true,mensagem:'Cocho atualizado.',motivo:motivo,antes:_cmSelecionado,depois:d});cmCarregarTudo();}).catch(function(e){cmSetDiag('cmFichaOut',{ok:false,erro:String(e.message||e)});}).finally(function(){btnUnlock(btn);});}
+function cmArquivarSelecionado(btn){if(!_cmSelecionado){cmSetDiag('cmFichaOut',{ok:false,erro:'SELECIONE_COCHO'});return;}if(!confirm('Arquivar/inativar este cocho? O histórico não será apagado.'))return;btnLock(btn,'Arquivando...');getClient().from('cochos').update({status_cocho:'DUPLICADO_ARQUIVADO',observacoes:(($('cm_obs')&&$('cm_obs').value)||'')+' | Arquivado V7.8.0: '+(($('cm_motivo')&&$('cm_motivo').value)||'sem motivo')}).eq('id',_cmSelecionado.id).then(function(r){if(r.error)throw r.error;cmSetDiag('cmFichaOut',{ok:true,mensagem:'Cocho arquivado sem apagar histórico.'});cmCarregarTudo();}).catch(function(e){cmSetDiag('cmFichaOut',{ok:false,erro:String(e.message||e)});}).finally(function(){btnUnlock(btn);});}
 function cmReativarSelecionado(btn){if(!_cmSelecionado){cmSetDiag('cmFichaOut',{ok:false,erro:'SELECIONE_COCHO'});return;}btnLock(btn,'Reativando...');getClient().from('cochos').update({status_cocho:'ATIVO'}).eq('id',_cmSelecionado.id).then(function(r){if(r.error)throw r.error;cmSetDiag('cmFichaOut',{ok:true,mensagem:'Cocho reativado.'});cmCarregarTudo();}).catch(function(e){cmSetDiag('cmFichaOut',{ok:false,erro:String(e.message||e)});}).finally(function(){btnUnlock(btn);});}
 function cmMarcarPrincipal(){if(!_cmSelecionado){cmSetDiag('cmFichaOut',{ok:false,erro:'SELECIONE_COCHO'});return;}setVal('mm_keep_id',_cmSelecionado.id);cmSetDiag('cmFichaOut',{ok:true,mensagem:'Marcado como principal para mesclagem.',id:_cmSelecionado.id});}
 function cmMarcarDuplicado(){if(!_cmSelecionado){cmSetDiag('cmFichaOut',{ok:false,erro:'SELECIONE_COCHO'});return;}adicionarDuplicadoManual(_cmSelecionado.id);cmSetDiag('cmFichaOut',{ok:true,mensagem:'Marcado como duplicado para mesclagem.',id:_cmSelecionado.id});}

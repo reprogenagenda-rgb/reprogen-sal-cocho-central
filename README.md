@@ -1,8 +1,8 @@
-# Cocho Central 7.7.0
+# Cocho Central 7.8.0
 
 ## Android
 
-[Baixar CochoCentral-7.7.0.apk](https://raw.githubusercontent.com/reprogenagenda-rgb/reprogen-sal-cocho-central/main/downloads/CochoCentral-7.7.0.apk) · [Ver SHA-256](downloads/CochoCentral-7.7.0.apk.sha256)
+[Baixar CochoCentral-7.8.0.apk](https://raw.githubusercontent.com/reprogenagenda-rgb/reprogen-sal-cocho-central/main/downloads/CochoCentral-7.8.0.apk) · [Ver SHA-256](downloads/CochoCentral-7.8.0.apk.sha256)
 
 Android 8 ou mais recente, com WebView atualizado. Abra o APK baixado e confirme a instalação. Entre com internet no primeiro acesso e permita a localização durante o uso. A versão Android possui armazenamento separado da versão web. Envie os lançamentos pendentes no navegador antes de mudar de versão.
 
@@ -30,3 +30,7 @@ Em Cochos / Mapa, escolha Importar mapa. Confira a prévia tracejada, dê um nom
 Use KML, KMZ, GeoJSON em graus (longitude e latitude) ou ZIP contendo Shapefile e sua projeção .prj. O arquivo de entrada pode ter até 10 MB. Cada mapa aceita até mil elementos, 75 mil vértices e 4 MB de GeoJSON convertido. Verifique a posição sobre a imagem de satélite, especialmente após converter projeções. O desenho serve para manejo e não certifica divisas.
 
 Use Ver no mapa ou marque as camadas desejadas. Para trocar um mapa, arquive a versão antiga e importe a nova. Para desfazer, marque Mostrar arquivados e restaure a versão anterior com o nome disponível. Apenas administradores da fazenda acessam os mapas. O painel diário exibe os perímetros ativos quando Mostrar limites da fazenda está marcado.
+
+## Satélite
+
+No painel diário e nos dois mapas de cochos, use Mapa ou Satélite no canto superior direito. O primeiro acesso usa Esri World Imagery. A preferência é salva por tela neste aparelho. A troca preserva o zoom, os pontos e os limites da fazenda. As imagens exigem internet e podem ser de datas diferentes.
