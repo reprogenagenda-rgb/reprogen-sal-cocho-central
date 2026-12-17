@@ -1,36 +1,15 @@
-# APP COCHO CENTRAL V7.4 — Cochos / Mapa Integrado
+# Cocho Central 7.5.0
 
-## Objetivo
-Unificar mapa, cadastro, edição, arquivamento, mesclagem e histórico do cocho em uma tela mais intuitiva.
+[Abra a Central](https://reprogenagenda-rgb.github.io/reprogen-sal-cocho-central/).
 
-## Nova aba
-Cochos / Mapa
+No primeiro acesso, abra Primeiro acesso do administrador e use o código privado da fazenda. Cadastre seu usuário e PIN. O convite vale sete dias e só funciona uma vez. Entre com a chave da fazenda, o usuário e o PIN.
 
-## Fluxo
-1. Carregar cochos.
-2. Selecionar no mapa ou na lista.
-3. Conferir ficha.
-4. Editar, arquivar, reativar, marcar principal/duplicado ou ver histórico.
-5. Mesclar sem apagar histórico.
+Em Usuários, crie contas individuais de campo. Em Cochos Provisórios, selecione um registro e confira o destino antes de confirmar. A transferência preserva as observações e os próximos envios do mesmo provisório seguem para o oficial.
 
-## Regras
-- GPS do cocho é obrigatório.
-- Foto, comprimento e largura da boca são opcionais.
-- Não há exclusão definitiva como ação principal.
-- Arquivamento preserva histórico.
-- Diagnóstico técnico fica oculto por padrão.
+## Implantação
 
-## GitHub
-Substituir:
-- index.html
-- manifest.json
-- service-worker.js
-- README.md
-- icons/icon-192.png
-- icons/icon-512.png
+As migrações em supabase/migrations são sequenciais e dependem da estrutura anterior do projeto. Os scripts em supabase/tests usam transações com rollback e exigem uma fazenda com cocho, usuário e produto ativos. Os SQL opcionais antigos não fazem parte desta atualização.
 
-Commit:
-`Adiciona Central Cocho V7.4 cochos mapa integrado`
+O acesso usa tokens de sete dias no cabeçalho x-cocho-session. O servidor guarda hashes dos tokens e dos PINs. Cinco erros consecutivos de PIN bloqueiam o usuário por 15 minutos. Administradores só gerenciam a própria fazenda. A criação de uma nova fazenda exige provisionamento separado no servidor.
 
-Abrir:
-`https://reprogenagenda-rgb.github.io/reprogen-sal-cocho-central/index.html?v=7.4-cochos-mapa-integrado`
+A Central requer conexão para consultar os dados e as imagens do mapa. O cache guarda a interface, o SDK supabase-js 2.89.0 e o Leaflet 1.9.4.

@@ -1,1 +1,1 @@
-Suba a Central V5.3.9. Abra com ?v=539. Faça Reset Local, Atualização Forçada, API x Local, GPS Local Debug e Atualizar Pontos GPS.
+Entre com a chave da fazenda, o usuário e o PIN. A conexão já está configurada. Consulte README.md para detalhes.
