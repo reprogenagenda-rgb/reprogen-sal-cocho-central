@@ -4,8 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f5132">
-<title>APP COCHO CENTRAL V7.8.0 SUPABASE</title>
-<link rel="manifest" href="./manifest.json?v=7.8.0">
+<title>Cocho Central</title>
+<link rel="icon" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<script>
+(function(){
+  const standalone=matchMedia('(display-mode: standalone)');
+  let pendente=null, instalada=false;
+  function atualizar(){
+    const btn=document.getElementById('instalarPC');
+    if(!btn)return;
+    btn.hidden=instalada||standalone.matches||!!navigator.standalone||
+      /Android|iPhone|iPad|ReprogenCocho/i.test(navigator.userAgent);
+    if(btn.hidden)document.getElementById('comoInstalar').hidden=true;
+  }
+  window.addEventListener('beforeinstallprompt',e=>{
+    if(/Android|iPhone|iPad|ReprogenCocho/i.test(navigator.userAgent))return;
+    e.preventDefault();pendente=e;atualizar();
+  });
+  window.addEventListener('appinstalled',()=>{instalada=true;pendente=null;atualizar();});
+  standalone.addEventListener?.('change',atualizar);
+  document.addEventListener('DOMContentLoaded',()=>{
+    const btn=document.getElementById('instalarPC'),ajuda=document.getElementById('comoInstalar');
+    atualizar();
+    btn.onclick=async()=>{
+      if(!pendente){ajuda.hidden=!ajuda.hidden;return;}
+      ajuda.hidden=true;
+      const convite=pendente;pendente=null;
+      try{await convite.prompt();await convite.userChoice;}catch(e){ajuda.hidden=false;}
+    };
+  });
+})();
+</script>
+<link rel="manifest" href="./manifest.json?v=desktop1">
 <script src="./vendor/supabase-2.89.0.js"></script>
 <style>
 :root{--g:#0f5132;--g2:#198754;--bg:#eef6ef;--card:#fff;--line:#cfe3d2;--ink:#10291c;--r:#dc3545;--b:#0d6efd;--am:#ffc107;--muted:#607060}
@@ -66,6 +97,9 @@ body{font-family:system-ui,sans-serif;background:#f3f6f3}
 .avisoFundo:empty{display:none}
 .leaflet-control-attribution{max-width:80%;overflow-wrap:anywhere}
 #mapaCochos,#mapaCochosIntegrado{isolation:isolate}
+#instalarPC{color:#103f33;background:#fff;border:1px solid #c8e9d2;padding:9px 14px;margin:0;font-size:14px}
+#comoInstalar{background:#eef8f1;color:#133f30;border-radius:10px;padding:12px;margin-top:8px;font-size:15px}
+@media(display-mode:standalone){#instalarPC,#comoInstalar{display:none}}
 </style>
 <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
 <script src="./vendor/leaflet/leaflet.js"></script>
@@ -91,7 +125,7 @@ if('serviceWorker' in navigator) navigator.serviceWorker.register('./service-wor
 </style>
 </head>
 <body>
-<header><div class="top"><div><h1>Cocho Central</h1><div class="sub">Abastecimentos e estoque da fazenda</div></div><div class="badges"><span id="netBadge" class="badge">Online?</span><span id="cloudBadge" class="badge warn">Supabase não testado</span><span id="sessBadge" class="badge blue">Sem propriedade ativa</span><span id="hourBadge" class="badge">Brasília</span></div></div></header>
+<header><div class="top"><div><h1>Cocho Central</h1><div class="sub">Abastecimentos e estoque da fazenda</div></div><div class="badges"><button type="button" id="instalarPC" hidden>Instalar no computador</button><span id="netBadge" class="badge">Online?</span><span id="cloudBadge" class="badge warn">Supabase não testado</span><span id="sessBadge" class="badge blue">Sem propriedade ativa</span><span id="hourBadge" class="badge">Brasília</span></div></div><div id="comoInstalar" role="status" hidden>Abra esta página no Edge ou Chrome e procure o ícone de instalação na barra de endereço. Se já instalou, procure Cocho Central no menu Iniciar.</div></header>
 <main>
 <nav>
 <button class="tab active" data-tab="painel" onclick="showTab('painel')">Painel</button><button class="tab" data-tab="config" onclick="showTab('config')">Config Supabase</button><button class="tab" data-tab="propriedades" onclick="showTab('propriedades')">Propriedades</button><button class="tab" data-tab="usuarios" onclick="showTab('usuarios')">Usuários</button><button class="tab" data-tab="produtos" onclick="showTab('produtos')">Produtos</button><button class="tab" data-tab="estoque" onclick="showTab('estoque')">Estoque</button><button class="tab" data-tab="lotes" onclick="showTab('lotes')">Lotes</button><button class="tab" data-tab="cochosmapa" onclick="showTab('cochosmapa')">Cochos / Mapa</button><button class="tab" data-tab="cochos" onclick="showTab('cochos')">Cochos GPS</button><button class="tab" data-tab="mapacochos" onclick="showTab('mapacochos')">Mapa de Cochos</button><button class="tab" data-tab="higiene" onclick="showTab('higiene')">Higienizar Cochos</button><button class="tab" data-tab="cochosprov" onclick="showTab('cochosprov')">Cochos Provisórios</button><button class="tab" data-tab="lancamentos" onclick="showTab('lancamentos')">Lançamentos</button><button class="tab" data-tab="historico" onclick="showTab('historico')">Histórico</button><button class="tab" data-tab="relatorios" onclick="showTab('relatorios')">Relatórios</button><button class="tab" data-tab="fechamento" onclick="showTab('fechamento')">Fechamento</button><button class="tab" data-tab="gerencial" onclick="showTab('gerencial')">Gerencial</button><button class="tab" data-tab="campo" onclick="showTab('campo')">Base Campo</button><button class="tab" data-tab="diagnostico" onclick="showTab('diagnostico')">Diagnóstico</button>
@@ -498,7 +532,7 @@ if('serviceWorker' in navigator) navigator.serviceWorker.register('./service-wor
 <div id="view-campo" class="view hidden"><div class="card"><h2>Base para App Campo V1.0</h2><p class="small">Mostra o que o App Campo deverá baixar antes do serviço para funcionar offline.</p><div class="sessionbar"><b>Propriedade ativa:</b> <span id="campoPropAtiva">-</span><br><b>Chave:</b> <span id="campoChave">-</span><br><b>Última atualização:</b> <span id="campoAtualizacao">-</span></div><div class="kpirow"><div class="kpi"><b id="bcUsuarios">0</b><br><span class="small">Usuários</span></div><div class="kpi"><b id="bcProdutos">0</b><br><span class="small">Produtos</span></div><div class="kpi"><b id="bcLotes">0</b><br><span class="small">Lotes</span></div><div class="kpi"><b id="bcCochos">0</b><br><span class="small">Cochos</span></div><div class="kpi"><b id="bcAreas">0</b><br><span class="small">Áreas</span></div><div class="kpi"><b id="bcStatus">-</b><br><span class="small">Status</span></div></div><button class="blue" onclick="montarBaseCampo(this)">Montar Base Campo</button><button onclick="baixarBaseCampo()">Baixar JSON da Base</button><button class="gray" onclick="limparBaseCampo()">Limpar Base Local</button><pre id="campoOut">Monte a base depois de ativar uma propriedade.</pre></div></div>
 
 <div id="view-diagnostico" class="view hidden"><div class="card"><h2>Diagnóstico</h2><button class="blue" onclick="testSupabase(this)">Testar conexão</button><button onclick="diagnostico()">Diagnóstico completo</button><button class="gray" onclick="downloadLocalState()">Baixar estado local</button><pre id="diagOut">Sem diagnóstico.</pre></div></div>
-<div class="footer">APP COCHO CENTRAL V7.8.0 SUPABASE — Listar Provisórios Cloud Fix • HTML single-file • GitHub Pages • Supabase</div>
+<div class="footer">Cocho Central 7.8.0 · Reprogen</div>
 </main>
 <script>
 (function(){

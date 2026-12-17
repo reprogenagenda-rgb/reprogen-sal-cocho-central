@@ -1,5 +1,9 @@
 # Cocho Central 7.8.0
 
+## Computador
+
+[Abrir a Central](https://reprogenagenda-rgb.github.io/reprogen-sal-cocho-central/index.html). No Edge ou Chrome, use Instalar no computador e confirme a instalação. A Central abre em janela própria e usa a mesma fazenda e login do celular. O acesso aos dados requer internet. Os novos lançamentos aparecem ao atualizar o painel.
+
 ## Android
 
 [Baixar CochoCentral-7.8.0.apk](https://raw.githubusercontent.com/reprogenagenda-rgb/reprogen-sal-cocho-central/main/downloads/CochoCentral-7.8.0.apk) · [Ver SHA-256](downloads/CochoCentral-7.8.0.apk.sha256)
