@@ -44,7 +44,7 @@ with tempfile.TemporaryDirectory() as td:
     with zipfile.ZipFile(work/'unsigned.apk','a',compression=zipfile.ZIP_DEFLATED) as z:
         z.write(work/'classes.dex','classes.dex')
         z.writestr('assets/index.html',html)
-        for path in [root/'manifest.json',root/'icons/icon-192.png',root/'icons/icon-512.png',*sorted((root/'vendor').rglob('*'))]:
+        for path in [root/'mapas.js',root/'manifest.json',root/'icons/icon-192.png',root/'icons/icon-512.png',*sorted((root/'vendor').rglob('*'))]:
             if path.is_file():z.write(path,'assets/'+path.relative_to(root).as_posix())
     run(tools/'zipalign.exe','-f','4',work/'unsigned.apk',work/'aligned.apk')
     run('java','-jar',tools/'lib/apksigner.jar','sign','--ks',os.environ['COCHO_STORE'],
