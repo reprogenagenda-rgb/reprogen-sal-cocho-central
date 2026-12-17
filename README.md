@@ -1,5 +1,13 @@
 # Cocho Central 7.6.0
 
+## Android
+
+[Baixar CochoCentral-7.6.0.apk](https://raw.githubusercontent.com/reprogenagenda-rgb/reprogen-sal-cocho-central/main/downloads/CochoCentral-7.6.0.apk) · [Ver SHA-256](downloads/CochoCentral-7.6.0.apk.sha256)
+
+Android 8 ou mais recente, com WebView atualizado. Abra o APK baixado e confirme a instalação. Entre com internet no primeiro acesso e permita a localização durante o uso. A versão Android possui armazenamento separado da versão web. Envie os lançamentos pendentes no navegador antes de mudar de versão.
+
+Para recompilar no Windows, use JDK 21 no PATH e Python 3. Defina BUILD_TOOLS com o diretório do Android Build Tools 35, ANDROID_JAR com o caminho de platforms/android-35/android.jar, COCHO_STORE com o caminho do PKCS12 (alias cocho) e COCHO_PASSWORD com o caminho de um arquivo de senha privado. Execute python android/build.py. Mantenha a chave fora do repositório e incremente versionCode antes de distribuir uma atualização.
+
 [Abra a Central](https://reprogenagenda-rgb.github.io/reprogen-sal-cocho-central/).
 
 No primeiro acesso, abra Primeiro acesso do administrador e use o código privado da fazenda. Cadastre seu usuário e PIN. O convite vale sete dias e só funciona uma vez. Entre com a chave da fazenda, o usuário e o PIN.
