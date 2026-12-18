@@ -1,0 +1,37 @@
+begin;
+do $$
+declare s text:=gen_random_uuid()::text; a jsonb; c jsonb; x jsonb; f uuid; u uuid; k text; entrada jsonb; p text:=floor(random()*900000+100000)::text;
+begin
+ insert into cocho_privado.rg_conta(login,segredo) values('teste',extensions.digest(s,'sha256'));
+ set local role anon;
+ begin perform public.cocho_reprogen('{"acao":"resumo"}');raise exception 'livre';exception when raise_exception then if sqlerrm<>'RG_NEGADO' then raise;end if;end;
+ a:=public.cocho_reprogen(jsonb_build_object('acao','entrar','login','teste','senha',s));
+ c:=public.cocho_reprogen(a||'{"acao":"convite"}');
+ perform public.cocho_reprogen(a||c||'{"acao":"cancelar"}');
+ if public.cocho_nova_fazenda(c||jsonb_build_object('fazenda','Teste','nome','Admin','login','dono','pin',p)) is not null then raise exception 'cancelar';end if;
+ c:=public.cocho_reprogen(a||'{"acao":"convite"}');
+ k:=public.cocho_nova_fazenda(c||jsonb_build_object('fazenda','Teste','nome','Admin','login','dono','pin',p));
+ entrada:=public.cocho_login(k,'dono',p,true);
+ f:=(entrada->'propriedade'->>'id')::uuid;
+ begin perform public.cocho_reprogen(entrada||'{"acao":"resumo"}');raise exception 'dono';exception when raise_exception then if sqlerrm<>'RG_NEGADO' then raise;end if;end;
+ x:=public.cocho_reprogen(a||'{"acao":"resumo"}');
+ if not (x->'fazendas' @> jsonb_build_array(jsonb_build_object('id',f))) then raise exception 'resumo';end if;
+ a:=a||jsonb_build_object('fazenda',f);
+ perform public.cocho_reprogen(a||jsonb_build_object('acao','funcionario','usuario','vaqueiro','nome','Rota','pin',p));
+ x:=public.cocho_reprogen(a||'{"acao":"detalhes"}');
+ if jsonb_array_length(x->'equipe')<>2 then raise exception 'equipe';end if;
+ entrada:=public.cocho_login(k,'vaqueiro',p,false);
+ u:=(entrada->'usuario'->>'id')::uuid;
+ perform set_config('request.headers',jsonb_build_object('x-cocho-session',entrada->>'token')::text,true);
+ if not exists(select from cocho_privado.ator()) then raise exception 'sem login';end if;
+ a:=a||jsonb_build_object('alvo',u);
+ perform public.cocho_reprogen(a||'{"acao":"bloquear"}');
+ if exists(select from cocho_privado.ator()) or public.cocho_login(k,'vaqueiro',p,false) is not null then raise exception 'bloqueio';end if;
+ perform public.cocho_reprogen(a||'{"acao":"liberar"}');
+ if public.cocho_login(k,'vaqueiro',p,false) is null then raise exception 'reativação';end if;
+ perform public.cocho_reprogen(a||'{"acao":"sair"}');
+ begin perform public.cocho_reprogen(a||'{"acao":"resumo"}');raise exception 'sair';exception when raise_exception then if sqlerrm<>'RG_NEGADO' then raise;end if;end;
+ reset role;
+end $$;
+select 'ok' teste;
+rollback;
