@@ -9,6 +9,7 @@ import java.io.ByteArrayInputStream;
 
 public final class PainelActivity extends Activity {
     private WebView web;
+    private Biometria biometria;
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         web = new WebView(this);
@@ -27,6 +28,10 @@ public final class PainelActivity extends Activity {
         settings.setAllowContentAccess(false);
         settings.setGeolocationEnabled(false);
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        if(android.os.Build.VERSION.SDK_INT>=28){
+            biometria=new Biometria(this,web);
+            web.addJavascriptInterface(biometria,"PainelSeguro");
+        }
         web.setWebChromeClient(new WebChromeClient());
         web.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
@@ -52,6 +57,7 @@ public final class PainelActivity extends Activity {
         web.loadUrl("https://appassets.androidplatform.net/index.html");
     }
     @Override protected void onDestroy() {
+        if(biometria!=null)biometria.cancelar();
         web.destroy();
         super.onDestroy();
     }

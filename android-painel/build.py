@@ -22,14 +22,14 @@ with tempfile.TemporaryDirectory() as td:
     run(tools/'aapt2.exe','link','-I',android,'--manifest',root/'android-painel/AndroidManifest.xml',
         '-o',work/'unsigned.apk',work/'res.zip')
     run('javac','-encoding','UTF-8','-source','8','-target','8','-Xlint:-options','-bootclasspath',str(android)+os.pathsep+str(tools/'core-lambda-stubs.jar'),
-        '-d',work/'classes',root/'android-painel/PainelActivity.java')
+        '-d',work/'classes',root/'android-painel/PainelActivity.java',root/'android-painel/Biometria.java')
     run('java','-cp',tools/'lib/d8.jar','com.android.tools.r8.D8','--release','--min-api','26',
         '--lib',android,'--output',work,*sorted((work/'classes').rglob('*.class')))
     html = (root/'painel/index.html').read_text(encoding='utf8')
     html = re.sub(r'<details id="instalar".*?</details>', '', html, flags=re.S)
     html = re.sub(r'<link [^>]+>', '', html)
     html = re.sub(r'<script src="./instalar[^"]*"></script>', '', html)
-    html = html.replace('../reprogen.js', './reprogen.js')
+    html = html.replace('../reprogen.js?v=110', './reprogen.js')
     assert 'Central Cocho' not in html and 'instalar.js' not in html and 'Painel Reprogen' in html
     with zipfile.ZipFile(work/'unsigned.apk','a',compression=zipfile.ZIP_DEFLATED) as z:
         z.write(work/'classes.dex','classes.dex')

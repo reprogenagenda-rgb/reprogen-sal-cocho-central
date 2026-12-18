@@ -1,4 +1,4 @@
-# Cocho Central 7.9.0
+# Cocho Central 8.0.0
 
 ## Computador
 
@@ -6,7 +6,7 @@
 
 ## Android
 
-[Baixar CochoCentral-7.8.0.apk](https://raw.githubusercontent.com/reprogenagenda-rgb/reprogen-sal-cocho-central/main/downloads/CochoCentral-7.8.0.apk) · [Ver SHA-256](downloads/CochoCentral-7.8.0.apk.sha256)
+[Baixar CochoCentral-8.0.0.apk](https://raw.githubusercontent.com/reprogenagenda-rgb/reprogen-sal-cocho-central/main/downloads/CochoCentral-8.0.0.apk) · [Ver SHA-256](downloads/CochoCentral-8.0.0.apk.sha256)
 
 Android 8 ou mais recente, com WebView atualizado. Abra o APK baixado e confirme a instalação. Entre com internet no primeiro acesso e permita a localização durante o uso. A versão Android possui armazenamento separado da versão web. Envie os lançamentos pendentes no navegador antes de mudar de versão.
 
@@ -50,3 +50,13 @@ Aplique a migração 20261217040000_cadastro_propriedade.sql antes de publicar e
 Na tela de entrada, abra **Cadastrar nova fazenda**. Cada convite privado é válido para uma fazenda e expira em 14 dias. Informe os nomes da fazenda e do administrador, um usuário e um PIN de 6 a 12 números. Guarde a chave e entre. Em Propriedades, complete os dados. Em Usuários, crie um FUNCIONARIO_CAMPO ativo com PIN próprio. Cadastre produtos, saldo inicial, cochos e lotes. No Campo, use a chave da nova fazenda, o login do funcionário e seu PIN com internet no primeiro acesso.
 
 A migração 20261217150000_nova_fazenda.sql complementa a anterior com convites, proteção de leitura e conferência da versão ao salvar. Execute os testes em ambiente isolado.
+
+## Busca do CAR
+
+Em Cochos / Mapa, abra Buscar CAR por localização. Confira a UF da fazenda, escolha o raio e use o GPS ou toque no mapa. A consulta requer internet e uma sessão administrativa da fazenda. O SICAR recebe uma janela de coordenadas e a UF. Os resultados podem incluir imóveis vizinhos, sobreposições e cadastros inativos. Confira a situação e o recibo antes de usar Preparar importação e Salvar na fazenda. A consulta tem limite de 60 resultados por área e pode ser reduzida pelo tamanho do mapa. Em caso de indisponibilidade, importe o arquivo do imóvel. O perímetro salvo é uma cópia da data da consulta. Não altera o número do CAR na ficha.
+
+## Painel Reprogen 1.1.0
+
+[Baixar APK do Painel](https://raw.githubusercontent.com/reprogenagenda-rgb/reprogen-sal-cocho-central/main/downloads/PainelReprogen-1.1.0.apk) · [Abrir painel no navegador](https://reprogenagenda-rgb.github.io/reprogen-sal-cocho-central/painel/index.html?v=110)
+
+Marque Ativar biometria neste aparelho e entre com a senha da Reprogen. Autorize no aparelho pessoal. Na próxima entrada use Entrar com biometria. Para remover a proteção local saia da conta e selecione Desativar neste aparelho. Para trocar a senha, remova e configure outra vez. No Android 9 ou superior é necessário ter uma biometria forte cadastrada e compatível com Android Keystore. No navegador é necessário suporte a WebAuthn PRF e verificação do usuário. O sistema pode permitir usar o PIN de desbloqueio. A credencial do painel fica cifrada no aparelho e a conta continua sendo validada online. A remoção local no navegador não apaga a chave de acesso do gerenciador do sistema.

@@ -143,7 +143,132 @@ window.MapasFazenda = (function(){
       arquivo.value='';rascunho=null;desenhar();$('mfRevisao').hidden=true;
     }
     function botao(texto,fn){const b=document.createElement('button');b.textContent=texto;b.onclick=fn;return b;}
+    // Busca voluntária. Nenhuma localização é enviada ao abrir a tela.
+    let ponto=null, pesquisa=0, marcando=false, locais=[], grupo=L.layerGroup().addTo(mapa);
+    const carMsg=s=>$('carMsg').textContent=s;
+    const noMapa=()=>mapa.getContainer().scrollIntoView({block:'center',behavior:'smooth'});
+    function pararMarcacao(){
+      mapa.off('click',escolher);marcando=false;mapa.getContainer().style.cursor='';
+      $('carPick').textContent='Marcar no mapa';
+    }
+    function escolher(e){pararMarcacao();buscar(e.latlng);}
+    function cadastrado(cod){
+      return rows.some(r=>r.status_area==='ATIVA'&&r.geojson.features.some(g=>g.properties?.sicar===cod));
+    }
+    function dist(g,p){
+      // Teste par/ímpar nos anéis e distância ao segmento mais próximo, em metros locais.
+      let min=Infinity;
+      const pontos=([x,y])=>[(x-p.lng)*111000*Math.cos(p.lat*Math.PI/180),(y-p.lat)*111000];
+      function anel(a){
+        let dentro=false,[x,y]=pontos(a[0]);
+        for(let i=1;i<a.length;i++){
+          const [u,v]=pontos(a[i]),dx=u-x,dy=v-y;
+          if((y>0)!==(v>0)&&x-y*dx/dy>0)dentro=!dentro;
+          const t=Math.min(1,Math.max(0,-(x*dx+y*dy)/(dx*dx+dy*dy||1)));
+          min=Math.min(min,Math.hypot(x+t*dx,y+t*dy));x=u;y=v;
+        }
+        return dentro;
+      }
+      for(const poly of g.type==='Polygon'?[g.coordinates]:g.coordinates){
+        const rings=poly.map(anel);
+        if(rings[0]&&!rings.slice(1).some(Boolean))return 0;
+      }
+      return min<0.01?0:min;
+    }
+    function exibirCAR(){
+      if(!$('carBox'))return;
+      grupo.clearLayers();$('carLista').replaceChildren();if(!ponto)return;
+      const qt=locais.filter(r=>r.d===0).length;
+      for(const r of locais){
+        const salvo=cadastrado(r.cod);
+        const cor=salvo?'#8436bd':r.d?'#1666be':qt>1?'#d16600':'#00824b';
+        const area=L.geoJSON(r.geo,{style:{color:cor,weight:3,fillOpacity:.12}}).addTo(grupo);
+        const el=document.createElement('div'),desc=document.createElement('div');
+        el.style.cssText='border-left:5px solid '+cor+';padding:10px;margin:6px 0;background:white;overflow-wrap:anywhere';
+        desc.textContent=(salvo?'Já adicionado · ':'')+(r.d?'Vizinho a ≈ '+Math.round(r.d)+' m':'Contém o ponto')+' · '+r.cod+' · '+r.info;
+        const ver=()=>{enquadrar(area);noMapa()};
+        el.append(desc,botao('Ver limite',ver));
+        area.on('click',()=>{if(!marcando){el.scrollIntoView({block:'center'});el.style.background='#fff2ce';setTimeout(()=>el.style.background='white',2200)}});
+        if(!salvo)el.append(botao('Preparar importação',()=>{
+          if(ocupado)return;
+          if(rascunho&&!confirm('Substituir a prévia ainda não salva?'))return;
+          limpar();rascunho={geojson:r.geo};tipo.value='PERIMETRO';nome.value='CAR '+r.cod;
+          $('mfRevisao').hidden=false;desenhar();avisar('Confira o limite tracejado. Use Salvar na fazenda para adicionar este CAR.');
+          $('mfRevisao').scrollIntoView({block:'center'});
+        }));
+        $('carLista').append(el);
+      }
+      L.circleMarker(ponto,{radius:7,weight:3,color:'white',fillColor:'#183331',fillOpacity:1,interactive:false}).addTo(grupo);
+    }
+    function resetBusca(){
+      pesquisa++;pararMarcacao();locais=[];ponto=null;exibirCAR();carMsg('');$('carRepeat').hidden=true;
+    }
+    function estado(){
+      if(!$('carUF').value){carMsg('Selecione a UF da fazenda.');$('carUF').focus();return false}
+      return true;
+    }
+    async function buscar(p){
+      if(!estado())return;
+      resetBusca();ponto={lat:p.lat,lng:p.lng};
+      const id=pesquisa,metros=Number($('carRaio').value),uf=$('carUF').value;
+      mapa.setView(ponto,metros===100?17:metros===500?15:13);
+      exibirCAR();carMsg('Consultando imóveis do SICAR em '+uf+'…');$('carRepeat').hidden=false;
+      try{
+        const res=await sb.functions.invoke('cocho-car',{body:{...ponto,uf,metros},signal:AbortSignal.timeout(22000)});
+        const j=res.data||await res.error?.context?.json?.()||{};
+        if(id!==pesquisa)return;
+        if(res.error||!Array.isArray(j.features))throw Error(j.erro);
+        const vistos=new Set();let ignorados=0;
+        for(const f of j.features){
+          try{
+            const a=f.properties,cod=String(a.cod_imovel||'').toUpperCase();
+            if(!cod.startsWith(uf+'-')||vistos.has(cod))continue;
+            const geo=normalizar(f).geojson;
+            const d=dist(geo.features[0].geometry,ponto);if(d>metros)continue;
+            geo.features[0].properties={sicar:cod,fonte:'SICAR',consulta:new Date().toISOString(),status:a.status_imovel};
+            const status=({AT:'Ativo',PE:'Pendente',CA:'Cancelado',SU:'Suspenso'})[a.status_imovel]||a.status_imovel||'Sem situação';
+            const info=[a.municipio,a.area!=null?Number(a.area).toLocaleString('pt-BR',{maximumFractionDigits:2})+' ha':'',status].filter(Boolean).join(' · ');
+            locais.push({cod,d,geo,info});vistos.add(cod);
+          }catch{ignorados++}
+        }
+        locais.sort((a,b)=>a.d-b.d);exibirCAR();
+        const qt=locais.filter(x=>!x.d).length;
+        carMsg((locais.length?qt+' no ponto e '+(locais.length-qt)+' próximos. '+(qt>1?'Há sobreposição. Confira o recibo. ':''):'Nenhum CAR encontrado. Confira a UF ou aumente o raio. ')+(j.parcial||ignorados?'Consulta parcial. Tente um raio menor ou importe o arquivo.':''));
+      }catch(e){
+        if(id!==pesquisa)return;
+        carMsg(({CAR_PONTO:'Ponto inválido. Confira se está no Brasil.',CAR_SESSAO:'Entre novamente com o administrador da fazenda.',CAR_OCUPADO:'Aguarde a consulta anterior.',CAR_LIMITE:'Área muito detalhada. Reduza o raio.'})[e.message]||'Não foi possível consultar o SICAR. Confira a internet e tente de novo ou importe o arquivo.');
+      }
+    }
+    if($('carBox')){
+    $('carUF').onchange=$('carRaio').onchange=()=>{
+      pesquisa++;locais=[];exibirCAR();carMsg(ponto?'Use Buscar de novo para atualizar.':'');
+    };
+    $('carClear').onclick=resetBusca;
+    $('carRepeat').onclick=()=>ponto&&buscar(ponto);
+    $('carPick').onclick=()=>{
+      if(marcando){pararMarcacao();carMsg('');return}
+      if(!estado())return;
+      resetBusca();marcando=true;mapa.getContainer().style.cursor='crosshair';
+      carMsg('Toque no mapa dentro da fazenda.');$('carPick').textContent='Cancelar marcação';
+      mapa.once('click',escolher);noMapa();
+    };
+    $('carGPS').onclick=()=>{
+      if(!estado())return;
+      resetBusca();const id=pesquisa;
+      if(!navigator.geolocation)return carMsg('GPS indisponível. Marque no mapa.');
+      carMsg('Obtendo localização…');
+      navigator.geolocation.getCurrentPosition(pos=>{if(id===pesquisa)buscar({lat:pos.coords.latitude,lng:pos.coords.longitude})},
+        ()=>{if(id===pesquisa)carMsg('Não foi possível obter o GPS. Autorize a localização ou marque no mapa.')},{enableHighAccuracy:true,timeout:20000,maximumAge:0});
+    };
+    $('carBox').ontoggle=()=>{if(!$('carBox').open)pararMarcacao()};
+    sb.from('propriedades').select('estado').eq('id',fazenda).limit(1).then(r=>{
+      if(!$('carUF').value&&r.data?.[0]?.estado)$('carUF').value=r.data[0].estado.toUpperCase();
+    }).catch(()=>{});
+    }
+
+
     function render(){
+      exibirCAR();
       layers.forEach(l=>mapa.removeLayer(l));layers.clear();lista.replaceChildren();
 
       for(const r of rows){
@@ -202,6 +327,8 @@ window.MapasFazenda = (function(){
     $('mfCancelar').onclick=()=>{limpar();avisar('Prévia descartada.');};
     $('mfSalvar').onclick=async()=>{
       if(ocupado||!rascunho)return;
+      const car=rascunho.geojson.features[0]?.properties?.sicar;
+      if(car&&cadastrado(car)){avisar('Este CAR já foi adicionado à fazenda.',true);return;}
       if(!nome.value.trim()){avisar('Dê um nome ao mapa.',true);return;}
       travar(true);avisar('Salvando na fazenda…');
       try{

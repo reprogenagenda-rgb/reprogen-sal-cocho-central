@@ -77,17 +77,91 @@ function renderDetalhes(){
  if(sub==='equipe')body='<div class="tools"><h2>Equipe da fazenda</h2><div class="spacer"></div><button class="go" id="add">+ Funcionário</button></div>'+tabela(['Nome','Usuário','Perfil','Status','Acesso ao Campo'],det.equipe.map((u,i)=>[esc(u.nome),esc(u.login),esc(u.perfil.replaceAll('_',' ')),badge(u.status,u.status==='ATIVO'?'':'off'),u.perfil==='FUNCIONARIO_CAMPO'?'<button data-person="'+i+'">'+(u.status==='ATIVO'?'Bloquear':'Reativar')+'</button>':'—']));
  $('farm').innerHTML='<button id="back" class="back">← Todas as fazendas</button><h1>'+esc(f.nome)+'</h1><p class="hint">Chave da fazenda · '+esc(det.chave)+'</p><div class="stats">'+cards([['Lançado',kg(f.kg),periodo()],['Lançamentos',f.n,'No período'],['Estoque atual',kg(f.saldo),f.baixo+' para repor'],['Equipe',det.equipe.filter(u=>u.status==='ATIVO').length,'Usuários ativos']])+'</div><div class="tabs">'+tabs({registros:'Lançamentos',estoque:'Estoque',equipe:'Equipe'},sub)+'</div><div class="panel">'+body+'</div><p class="hint">Saldos e totais consultados em '+date(dados.agora)+'. Para recalcular, volte e clique em Atualizar.</p>';
 }
+// A senha só é persistida cifrada. O servidor valida a conta em cada acesso.
+const nativo=window.PainelSeguro;
+const storageBio='rg.bio.v1';
+const bytes=n=>crypto.getRandomValues(new Uint8Array(n));
+const bin=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
+const from64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+function bioAtivo(){try{return nativo?nativo.ativo():!!localStorage.getItem(storageBio)}catch{return false}}
+function estadoBio(){
+ const ok=bioAtivo();
+ $('ativarBio').hidden=ok;$('bioEntrar').hidden=$('bioRemover').hidden=!ok;
+ $('usarBio').checked=false;
+ if(!nativo&&(!window.PublicKeyCredential||!crypto.subtle)){
+   $('ativarBio').hidden=true;$('bioAjuda').textContent='Use sua senha neste navegador ou atualize o aplicativo para ativar a biometria.';
+ }
+}
+function localAndroid(d){
+ return new Promise((resolve,reject)=>{
+  window.retornoBiometria=value=>{delete window.retornoBiometria;if(value)resolve(value);else reject(Error('BIO'))};
+  nativo.usar(d);
+ });
+}
+async function chaveBio(info,prf){
+ if(!prf){
+  const cred=await navigator.credentials.get({publicKey:{challenge:bytes(32),allowCredentials:[{type:'public-key',id:from64(info.id),transports:['internal']}],userVerification:'required',timeout:90000,extensions:{prf:{eval:{first:from64(info.sal)}}}}});
+  prf=cred?.getClientExtensionResults().prf?.results?.first;
+ }
+ if(!prf)throw Error('PRF');
+ return crypto.subtle.importKey('raw',prf,'AES-GCM',false,['encrypt','decrypt']);
+}
+async function cadastrarBio(login,senha){
+ const msg=JSON.stringify({login,senha});
+ if(nativo)return localAndroid(msg);
+ const salt=bytes(32),iv=bytes(12);
+ const cred=await navigator.credentials.create({publicKey:{
+  rp:{name:'Painel Reprogen'},user:{id:bytes(32),name:login,displayName:'Reprogen • '+login},
+  challenge:bytes(32),pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],
+  authenticatorSelection:{authenticatorAttachment:'platform',residentKey:'preferred',userVerification:'required'},
+  timeout:90000,extensions:{prf:{eval:{first:salt}}}
+ }});
+ const ext=cred?.getClientExtensionResults().prf;
+ if(!ext?.enabled&&!ext?.results?.first)throw Error('PRF');
+ const info={id:bin(cred.rawId),sal:bin(salt),iv:bin(iv)};
+ const k=await chaveBio(info,ext.results?.first);
+ info.cifra=bin(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(msg)));
+ localStorage.setItem(storageBio,JSON.stringify(info));
+}
+async function recuperarBio(){
+ if(nativo)return JSON.parse(await localAndroid(''));
+ const info=JSON.parse(localStorage.getItem(storageBio));
+ const k=await chaveBio(info);
+ const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:from64(info.iv)},k,from64(info.cifra));
+ return JSON.parse(new TextDecoder().decode(data));
+}
+async function autenticar(login,senha,ativar){
+ const s=await api('entrar',{login,senha});
+ token=s.token;
+ timer=setTimeout(()=>{limpar();$('note').textContent='Sessão encerrada. Entre novamente.'},7200000);
+ if(ativar){
+  try{await cadastrarBio(login,senha);$('note').textContent='Acesso rápido ativado neste aparelho.'}
+  catch(e){$('note').textContent='A biometria não foi ativada. Confirme se seu aparelho tem biometria forte ou chave de acesso com PRF. Você entrou com a senha.'}
+ }
+ estadoBio();
+ $('login').hidden=true;$('logout').hidden=false;
+ try{await resumo()}catch(err){limpar();throw err}
+}
 $('auth').onsubmit=e=>{
  e.preventDefault();
  run(async()=>{
   const senha=$('pass').value;$('pass').value='';
-  const s=await api('entrar',{login:$('user').value.trim(),senha});
-  token=s.token;
-  timer=setTimeout(()=>{limpar();$('note').textContent='Sessão encerrada. Entre novamente.'},7200000);
-  $('login').hidden=true;$('logout').hidden=false;
-  try{await resumo()}catch(err){limpar();throw err}
+  await autenticar($('user').value.trim(),senha,$('usarBio').checked);
  });
 };
+$('bioEntrar').onclick=()=>run(async()=>{
+ let d;
+ try{d=await recuperarBio()}catch{$('note').textContent='Biometria cancelada ou indisponível. Entre com sua senha.';return}
+ await autenticar(d.login,d.senha,false);
+});
+$('bioRemover').onclick=()=>{
+ if(!confirm('Remover o acesso rápido deste aparelho? Guarde sua senha para entrar novamente.'))return;
+ if(nativo)nativo.esquecer();else localStorage.removeItem(storageBio);
+ estadoBio();$('note').textContent='Acesso rápido removido deste aparelho.';
+};
+estadoBio();
+
+
 $('logout').onclick=()=>run(async()=>{try{await api('sair')}finally{limpar()}});
 window.addEventListener('pagehide',limpar);
 $('refresh').onclick=$('days').onchange=()=>run(resumo);
