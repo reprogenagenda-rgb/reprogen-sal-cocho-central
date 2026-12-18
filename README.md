@@ -1,4 +1,6 @@
-# Cocho Central 9.0.0
+# Cocho Central 9.1.0
+
+Nos mapas, toque em **Expandir** para ocupar a tela. Use **Voltar** ou Esc para retornar sem perder o zoom ou a posição.
 
 ## Navegação da versão 9
 
@@ -19,7 +21,7 @@ Em Mapa, use Localizar por coordenadas. Digite latitude e longitude em graus dec
 
 ## Android
 
-[Baixar CochoCentral-9.0.0.apk](https://raw.githubusercontent.com/reprogenagenda-rgb/reprogen-sal-cocho-central/main/downloads/CochoCentral-9.0.0.apk) · [Ver SHA-256](downloads/CochoCentral-9.0.0.apk.sha256)
+[Baixar CochoCentral-9.1.0.apk](https://raw.githubusercontent.com/reprogenagenda-rgb/reprogen-sal-cocho-central/main/downloads/CochoCentral-9.1.0.apk) · [Ver SHA-256](downloads/CochoCentral-9.1.0.apk.sha256)
 
 Android 8 ou mais recente, com WebView atualizado. Abra o APK baixado e confirme a instalação. Entre com internet no primeiro acesso e permita a localização durante o uso. A versão Android possui armazenamento separado da versão web. Envie os lançamentos pendentes no navegador antes de mudar de versão.
 
