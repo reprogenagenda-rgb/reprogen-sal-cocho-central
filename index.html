@@ -84,7 +84,7 @@ pre{background:#07120d;color:#d9ffe4;border-radius:12px;padding:12px;overflow:au
 .fichaActions button{padding:10px 12px;font-size:14px}
 .dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:4px;vertical-align:-2px}
 .dot.green{background:#198754}.dot.yellow{background:#ffc107}.dot.gray{background:#6c757d}.dot.red{background:#dc3545}
-.diagBox{display:none}.diagBox.open{display:block}
+.retorno:empty{display:none}
 .cochoListaLinha{cursor:pointer}
 .cochoListaLinha:hover{background:#eef6ef}
 
@@ -255,7 +255,7 @@ nav .tab.active{background:#124c3e;color:white}nav .active svg{color:#d6ef94}
 <button onclick="showTab('estoque')">Registrar entrada ou ajuste</button>
 <button onclick="showTab('produtos')">Produtos</button></section></div>
 <h3>Registros do dia</h3><div id="diaLista" class="tablewrap"></div>
-</div><div class="card"><h2>Cadastros da fazenda</h2><div class="kpirow"><div class="kpi"><b id="kProps">0</b><br><span class="small">Propriedades</span></div><div class="kpi"><b id="kUsers">0</b><br><span class="small">Usuários</span></div><div class="kpi"><b id="kProd">0</b><br><span class="small">Produtos</span></div><div class="kpi"><b id="kLotes">0</b><br><span class="small">Lotes</span></div><div class="kpi"><b id="kCochos">0</b><br><span class="small">Cochos</span></div><div class="kpi"><b id="kLanc">0</b><br><span class="small">Lançamentos</span></div></div><button class="blue" onclick="testSupabase(this)">Testar Supabase</button><button onclick="listarPropriedades(this)">Listar Propriedades</button><pre id="painelOut">Aguardando teste...</pre></div></div>
+</div><div class="card"><h2>Cadastros da fazenda</h2><div class="kpirow"><div class="kpi"><b id="kProps">0</b><br><span class="small">Propriedades</span></div><div class="kpi"><b id="kUsers">0</b><br><span class="small">Usuários</span></div><div class="kpi"><b id="kProd">0</b><br><span class="small">Produtos</span></div><div class="kpi"><b id="kLotes">0</b><br><span class="small">Lotes</span></div><div class="kpi"><b id="kCochos">0</b><br><span class="small">Cochos</span></div><div class="kpi"><b id="kLanc">0</b><br><span class="small">Lançamentos</span></div></div><button class="blue" onclick="testSupabase(this)">Testar Supabase</button><button onclick="listarPropriedades(this)">Listar Propriedades</button><div class="xyHint retorno" role="status" id="painelOut"></div></div></div>
 
 <div id="view-config" class="view hidden"><div class="card"><h2>Config Supabase</h2><div class="warnbox">Conexão configurada automaticamente. Use seu login para acessar os dados.</div><label>SUPABASE_URL</label><input readonly id="supabaseUrl" value="https://wxnsyozjiosbdwxpodbf.supabase.co"><label>SUPABASE_PUBLISHABLE_KEY</label><textarea readonly id="supabaseKey" placeholder="sb_publishable_..."></textarea><button class="blue" onclick="testSupabase(this)">Testar conexão</button><pre id="configOut">Cole a publishable key completa e teste.</pre></div></div>
 
@@ -286,15 +286,15 @@ nav .tab.active{background:#124c3e;color:white}nav .active svg{color:#d6ef94}
 <div class="col-4 pf-gpsbtn"><button type="button" class="blue" onclick="capturarGPSPropriedade(this)">Usar GPS do aparelho</button></div></div>
 <div id="pfMapa" aria-label="Mapa da sede da fazenda"></div><div class="small" id="pfMapaAviso"></div></section>
 <div class="pf-acoes"><button type="button" id="pfSalvar" disabled onclick="salvarPropriedade(this)">Salvar dados da fazenda</button><button type="button" class="gray" id="pfDesfazer" onclick="desfazerPropriedade()" disabled>Desfazer alterações</button></div>
-<details class="pf-tec"><summary>Detalhes técnicos</summary><pre id="propOut">Sem operação.</pre></details>
+<div class="xyHint retorno" role="status" id="propOut"></div>
 </div></div>
 
-<div id="view-usuarios" class="view hidden"><div class="card"><h2>Usuários da Propriedade Ativa</h2><div class="small">Propriedade ativa: <b id="u_prop_ativa">-</b></div><div class="grid"><div class="col-6"><label>Nome do usuário</label><input id="u_nome" placeholder="Nome"></div><div class="col-6"><label>Login</label><input id="u_login" placeholder="marcelo"></div><div class="col-4"><label>PIN (4 a 12 números)</label><input type="password" id="u_pin" placeholder="PIN"></div><div class="col-4"><label>Perfil</label><select id="u_perfil"><option>FUNCIONARIO_CAMPO</option><option>PROPRIETARIO</option><option>ADMIN_CONSULTORIA</option></select></div><div class="col-4"><label>Status</label><select id="u_status"><option>ATIVO</option><option>INATIVO</option></select></div></div><button onclick="criarUsuario(this)">Criar Usuário</button><button class="blue" onclick="listarUsuarios(this)">Listar Usuários</button><pre id="userOut">Sem operação.</pre></div><div class="card tablewrap"><h3>Usuários</h3><div id="userTable"></div></div></div>
+<div id="view-usuarios" class="view hidden"><div class="card"><h2>Usuários da Propriedade Ativa</h2><div class="small">Propriedade ativa: <b id="u_prop_ativa">-</b></div><div class="grid"><div class="col-6"><label>Nome do usuário</label><input id="u_nome" placeholder="Nome"></div><div class="col-6"><label>Login</label><input id="u_login" placeholder="marcelo"></div><div class="col-4"><label>PIN (4 a 12 números)</label><input type="password" id="u_pin" placeholder="PIN"></div><div class="col-4"><label>Perfil</label><select id="u_perfil"><option>FUNCIONARIO_CAMPO</option><option>PROPRIETARIO</option><option>ADMIN_CONSULTORIA</option></select></div><div class="col-4"><label>Status</label><select id="u_status"><option>ATIVO</option><option>INATIVO</option></select></div></div><button onclick="criarUsuario(this)">Criar Usuário</button><button class="blue" onclick="listarUsuarios(this)">Listar Usuários</button><div class="xyHint retorno" role="status" id="userOut"></div></div><div class="card tablewrap"><h3>Usuários</h3><div id="userTable"></div></div></div>
 
 <div id="view-produtos" class="view hidden"><div class="card"><h2>Produtos da Propriedade Ativa</h2><div class="small">Propriedade ativa: <b id="pr_prop_ativa">-</b></div><div class="grid"><div class="col-6"><label>Nome do produto</label><input id="prod_nome" placeholder="SAL MINERAL TESTE 01"></div><div class="col-6"><label>Tipo</label><select id="prod_tipo"><option>SAL_MINERAL</option><option>SUPLEMENTO</option><option>CONCENTRADO</option><option>FORRAGEM</option><option>OUTRO</option></select></div><div class="col-4"><label>Fabricante</label><input id="prod_fab" placeholder="opcional"></div><div class="col-4"><label>Unidade padrão</label><input id="prod_un" value="SACO"></div><div class="col-2"><label>Kg por unidade</label><input id="prod_kg" type="number" step="0.001" value="30"></div>
 <div class="col-2"><label>Preço/unidade R$</label><input id="prod_preco_un" type="number" step="0.01" placeholder="ex.: 135"></div>
 <div class="col-2"><label>Preço/kg R$</label><input id="prod_preco_kg" type="number" step="0.0001" placeholder="auto/opcional"></div>
-<div class="col-2"><label>Saldo mínimo kg</label><input id="prod_min" type="number" step="0.001" value="60"></div></div><button onclick="criarProduto(this)">Criar Produto</button><button class="blue" onclick="listarProdutos(this)">Listar Produtos</button><pre id="prodOut">Sem operação.</pre></div><div class="card tablewrap"><h3>Produtos</h3><div id="prodTable"></div></div></div>
+<div class="col-2"><label>Saldo mínimo kg</label><input id="prod_min" type="number" step="0.001" value="60"></div></div><button onclick="criarProduto(this)">Criar Produto</button><button class="blue" onclick="listarProdutos(this)">Listar Produtos</button><div class="xyHint retorno" role="status" id="prodOut"></div></div><div class="card tablewrap"><h3>Produtos</h3><div id="prodTable"></div></div></div>
 
 
 <div id="view-estoque" class="view hidden">
@@ -312,7 +312,7 @@ nav .tab.active{background:#124c3e;color:white}nav .active svg{color:#d6ef94}
     <button onclick="registrarEntradaEstoque(this)">Registrar Entrada/Ajuste</button>
     <button class="blue" onclick="atualizarEstoque(this)">Atualizar Estoque</button>
     <button onclick="exportarEstoqueCSV()">Exportar CSV</button>\n    <button class="gray" onclick="limparEstoqueLocal()">Limpar fallback local</button>
-    <pre id="estOut">Sem estoque.</pre>
+    <div class="xyHint retorno" role="status" id="estOut"></div>
   </div>
   <div class="card">
     <h3>Resumo Estoque</h3>
@@ -327,7 +327,7 @@ nav .tab.active{background:#124c3e;color:white}nav .active svg{color:#d6ef94}
 </div>
 
 
-<div id="view-lotes" class="view hidden"><div class="card"><h2>Lotes da Propriedade Ativa</h2><div class="small">Propriedade ativa: <b id="l_prop_ativa">-</b></div><div class="grid"><div class="col-6"><label>Nome do lote</label><input id="l_nome" placeholder="LOTE TESTE 01"></div><div class="col-3"><label>Categoria</label><select id="l_cat"><option>VACAS</option><option>NOVILHAS</option><option>BEZERROS</option><option>BEZERRAS</option><option>GARROTES</option><option>OUTRO</option></select></div><div class="col-3"><label>Quantidade de animais</label><input id="l_qtd" type="number" value="0"></div><div class="col-6"><label>Área/Pasto</label><input id="l_area" placeholder="PASTO 01"></div><div class="col-6"><label>Status</label><select id="l_status"><option>ATIVO</option><option>INATIVO</option></select></div><div class="col-12"><label>Observação</label><input id="l_obs" placeholder="opcional"></div></div><button onclick="criarLote(this)">Criar Lote</button><button class="blue" onclick="listarLotes(this)">Listar Lotes</button><pre id="loteOut">Sem operação.</pre></div><div class="card tablewrap"><h3>Lotes</h3><div id="loteTable"></div></div></div>
+<div id="view-lotes" class="view hidden"><div class="card"><h2>Lotes da Propriedade Ativa</h2><div class="small">Propriedade ativa: <b id="l_prop_ativa">-</b></div><div class="grid"><div class="col-6"><label>Nome do lote</label><input id="l_nome" placeholder="LOTE TESTE 01"></div><div class="col-3"><label>Categoria</label><select id="l_cat"><option>VACAS</option><option>NOVILHAS</option><option>BEZERROS</option><option>BEZERRAS</option><option>GARROTES</option><option>OUTRO</option></select></div><div class="col-3"><label>Quantidade de animais</label><input id="l_qtd" type="number" value="0"></div><div class="col-6"><label>Área/Pasto</label><input id="l_area" placeholder="PASTO 01"></div><div class="col-6"><label>Status</label><select id="l_status"><option>ATIVO</option><option>INATIVO</option></select></div><div class="col-12"><label>Observação</label><input id="l_obs" placeholder="opcional"></div></div><button onclick="criarLote(this)">Criar Lote</button><button class="blue" onclick="listarLotes(this)">Listar Lotes</button><div class="xyHint retorno" role="status" id="loteOut"></div></div><div class="card tablewrap"><h3>Lotes</h3><div id="loteTable"></div></div></div>
 
 
 <div id="view-cochosmapa" class="view hidden">
@@ -339,7 +339,6 @@ nav .tab.active{background:#124c3e;color:white}nav .active svg{color:#d6ef94}
     <div class="grid">
       <div class="col-4"><label>Mostrar</label><select id="cmFiltro"><option value="TODOS">Todos</option><option value="ATIVOS">Ativos</option><option value="PROVISORIOS">Provisórios</option><option value="ARQUIVADOS">Arquivados</option></select></div>
       <div class="col-4"><label>Raio alerta duplicidade (m)</label><input id="cmRaioDup" type="number" value="15"></div>
-      <div class="col-4"><label>Diagnóstico</label><select id="cmDiag"><option value="NAO">Oculto</option><option value="SIM">Mostrar</option></select></div>
     </div>
     <button class="blue" onclick="cmCarregarTudo(this)">Carregar cochos</button>
     <button class="green" onclick="cmCentralizar()">Centralizar mapa</button>
@@ -349,7 +348,7 @@ nav .tab.active{background:#124c3e;color:white}nav .active svg{color:#d6ef94}
       <span class="badgeMini"><i class="dot gray"></i>Arquivado</span>
       <span class="badgeMini"><i class="dot red"></i>Alerta</span>
     </div>
-    <pre id="cmOut" class="diagBox">Diagnóstico oculto.</pre>
+    <div class="xyHint retorno" role="status" id="cmOut"></div>
   </div>
 
   <div class="card">
@@ -411,7 +410,7 @@ nav .tab.active{background:#124c3e;color:white}nav .active svg{color:#d6ef94}
       <div><label>Largura da boca (m) opcional</label><input id="cm_largura" type="number" step="0.01"></div>
       <div><label>Foto URL/base64 opcional</label><input id="cm_foto"></div>
       <div class="col-12"><label>Observações</label><input id="cm_obs"></div>
-      <div class="col-12"><label>Motivo da alteração/arquivamento</label><input id="cm_motivo" value="Ajuste pela Central V9.1.0"></div>
+      <div class="col-12"><label>Motivo da alteração/arquivamento</label><input id="cm_motivo" value="Ajuste pela Central V9.2.0"></div>
     </div>
     <div class="fichaActions">
       <div class="xyHint" id="cmMsg" role="status"></div><button id="cmVer" class="blue">Conferir posição no mapa</button><button class="green" onclick="cmSalvarEdicao(this)">Salvar edição</button>
@@ -422,7 +421,7 @@ nav .tab.active{background:#124c3e;color:white}nav .active svg{color:#d6ef94}
       <button onclick="cmVerHistoricoCocho(this)">Ver histórico</button>
       <button onclick="cmCentralizarSelecionado()">Centralizar no mapa</button>
     </div>
-    <pre id="cmFichaOut" class="diagBox">Ficha sem diagnóstico.</pre>
+    <div class="xyHint retorno" role="status" id="cmFichaOut"></div>
   </div>
 
   <div class="card tablewrap">
@@ -436,7 +435,7 @@ nav .tab.active{background:#124c3e;color:white}nav .active svg{color:#d6ef94}
   </div>
 </div>
 
-<div id="view-cochos" class="view hidden"><div class="card"><h2>Cadastrar cocho</h2><div class="small">Propriedade ativa: <b id="c_prop_ativa">-</b></div><div class="grid"><div class="col-6"><label>Nome do cocho</label><input id="c_nome" placeholder="Ex.: Cocho do pasto norte"></div><div class="col-3"><label>Código</label><input id="c_codigo" placeholder="CCH-01"></div><div class="col-3"><label>Tipo</label><select id="c_tipo"><option>COCHO_SAL</option><option>COCHO_MINERAL</option><option>COCHO_PROTEINADO</option><option>COCHO_RACAO</option><option>BEBEDOURO</option><option>OUTRO</option></select></div><div class="col-6"><label>Lote vinculado</label><select id="c_lote"><option value="">Sem lote</option></select></div><div class="col-6"><label>Área/Pasto</label><input id="c_area" placeholder="PASTO 01"></div><div class="col-4"><label>Latitude</label><input id="c_lat" placeholder="-1.234567"></div><div class="col-4"><label>Longitude</label><input id="c_lng" placeholder="-47.123456"></div><div class="col-4"><label>Precisão GPS (m)</label><input id="c_acc" placeholder="opcional"></div><div class="col-6"><label>Responsável GPS</label><input id="c_resp" placeholder="Nome"></div><div class="col-6"><label>Status</label><select id="c_status"><option>ATIVO</option><option>INATIVO</option></select></div><div class="col-12"><label>Observação</label><input id="c_obs" placeholder="opcional"></div></div><button class="blue" onclick="capturarGPSCocho(this)">Capturar GPS atual</button><button id="cVer">Ver ponto no mapa</button><button onclick="criarCocho(this)">Criar cocho</button><div class="xyHint" id="cMsg" role="status"></div><button class="blue" onclick="listarCochos(this)">Listar Cochos</button><pre id="cochoOut">Sem operação.</pre></div><div class="card tablewrap"><h3>Cochos</h3><div id="cochoTable"></div></div></div>
+<div id="view-cochos" class="view hidden"><div class="card"><h2>Cadastrar cocho</h2><div class="small">Propriedade ativa: <b id="c_prop_ativa">-</b></div><div class="grid"><div class="col-6"><label>Nome do cocho</label><input id="c_nome" placeholder="Ex.: Cocho do pasto norte"></div><div class="col-3"><label>Código</label><input id="c_codigo" placeholder="CCH-01"></div><div class="col-3"><label>Tipo</label><select id="c_tipo"><option>COCHO_SAL</option><option>COCHO_MINERAL</option><option>COCHO_PROTEINADO</option><option>COCHO_RACAO</option><option>BEBEDOURO</option><option>OUTRO</option></select></div><div class="col-6"><label>Lote vinculado</label><select id="c_lote"><option value="">Sem lote</option></select></div><div class="col-6"><label>Área/Pasto</label><input id="c_area" placeholder="PASTO 01"></div><div class="col-4"><label>Latitude</label><input id="c_lat" placeholder="-1.234567"></div><div class="col-4"><label>Longitude</label><input id="c_lng" placeholder="-47.123456"></div><div class="col-4"><label>Precisão GPS (m)</label><input id="c_acc" placeholder="opcional"></div><div class="col-6"><label>Responsável GPS</label><input id="c_resp" placeholder="Nome"></div><div class="col-6"><label>Status</label><select id="c_status"><option>ATIVO</option><option>INATIVO</option></select></div><div class="col-12"><label>Observação</label><input id="c_obs" placeholder="opcional"></div></div><button class="blue" onclick="capturarGPSCocho(this)">Capturar GPS atual</button><button id="cVer">Ver ponto no mapa</button><button onclick="criarCocho(this)">Criar cocho</button><div class="xyHint" id="cMsg" role="status"></div><button class="blue" onclick="listarCochos(this)">Listar Cochos</button><div class="xyHint retorno" role="status" id="cochoOut"></div></div><div class="card tablewrap"><h3>Cochos</h3><div id="cochoTable"></div></div></div>
 
 
 
@@ -453,7 +452,7 @@ nav .tab.active{background:#124c3e;color:white}nav .active svg{color:#d6ef94}
     <div class="legendMap" style="margin-top:10px">
       <span><i class="dot green"></i>Ativo</span><span><i class="dot yellow"></i>Provisório</span><span><i class="dot gray"></i>Arquivado</span><span><i class="dot red"></i>Duplicidade/alerta</span>
     </div>
-    <pre id="mapOut">Mapa ainda não carregado.</pre>
+    <div class="xyHint retorno" role="status" id="mapOut"></div>
   </div>
   <div class="card"><div id="mapaCochos"></div></div>
   <div class="card tablewrap"><h3>Detalhes/alertas do mapa</h3><div id="mapDetalhes"></div></div>
@@ -473,7 +472,7 @@ nav .tab.active{background:#124c3e;color:white}nav .active svg{color:#d6ef94}
     <button class="blue" onclick="diagnosticoCochosSeguro(this)">Puxar cochos agora</button>
     <button class="green" onclick="listarDuplicadosCochos(this)">Listar duplicados</button>
     <button onclick="limparHigieneCochos()">Limpar</button>
-    <pre id="higieneOut">Sem consulta.</pre><div class="small">Na V9.1.0 a consulta roda automaticamente ao abrir a aba. Se continuar “Sem consulta”, o JS não executou.</div>
+    <div class="xyHint retorno" role="status" id="higieneOut"></div>
   </div>
   <div class="card tablewrap">
     <h3>Grupos suspeitos</h3>
@@ -490,7 +489,7 @@ nav .tab.active{background:#124c3e;color:white}nav .active svg{color:#d6ef94}
     </div>
     <button class="blue" onclick="carregarCochosMesclagemManual(this)">Carregar cochos para seleção</button>
     <button class="warn" onclick="executarMesclagemManualSegura(this)">Mesclar manualmente</button>
-    <pre id="mmOut">Aguardando seleção.</pre>
+    <div class="xyHint retorno" role="status" id="mmOut"></div>
   </div>
   <div class="card tablewrap">
     <h3>Lista para seleção manual</h3>
@@ -503,14 +502,14 @@ nav .tab.active{background:#124c3e;color:white}nav .active svg{color:#d6ef94}
       <div class="col-6"><label>Cocho principal</label><input id="h_keep_nome" readonly></div>
       <div class="col-6"><label>ID principal</label><input id="h_keep_id" readonly></div>
       <div class="col-12"><label>Duplicados que serão arquivados</label><input id="h_dup_ids" readonly></div>
-      <div class="col-12"><label>Motivo/auditoria</label><input id="h_motivo" value="Mesclagem por GPS duplicado em teste/produção"></div>
+      <div class="col-12"><label>Motivo/auditoria</label><input id="h_motivo" value="Mesclagem por GPS duplicado"></div>
     </div>
     <button class="warn" onclick="mesclarDuplicadosSelecionados(this)">Mesclar duplicados no principal</button>
   </div>
 </div>
 
 <div id="view-cochosprov" class="view hidden">
-<div class="card"><h2>Revisar cochos provisórios</h2><div class="okbox">Cochos provisórios vêm do Campo. A Central confirma como oficial, consolida duplicados por código/GPS e transfere todo o histórico para o cocho oficial.</div><button class="blue" onclick="listarCochosProvisorios(this)">Listar Provisórios</button><button onclick="limparEditorCochoProv()">Limpar editor</button><pre id="provOut">Sem consulta.</pre></div>
+<div class="card"><h2>Revisar cochos provisórios</h2><div class="okbox">Cochos provisórios vêm do Campo. A Central confirma como oficial, consolida duplicados por código/GPS e transfere todo o histórico para o cocho oficial.</div><button class="blue" onclick="listarCochosProvisorios(this)">Listar Provisórios</button><button onclick="limparEditorCochoProv()">Limpar editor</button><div class="xyHint retorno" role="status" id="provOut"></div></div>
 <div class="card tablewrap"><h3>Provisórios encontrados</h3><div id="provTable"></div></div>
 <div class="card"><h3>Revisar e confirmar</h3><div class="grid">
 <div class="col-6"><label>ID provisório</label><input id="prov_id" readonly></div>
@@ -546,7 +545,7 @@ nav .tab.active{background:#124c3e;color:white}nav .active svg{color:#d6ef94}
 
     <button onclick="criarLancamento(this)">Salvar Lançamento</button>
     <button class="blue" onclick="listarLancamentos(this)">Listar Lançamentos</button>
-    <pre id="lanOut">Sem operação.</pre>
+    <div class="xyHint retorno" role="status" id="lanOut"></div>
   </div>
   <div class="card tablewrap"><h3>Lançamentos recentes</h3><div id="lanTable"></div></div>
 </div>
@@ -562,7 +561,7 @@ nav .tab.active{background:#124c3e;color:white}nav .active svg{color:#d6ef94}
     </div>
     <button class="blue" onclick="consultarHistorico(this)">Consultar Histórico</button>
     <button onclick="listarLancamentos(this)">Listar Todos</button>
-    <pre id="histOut">Sem consulta.</pre>
+    <div class="xyHint retorno" role="status" id="histOut"></div>
   </div>
   <div class="card">
     <h3>Resumo</h3>
@@ -592,7 +591,7 @@ nav .tab.active{background:#124c3e;color:white}nav .active svg{color:#d6ef94}
     </div>
     <button class="blue" onclick="gerarRelatorioConsumo(this)">Gerar Relatório</button>
     <button onclick="exportarRelatorioConsumoCSV()">Exportar CSV</button>
-    <pre id="relOut">Sem relatório.</pre>
+    <div class="xyHint retorno" role="status" id="relOut"></div>
   </div>
   <div class="card">
     <h3>Resumo do Período</h3>
@@ -623,7 +622,7 @@ nav .tab.active{background:#124c3e;color:white}nav .active svg{color:#d6ef94}
     </div>
     <button class="blue" onclick="gerarFechamentoConsumo(this)">Gerar Fechamento</button>
     <button onclick="exportarFechamentoCSV()">Exportar CSV</button>
-    <pre id="fecOut">Sem fechamento.</pre>
+    <div class="xyHint retorno" role="status" id="fecOut"></div>
   </div>
 
   <div class="card">
@@ -653,7 +652,7 @@ nav .tab.active{background:#124c3e;color:white}nav .active svg{color:#d6ef94}
     </div>
     <button class="blue" onclick="gerarRelatorioGerencial(this)">Gerar Relatório Gerencial</button>
     <button onclick="exportarRelatorioGerencialCSV()">Exportar CSV</button>
-    <pre id="gerOut">Sem relatório gerencial.</pre>
+    <div class="xyHint retorno" role="status" id="gerOut"></div>
   </div>
   <div class="card">
     <h3>Resumo Geral</h3>
@@ -674,12 +673,12 @@ nav .tab.active{background:#124c3e;color:white}nav .active svg{color:#d6ef94}
 <div id="view-campo" class="view hidden"><div class="card"><h2>Base manual do Campo</h2><p class="small">Mostra o que o App Campo deverá baixar antes do serviço para funcionar offline.</p><div class="sessionbar"><b>Propriedade ativa:</b> <span id="campoPropAtiva">-</span><br><b>Chave:</b> <span id="campoChave">-</span><br><b>Última atualização:</b> <span id="campoAtualizacao">-</span></div><div class="kpirow"><div class="kpi"><b id="bcUsuarios">0</b><br><span class="small">Usuários</span></div><div class="kpi"><b id="bcProdutos">0</b><br><span class="small">Produtos</span></div><div class="kpi"><b id="bcLotes">0</b><br><span class="small">Lotes</span></div><div class="kpi"><b id="bcCochos">0</b><br><span class="small">Cochos</span></div><div class="kpi"><b id="bcAreas">0</b><br><span class="small">Áreas</span></div><div class="kpi"><b id="bcStatus">-</b><br><span class="small">Status</span></div></div><button class="blue" onclick="montarBaseCampo(this)">Montar Base Campo</button><button onclick="baixarBaseCampo()">Baixar JSON da Base</button><button class="gray" onclick="limparBaseCampo()">Limpar Base Local</button><pre id="campoOut">Monte a base depois de ativar uma propriedade.</pre></div></div>
 
 <div id="view-diagnostico" class="view hidden"><div class="card"><h2>Diagnóstico</h2><button class="blue" onclick="testSupabase(this)">Testar conexão</button><button onclick="diagnostico()">Diagnóstico completo</button><button class="gray" onclick="downloadLocalState()">Baixar estado local</button><pre id="diagOut">Sem diagnóstico.</pre></div></div>
-<div class="footer">Cocho Central 9.1.0 · Reprogen</div>
+<div class="footer">Cocho Central 9.2.0 · Reprogen</div>
 </main>
 <script>
 (function(){
 'use strict';
-var APP_VERSION='APP COCHO CENTRAL V9.1.0 SUPABASE — BOTÕES FIX';
+var APP_VERSION='APP COCHO CENTRAL V9.2.0 SUPABASE — BOTÕES FIX';
 var DEFAULT_URL='https://wxnsyozjiosbdwxpodbf.supabase.co';
 var LS_CFG='APP_COCHO_SUPABASE_CFG_V1';
 var LS_SESSION='APP_COCHO_SUPABASE_SESSION_V1';
@@ -693,11 +692,40 @@ function setHTML(id,val){var el=$(id); if(el){el.innerHTML=val;}}
 function nowBR(){try{return new Date().toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'});}catch(e){return new Date().toLocaleString();}}
 function setOut(id,obj){
   const el=$(id);if(!el)return;
-  el.textContent=typeof obj==='string'?obj:JSON.stringify(obj,null,2);
-  const aviso=$(id+'Aviso');if(!aviso)return;
+  if(['configOut','campoOut','diagOut'].includes(id)){
+    el.textContent=typeof obj==='string'?obj:JSON.stringify(obj,null,2);
+    return;
+  }
   const falha=obj?.ok===false;
-  const texto=typeof obj==='string'?obj:obj?.mensagem||(falha?String(obj.erro||'Verifique os dados.').replace(/_/g,' '):obj?.total!=null?obj.total+' registros encontrados.':obj?.total_lancamentos!=null?obj.total_lancamentos+' lançamentos no período.':'');
-  aviso.textContent=texto;aviso.classList.toggle('error',falha);
+  const avisos={
+    PRODUTO_OBRIGATORIO:'Selecione um produto.',COCHO_OBRIGATORIO:'Selecione um cocho.',
+    KG_OBRIGATORIO:'Informe a quantidade em kg.',QUANTIDADE_OBRIGATORIA:'Informe a quantidade.',
+    GPS_FALHOU:'Confira a permissão de localização e tente novamente.',
+    GPS_NAO_SUPORTADO:'GPS indisponível neste aparelho.',
+    SELECIONE_COCHO:'Selecione um cocho.',SELECIONE_PROVISORIO:'Selecione um cocho provisório.',
+    GERAR_FECHAMENTO_ANTES:'Gere o fechamento antes de exportar.',
+    GERAR_RELATORIO_ANTES:'Gere o relatório antes de exportar.',
+    ATUALIZAR_ESTOQUE_ANTES:'Atualize o estoque antes de exportar.',
+    NOME_LOTE_OBRIGATORIO:'Informe o nome do lote.'
+  };
+  let texto=typeof obj==='string'?obj:obj?.mensagem;
+  if(falha){
+    texto=avisos[obj.erro]||texto||String(obj.erro||'Confira os dados e tente novamente.').replace(/_/g,' ');
+    if(/SQLSTATE|violates |column .+ does not exist|failed to fetch|^\s*[{[]|[a-f0-9]{8}-[a-f0-9]{4}-/i.test(texto))
+      texto='Não foi possível concluir. Confira a conexão e os dados ou procure o suporte.';
+  }else if(!texto && obj){
+    const n=obj.total_lancamentos??obj.lancamentos;
+    if(id==='prodOut' && obj.total!=null)texto=obj.total===1?'1 produto cadastrado.':obj.total+' produtos cadastrados.';
+    else if(obj.total!=null)texto=obj.total===1?'1 registro encontrado.':obj.total+' registros encontrados.';
+    else if(typeof n==='number')texto=n===1?'1 lançamento no período.':n+' lançamentos no período.';
+    else if(obj.total_provisorios!=null)texto='Cochos provisórios encontrados — '+obj.total_provisorios;
+    else if(obj.principal_selecionado)texto='Agora selecione um ou mais duplicados.';
+    else if(obj.duplicados_selecionados)texto='Duplicados selecionados — '+obj.duplicados_selecionados.length;
+    else if(obj.observacao && id==='higieneOut')texto=obj.observacao;
+    else if(obj.status==='MARCADO_COMO_POSSIVEL_DUPLICADO')texto='Cocho marcado como possível duplicado.';
+  }
+  el.textContent=texto||'';
+  el.classList.toggle('error',falha);
 }
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];});}
 function normalizar(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]+/g,'');}
@@ -1321,7 +1349,7 @@ window.criarProduto=function(btn){
       delete d.preco_unidade; delete d.preco_kg;
       return withTimeout(getClient().from('produtos').insert(d).select('id,nome_produto,tipo_produto,unidade_padrao,kg_por_unidade,saldo_minimo_kg,status_produto').single(),30000).then(function(r2){
         if(r2.error){throw r2.error;}
-        setOut('prodOut',{ok:true,alerta:'COLUNAS_PRECO_AUSENTES_NO_SUPABASE',mensagem:'Produto criado sem salvar preço no banco. Use preço manual no fechamento ou rode SQL futuro para preço.',produto:r2.data});
+        setOut('prodOut',{ok:true,alerta:'COLUNAS_PRECO_AUSENTES_NO_SUPABASE',mensagem:'Produto criado sem preço. Informe o preço manualmente no fechamento.',produto:r2.data});
         listarProdutos();
       });
     }
@@ -1702,7 +1730,7 @@ function nomeCochoLegivel(c){return (c.nome_cocho||'')+(c.codigo_cocho?' | '+c.c
 
 function diagnosticarCochosHigiene(btn){
   if(!propRequired('higieneOut'))return;
-  setOut('higieneOut',{ok:true,mensagem:'Consultando cochos no Supabase...',fase:'INICIANDO_DIAGNOSTICO'});
+  setOut('higieneOut',{ok:true,mensagem:'Consultando cochos…',fase:'INICIANDO_DIAGNOSTICO'});
   if(btn){btnLock(btn,'Diagnosticando...');}
   getClient().from('cochos').select('*').eq('propriedade_id',session.propriedade.id).limit(5000).then(function(r){
     if(r.error)throw r.error;
@@ -1918,13 +1946,6 @@ window.capturarGPSLancamento=function(btn){
     setOut('lanOut',{ok:false,erro:'GPS_FALHOU',codigo:err.code,mensagem:err.message,gps_status:'GPS_NEGADO_OU_INDISPONIVEL',orientacao:'O lançamento poderá ser salvo sem GPS nesta fase inicial.'});
     btnUnlock(btn);
   },{enableHighAccuracy:true,timeout:20000,maximumAge:0});
-};
-window.preencherTesteLancamento=function(){
-  carregarSelectsLancamento();
-  $('lan_kg').value='30';
-  $('lan_data_br').value=nowBR();
-  $('lan_op').value=genOperacaoCliente();
-  $('lan_obs').value='LANÇAMENTO TESTE DE ABASTECIMENTO DO COCHO';
 };
 window.criarLancamento=function(btn){
   if(!propRequired('lanOut')){return;}
@@ -2459,9 +2480,6 @@ window.ativarAdministrador=async function(btn){
   finally{$('adm_pin').value='';btnUnlock(btn);}
 };
 
-window.preencherTesteProduto=function(){$('prod_nome').value='SAL MINERAL TESTE 01';$('prod_tipo').value='SAL_MINERAL';$('prod_un').value='SACO';$('prod_kg').value='30';$('prod_min').value='60';};
-window.preencherTesteLote=function(){$('l_nome').value='LOTE TESTE 01';$('l_cat').value='VACAS';$('l_qtd').value='30';$('l_area').value='PASTO TESTE 01';$('l_status').value='ATIVO';};
-window.preencherTesteCocho=function(){$('c_nome').value='COCHO TESTE 01';$('c_codigo').value='CCH-01';$('c_tipo').value='COCHO_SAL';$('c_area').value='PASTO TESTE 01';$('c_resp').value='MARCELO';$('c_status').value='ATIVO';};
 window.diagnostico=function(){setOut('diagOut',{app:APP_VERSION,configurada:true,session:session,data_hora_brasilia:nowBR()});};
 window.downloadLocalState=function(){var data={configurada:true,session:session,base_campo:JSON.parse(localStorage.getItem(BASE_CAMPO_LS)||'{}'),app:APP_VERSION};var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='app_cocho_v6_5_estado_local.json';a.click();};
 
@@ -2613,7 +2631,7 @@ function renderDetalhesMapaCochos(rows,alertas,raio){var h='<table><tr><th>Cocho
 var _cmMap=null,_cmMarkers=[],_cmBounds=null,_cmData=[],_cmSelecionado=null,_cmLotes=[];
 function cmClass(c){var st=String(c.status_cocho||'').toUpperCase(),tp=String(c.tipo_cocho||'').toUpperCase();if(st.indexOf('ARQUIVADO')>=0||st.indexOf('CONFIRMADO')>=0)return 'arquivado';if(tp.indexOf('PROVISORIO')>=0||st.indexOf('PROVISORIO')>=0)return 'provisorio';if(st==='ATIVO')return 'ativo';return 'alerta';}
 function cmCor(c,alerta){if(alerta)return '#dc3545';var k=cmClass(c);if(k==='ativo')return '#198754';if(k==='provisorio')return '#ffc107';if(k==='arquivado')return '#6c757d';return '#0d6efd';}
-function cmSetDiag(id,obj){var el=$(id);if(!el)return;el.textContent=JSON.stringify(obj,null,2);var show=($('cmDiag')&&$('cmDiag').value)==='SIM';if(show){el.classList.add('open');}else{el.classList.remove('open');}}
+function cmSetDiag(id,obj){setOut(id,obj);}
 var painelMapas=null;
 function cmPrepararMapa(){if(!window.L){cmSetDiag('cmOut',{ok:false,erro:'LEAFLET_NAO_CARREGOU'});return false;}if(!_cmMap){_cmMap=L.map('mapaCochosIntegrado',{zoomControl:true}).setView([-1.769237,-47.4373567],16);instalarFundo(_cmMap);}
 if(session.propriedade?.id){
@@ -2648,10 +2666,10 @@ function cmSalvarEdicao(btn){if(!_cmSelecionado){avisoGPS('cmMsg','Selecione um 
   }
   if(!Object.keys(d).length)return avisoGPS('cmMsg','Nenhuma alteração para salvar.');
   d.updated_at=new Date().toISOString();
-  var motivo=($('cm_motivo')&&$('cm_motivo').value)||'Edição Central V9.1.0';btnLock(btn,'Salvando...');let atualizacao=getClient().from('cochos').update(d).eq('id',alvo.id).eq('propriedade_id',session.propriedade.id);
+  var motivo=($('cm_motivo')&&$('cm_motivo').value)||'Edição Central V9.2.0';btnLock(btn,'Salvando...');let atualizacao=getClient().from('cochos').update(d).eq('id',alvo.id).eq('propriedade_id',session.propriedade.id);
   if(alvo.updated_at)atualizacao=atualizacao.eq('updated_at',alvo.updated_at);
   atualizacao.select('id').single().then(function(r){if(r.error)throw r.error;removerPonto();avisoGPS('cmMsg','Cocho atualizado.');cmSetDiag('cmFichaOut',{ok:true,mensagem:'Cocho atualizado.',motivo:motivo,antes:_cmSelecionado,depois:d});cmCarregarTudo();}).catch(function(e){avisoGPS("cmMsg","Não foi possível salvar. Atualize os cochos e confira a ficha.",true);cmSetDiag('cmFichaOut',{ok:false,erro:String(e.message||e)});}).finally(function(){btnUnlock(btn);});}
-function cmArquivarSelecionado(btn){if(!_cmSelecionado){cmSetDiag('cmFichaOut',{ok:false,erro:'SELECIONE_COCHO'});return;}if(!confirm('Arquivar/inativar este cocho? O histórico não será apagado.'))return;btnLock(btn,'Arquivando...');getClient().from('cochos').update({status_cocho:'DUPLICADO_ARQUIVADO',observacoes:(($('cm_obs')&&$('cm_obs').value)||'')+' | Arquivado V9.1.0: '+(($('cm_motivo')&&$('cm_motivo').value)||'sem motivo')}).eq('id',_cmSelecionado.id).then(function(r){if(r.error)throw r.error;cmSetDiag('cmFichaOut',{ok:true,mensagem:'Cocho arquivado sem apagar histórico.'});cmCarregarTudo();}).catch(function(e){cmSetDiag('cmFichaOut',{ok:false,erro:String(e.message||e)});}).finally(function(){btnUnlock(btn);});}
+function cmArquivarSelecionado(btn){if(!_cmSelecionado){cmSetDiag('cmFichaOut',{ok:false,erro:'SELECIONE_COCHO'});return;}if(!confirm('Arquivar/inativar este cocho? O histórico não será apagado.'))return;btnLock(btn,'Arquivando...');getClient().from('cochos').update({status_cocho:'DUPLICADO_ARQUIVADO',observacoes:(($('cm_obs')&&$('cm_obs').value)||'')+' | Arquivado V9.2.0: '+(($('cm_motivo')&&$('cm_motivo').value)||'sem motivo')}).eq('id',_cmSelecionado.id).then(function(r){if(r.error)throw r.error;cmSetDiag('cmFichaOut',{ok:true,mensagem:'Cocho arquivado sem apagar histórico.'});cmCarregarTudo();}).catch(function(e){cmSetDiag('cmFichaOut',{ok:false,erro:String(e.message||e)});}).finally(function(){btnUnlock(btn);});}
 function cmReativarSelecionado(btn){if(!_cmSelecionado){cmSetDiag('cmFichaOut',{ok:false,erro:'SELECIONE_COCHO'});return;}btnLock(btn,'Reativando...');getClient().from('cochos').update({status_cocho:'ATIVO'}).eq('id',_cmSelecionado.id).then(function(r){if(r.error)throw r.error;cmSetDiag('cmFichaOut',{ok:true,mensagem:'Cocho reativado.'});cmCarregarTudo();}).catch(function(e){cmSetDiag('cmFichaOut',{ok:false,erro:String(e.message||e)});}).finally(function(){btnUnlock(btn);});}
 function cmMarcarPrincipal(){if(!_cmSelecionado){cmSetDiag('cmFichaOut',{ok:false,erro:'SELECIONE_COCHO'});return;}setVal('mm_keep_id',_cmSelecionado.id);cmSetDiag('cmFichaOut',{ok:true,mensagem:'Marcado como principal para mesclagem.',id:_cmSelecionado.id});}
 function cmMarcarDuplicado(){if(!_cmSelecionado){cmSetDiag('cmFichaOut',{ok:false,erro:'SELECIONE_COCHO'});return;}adicionarDuplicadoManual(_cmSelecionado.id);cmSetDiag('cmFichaOut',{ok:true,mensagem:'Marcado como duplicado para mesclagem.',id:_cmSelecionado.id});}
@@ -2784,12 +2802,6 @@ Object.assign(window,{cmArquivarSelecionado,cmCarregarTudo,cmCentralizar,cmCentr
   for(const [id,titulo] of [['campo','Base manual do Campo'],['diagnostico','Diagnóstico e cópia local'],['config','Conexão com a nuvem']]){
     const el=$('view-'+id),det=document.createElement('details');det.className='card';
     det.innerHTML='<summary>'+titulo+'</summary>';el.className='';det.append(el);sec.append(det);
-  }
-  for(const id of ['userOut','prodOut','loteOut','cochoOut','estOut','lanOut','histOut','relOut','fecOut','gerOut','provOut']){
-    const el=$(id);if(!el)continue;
-    const aviso=document.createElement('div');aviso.id=id+'Aviso';aviso.className='xyHint';aviso.setAttribute('role','status');
-    const det=document.createElement('details');det.innerHTML='<summary style="cursor:pointer;font-size:13px">Detalhes técnicos</summary>';
-    el.before(aviso,det);det.append(el);
   }
   const limpeza=document.querySelector('[onclick="limparEstoqueLocal()"]');
   if(limpeza){limpeza.textContent='Limpar estoque local antigo';$('view-diagnostico').append(limpeza)}
