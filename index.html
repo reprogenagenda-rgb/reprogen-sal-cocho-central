@@ -54,6 +54,26 @@ button{border:0;border-radius:12px;padding:10px 12px;font-weight:900;background:
 pre{background:#07120d;color:#d9ffe4;border-radius:12px;padding:12px;overflow:auto;white-space:pre-wrap;font-size:12px;min-height:44px}table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}th,td{border-bottom:1px solid #e7efe9;padding:8px;text-align:left;font-size:13px}th{background:#edf7ef;color:#1c5135;font-weight:900}
 .hidden{display:none}.footer{text-align:center;color:#607060;font-size:12px;margin:18px 0}.sessionbar{background:#dff3e5;border:1px solid #b9dfc3;border-radius:14px;padding:10px;margin:8px 0;font-size:13px}.sessionbar b{color:#0f5132}.kpirow{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px}.kpi b{font-size:18px}.gpsok{color:#0f5132;font-weight:900}.gpsbad{color:#842029;font-weight:900}.metricGood{color:#0f5132;font-weight:900}.metricWarn{color:#5b4300;font-weight:900}@media(max-width:700px){.kpirow{grid-template-columns:repeat(2,1fr)}th,td{font-size:12px;padding:7px}}
 
+.pf-resumo{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;background:linear-gradient(135deg,#fff,#f3faf4)}
+.pf-resumo h2{margin:0 0 3px;font-size:22px}.pf-local{color:var(--muted);font-size:13px}
+.pf-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.pf-chip{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:800;background:#eef6ef;color:#234b36;border:1px solid var(--line)}
+.pf-chip.ok{background:#e7f6eb;color:#0f5132;border-color:#b8dfc1}.pf-chip.falta{background:#fff3cd;color:#5b4300;border-color:#ffe08a}
+.pf-prog{min-width:190px;text-align:right}.pf-prog b{font-size:26px;color:var(--g)}.pf-barra{height:9px;background:#e3eee5;border-radius:99px;overflow:hidden;margin-top:6px}.pf-barra i{display:block;height:100%;background:linear-gradient(90deg,var(--g2),var(--g));border-radius:99px;transition:width .3s}
+.pf-cab{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.pf-cab h2{margin:0 0 3px}
+.pf-sujo{background:#fff3cd;color:#5b4300;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:800;white-space:nowrap}
+.pf-sec{border-top:1px solid #e3eee5;margin-top:12px;padding-top:10px}.pf-sec h3{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:15px;color:var(--g)}
+.pf-sec h3 span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--g);color:#fff;font-size:12px}
+.col-8{grid-column:span 8}@media(max-width:760px){.col-8{grid-column:span 12}.pf-resumo{grid-template-columns:1fr}.pf-prog{text-align:left}}
+.pf-ro{background:#f3f7f4;color:#4a5f50}.pf-dica{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.pf-erro{display:block;color:#842029;font-size:12px;font-weight:700;margin-top:3px}.pf-erro:empty{display:none}
+.pf-form input[aria-invalid=true],.pf-form select[aria-invalid=true]{border-color:var(--r);background:#fff8f8}
+.pf-form input:focus,.pf-form select:focus{outline:2px solid #9fd3ad;outline-offset:1px;border-color:var(--g2)}
+.pf-gpsbtn{display:flex;align-items:flex-end}.pf-gpsbtn button{width:100%}
+#pfMapa{isolation:isolate;position:relative;z-index:0;height:320px;border-radius:14px;border:1px solid var(--line);overflow:hidden;background:#e9f2ea;margin-top:8px}
+.pf-acoes{position:sticky;bottom:0;z-index:5;background:linear-gradient(transparent,#fff 30%);padding:12px 0 4px;margin-top:8px;display:flex;flex-wrap:wrap;gap:4px}
+.pf-msg{border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px;font-weight:700}.pf-msg.ok{background:#e7f6eb;border:1px solid #b8dfc1;color:#0f5132}.pf-msg.erro{background:#f8d7da;border:1px solid #f1aeb5;color:#842029}.pf-msg.aviso{background:#fff3cd;border:1px solid #ffe08a;color:#5b4300}
+.pf-acoes button{flex:1 1 0;min-width:0}@media(max-width:760px){.pf-acoes{flex-wrap:nowrap}.pf-acoes button{padding:10px 6px;font-size:13px}}
+.pf-tec{margin-top:8px}.pf-tec summary{cursor:pointer;color:var(--muted);font-size:12px}
 #mapaCochos{height:520px;border-radius:18px;border:1px solid var(--ln);overflow:hidden;background:#e9f2ea}.legendMap{display:flex;gap:8px;flex-wrap:wrap}.dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:4px;vertical-align:-2px}.dot.green{background:#198754}.dot.yellow{background:#ffc107}.dot.gray{background:#6c757d}.dot.red{background:#dc3545}.mapActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.mapActions button{font-size:13px;padding:8px 10px}
 
 #mapaCochosIntegrado{height:520px;border-radius:18px;border:1px solid var(--ln);overflow:hidden;background:#e9f2ea}
@@ -71,6 +91,28 @@ pre{background:#07120d;color:#d9ffe4;border-radius:12px;padding:12px;overflow:au
 
 [hidden]{display:none!important}
 body{font-family:system-ui,sans-serif;background:#f3f6f3}
+#visaoCard{padding:20px}#visaoCard h2{margin:0;font-size:24px;letter-spacing:-.6px}#visaoCard h3{margin:0;font-size:16px}
+.vg-cab{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.vg-periodo{display:inline-flex;background:#eef6ef;border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px}
+.vg-periodo button{margin:0;background:transparent;color:var(--ink);padding:8px 12px;border-radius:9px;font-size:13px}.vg-periodo button[aria-pressed=true]{background:var(--g);color:#fff}
+.vg-tiles{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:10px;margin:16px 0}
+.vg-tile{border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff}.vg-tile b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}.vg-tile span{font-size:12px;color:var(--muted)}
+.vg-tile.hero{background:linear-gradient(135deg,#0f5132,#0b3d26);border-color:#0f5132}.vg-tile.hero b{font-size:44px;line-height:1.05;color:#fff;letter-spacing:-1px}.vg-tile.hero span{color:#cfe9d7}
+.vg-bloco{border-top:1px solid #e3eee5;padding-top:12px;margin-top:12px;position:relative}.vg-titulo{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.vg-grafico{width:100%;min-height:220px}.vg-grafico svg{display:block;width:100%;height:240px;overflow:visible}
+.vg-grafico .barra:focus{outline:none}.vg-grafico .barra:focus .hit,.vg-grafico .barra:hover .hit{fill:#0f513214}
+.vg-tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.12);padding:8px 10px;font-size:13px;z-index:3;white-space:nowrap}.vg-tip b{display:block}
+.vg-tabela summary{cursor:pointer;color:var(--muted);font-size:12px;margin-top:4px}
+.vg-dupla{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px}
+.vg-faixa{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px}.vg-faixa input{width:70px;padding:6px 8px;text-align:center}
+.vg-lote{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid #e7efe9}
+.vg-lote .nome{font-weight:800}.vg-lote .valor{text-align:right;font-weight:900;font-variant-numeric:tabular-nums}
+.vg-trilho{grid-column:1/-1;position:relative;height:10px;background:#f1f5f2;border-radius:99px}.vg-trilho .alvo{position:absolute;top:0;bottom:0;background:#d7ebdc;border-radius:99px}.vg-trilho .val{position:absolute;top:2px;width:4px;height:6px;margin-left:-2px;border-radius:2px;background:var(--ink)}.vg-trilho .barra{position:absolute;left:0;top:3px;height:4px;border-radius:99px;background:#198754}
+.vg-st{display:inline-flex;gap:4px;align-items:center;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:800;white-space:nowrap}.vg-st.ok{background:#e7f6eb;color:#0f5132}.vg-st.aviso{background:#fff3cd;color:#5b4300}.vg-st.critico{background:#f8d7da;color:#842029}.vg-st.neutro{background:#eef2ef;color:#4a5f50}
+.vg-prod{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 0;border-bottom:1px solid #e7efe9}.vg-prod .nome{font-weight:800}.vg-prod .saldo{text-align:right;font-weight:900;font-variant-numeric:tabular-nums}.vg-prod .det{color:var(--muted);font-size:12px}
+.vg-cochos{display:flex;flex-wrap:wrap;gap:6px}.vg-cocho{border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px}.vg-cocho small{color:var(--muted);display:block}
+.vg-vazio{color:var(--muted);font-size:13px;padding:8px 0}
+@media(max-width:900px){.vg-tiles{grid-template-columns:repeat(2,1fr)}.vg-tile.hero{grid-column:1/-1}.vg-dupla{grid-template-columns:1fr}}
 #diaCard{padding:20px}#diaCard h2{margin:0;font-size:24px;letter-spacing:-.6px}
 #diaCard h3{margin:18px 0 10px;font-size:16px}
 #diaCard .linhaDia{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
@@ -139,6 +181,18 @@ if('serviceWorker' in navigator) navigator.serviceWorker.register('./service-wor
 <div class="col-3"><label>Usuário</label><input autocomplete="username" id="login_usuario"></div>
 <div class="col-3"><label>PIN</label><input id="login_pin" type="password" inputmode="numeric" autocomplete="current-password"></div></div>
 <button onclick="validarLogin(this)">Entrar</button>
+<details id="novaFicha" style="margin:18px 0;padding:16px;border-radius:16px;background:#eff7f1;border:1px solid #bad8c9">
+<summary style="cursor:pointer;color:#124c38;font-weight:800;font-size:18px">Cadastrar nova fazenda</summary>
+<p>Use seu convite privado para criar uma fazenda independente. Para editar uma fazenda existente, entre com a chave dela.</p>
+<label for="nfCodigo">Código do convite</label><input id="nfCodigo" type="password" autocomplete="off">
+<div class="grid"><div class="col-6"><label for="nfNome">Nome da fazenda</label><input id="nfNome" maxlength="120"></div>
+<div class="col-6"><label for="nfAdm">Nome do administrador</label><input id="nfAdm" maxlength="100"></div>
+<div class="col-4"><label for="nfLogin">Usuário do administrador</label><input id="nfLogin" maxlength="40" autocapitalize="none" autocomplete="off"></div>
+<div class="col-4"><label for="nfPin">PIN de 6 a 12 números</label><input id="nfPin" type="password" inputmode="numeric" autocomplete="new-password"></div>
+<div class="col-4"><label for="nfConf">Confirme o PIN</label><input id="nfConf" type="password" inputmode="numeric" autocomplete="new-password"></div></div>
+<button id="nfCriar" onclick="novaFazenda(this)">Criar fazenda e administrador</button>
+<p id="nfMsg" role="status" style="font-weight:700;overflow-wrap:anywhere"></p>
+</details>
 <details><summary>Primeiro acesso do administrador</summary>
 <p>Use o código de ativação privado uma única vez. Escolha um usuário e um PIN de 6 a 12 números.</p>
 <label>Código de ativação</label><input type="password" id="convite">
@@ -146,7 +200,21 @@ if('serviceWorker' in navigator) navigator.serviceWorker.register('./service-wor
 <div class="col-4"><label>Usuário</label><input id="adm_login"></div>
 <div class="col-4"><label>Novo PIN</label><input id="adm_pin" type="password" inputmode="numeric" autocomplete="new-password"></div></div>
 <button onclick="ativarAdministrador(this)">Criar administrador</button></details>
-<p id="loginOut" role="status"></p></div><div class="card" id="diaCard">
+<p id="loginOut" role="status"></p></div><div class="card" id="visaoCard">
+<div class="vg-cab"><div><h2>Visão geral da fazenda</h2><div class="small" id="vgStatus" role="status">Carregando…</div></div>
+<div class="vg-periodo" role="group" aria-label="Período"><button type="button" data-dias="7">7 dias</button><button type="button" data-dias="30">30 dias</button><button type="button" data-dias="90">90 dias</button><button type="button" class="vg-atualizar" onclick="carregarVisao()" aria-label="Atualizar visão geral">↻</button></div></div>
+<div class="vg-tiles" id="vgTiles"></div>
+<section class="vg-bloco"><div class="vg-titulo"><h3>Sal colocado por dia</h3><span class="small">kg por dia, horário de Brasília</span></div>
+<div class="vg-grafico" id="vgGrafico"></div><div class="vg-tip" id="vgTip" role="tooltip" hidden></div>
+<details class="vg-tabela"><summary>Ver como tabela</summary><div id="vgTabela" class="tablewrap"></div></details></section>
+<div class="vg-dupla">
+<section class="vg-bloco"><div class="vg-titulo"><h3>Consumo por lote</h3><span class="small">gramas por cabeça por dia</span></div>
+<div class="vg-faixa"><span class="small">Faixa alvo</span><input id="vgMin" inputmode="numeric" aria-label="Consumo mínimo em gramas"> a <input id="vgMax" inputmode="numeric" aria-label="Consumo máximo em gramas"> <span class="small">g/cab/dia</span></div>
+<div id="vgLotes"></div><p class="small">Sal mineral costuma ficar entre 60 e 120 g/cab/dia. Ajuste a faixa para proteinado ou ração.</p></section>
+<section class="vg-bloco"><div class="vg-titulo"><h3>Estoque e autonomia</h3><span class="small">no ritmo do período</span></div><div id="vgEstoque"></div></section>
+</div>
+<section class="vg-bloco"><div class="vg-titulo"><h3>Cochos sem abastecimento</h3><span class="small">há mais de 7 dias</span></div><div id="vgCochos"></div></section>
+</div><div class="card" id="diaCard">
 <div class="linhaDia"><h2>Abastecimentos do dia</h2>
 <div><input type="date" aria-label="Dia dos lançamentos" id="diaFiltro" onchange="carregarDia()">
 <button onclick="carregarDia()">Atualizar</button></div></div>
@@ -165,9 +233,37 @@ if('serviceWorker' in navigator) navigator.serviceWorker.register('./service-wor
 
 <div id="view-config" class="view hidden"><div class="card"><h2>Config Supabase</h2><div class="warnbox">Conexão configurada automaticamente. Use seu login para acessar os dados.</div><label>SUPABASE_URL</label><input readonly id="supabaseUrl" value="https://wxnsyozjiosbdwxpodbf.supabase.co"><label>SUPABASE_PUBLISHABLE_KEY</label><textarea readonly id="supabaseKey" placeholder="sb_publishable_..."></textarea><button class="blue" onclick="testSupabase(this)">Testar conexão</button><pre id="configOut">Cole a publishable key completa e teste.</pre></div></div>
 
-<div id="view-propriedades" class="view hidden"><div class="card"><h2>Fazenda conectada</h2><button onclick="listarPropriedades(this)">Atualizar</button><pre id="propOut">Sem operação.</pre></div><div class="card tablewrap"><h3>Propriedades</h3><div id="propTable"></div></div></div>
+<div id="view-propriedades" class="view hidden">
+<div class="card pf-resumo" id="pfResumo"><div class="small">Carregando a fazenda…</div></div>
+<div class="card pf-form">
+<div class="pf-cab"><div><h2>Cadastro da propriedade</h2><div class="small">Complete os dados da fazenda conectada. A chave da fazenda não muda por aqui.</div></div><span class="pf-sujo" id="pfSujo" hidden>Alterações não salvas</span></div>
+<div id="pfMsg" class="pf-msg" role="status" aria-live="polite" hidden></div>
+<section class="pf-sec"><h3><span>1</span>Identificação</h3><div class="grid">
+<div class="col-6"><label for="pf_nome">Nome da fazenda *</label><input id="pf_nome" maxlength="120" autocomplete="off" placeholder="FAZENDA BOA VISTA"><small class="pf-erro" id="pf_nome_e"></small></div>
+<div class="col-6"><label for="pf_chave">Chave da fazenda</label><input id="pf_chave" readonly class="pf-ro"></div>
+<div class="col-6"><label for="pf_prop">Proprietário</label><input id="pf_prop" autocomplete="off" placeholder="Nome completo"></div>
+<div class="col-6"><label for="pf_doc">CPF ou CNPJ</label><input id="pf_doc" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00"><small class="pf-erro" id="pf_doc_e"></small></div>
+</div></section>
+<section class="pf-sec"><h3><span>2</span>Contato e município</h3><div class="grid">
+<div class="col-6"><label for="pf_mun">Município</label><input id="pf_mun" autocomplete="off" placeholder="IRITUIA"></div>
+<div class="col-2"><label for="pf_uf">UF</label><select id="pf_uf"><option value="">UF</option><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option></select></div>
+<div class="col-4"><label for="pf_tel">Telefone</label><input id="pf_tel" inputmode="tel" autocomplete="off" placeholder="(91) 99999-0000"><small class="pf-erro" id="pf_tel_e"></small></div>
+</div></section>
+<section class="pf-sec"><h3><span>3</span>Documentos e área</h3><div class="grid">
+<div class="col-8"><label for="pf_car">CAR (Cadastro Ambiental Rural)</label><input id="pf_car" autocomplete="off" spellcheck="false" placeholder="PA-1503507-XXXX.XXXX.XXXX.XXXX.XXXX.XXXX.XXXX.XXXX"><small class="pf-dica">Copie do recibo do SICAR.</small><small class="pf-erro" id="pf_car_e"></small></div>
+<div class="col-4"><label for="pf_area">Área total (ha)</label><input id="pf_area" inputmode="decimal" autocomplete="off" placeholder="350,5"><small class="pf-erro" id="pf_area_e"></small></div>
+<div class="col-12"><label for="pf_obs">Observações</label><textarea id="pf_obs" rows="3" placeholder="opcional"></textarea></div>
+</div></section>
+<section class="pf-sec"><h3><span>4</span>Sede no mapa</h3><div class="small">Clique no mapa ou arraste o marcador até a sede. Também dá para usar o GPS do aparelho ou digitar as coordenadas.</div>
+<div class="grid"><div class="col-4"><label for="pf_lat">Latitude</label><input id="pf_lat" inputmode="decimal" autocomplete="off" placeholder="-1.234567"><small class="pf-erro" id="pf_lat_e"></small></div>
+<div class="col-4"><label for="pf_lng">Longitude</label><input id="pf_lng" inputmode="decimal" autocomplete="off" placeholder="-47.123456"></div>
+<div class="col-4 pf-gpsbtn"><button type="button" class="blue" onclick="capturarGPSPropriedade(this)">Usar GPS do aparelho</button></div></div>
+<div id="pfMapa" aria-label="Mapa da sede da fazenda"></div><div class="small" id="pfMapaAviso"></div></section>
+<div class="pf-acoes"><button type="button" id="pfSalvar" disabled onclick="salvarPropriedade(this)">Salvar dados da fazenda</button><button type="button" class="gray" id="pfDesfazer" onclick="desfazerPropriedade()" disabled>Desfazer alterações</button></div>
+<details class="pf-tec"><summary>Detalhes técnicos</summary><pre id="propOut">Sem operação.</pre></details>
+</div></div>
 
-<div id="view-usuarios" class="view hidden"><div class="card"><h2>Usuários da Propriedade Ativa</h2><div class="small">Propriedade ativa: <b id="u_prop_ativa">-</b></div><div class="grid"><div class="col-6"><label>Nome do usuário</label><input id="u_nome" placeholder="MARCELO"></div><div class="col-6"><label>Login</label><input id="u_login" placeholder="marcelo"></div><div class="col-4"><label>PIN (4 a 12 números)</label><input type="password" id="u_pin" placeholder="PIN"></div><div class="col-4"><label>Perfil</label><select id="u_perfil"><option>FUNCIONARIO_CAMPO</option><option>PROPRIETARIO</option><option>ADMIN_CONSULTORIA</option></select></div><div class="col-4"><label>Status</label><select id="u_status"><option>ATIVO</option><option>INATIVO</option></select></div></div><button onclick="criarUsuario(this)">Criar Usuário</button><button class="blue" onclick="listarUsuarios(this)">Listar Usuários</button><button class="warn" onclick="preencherTesteUser()">Preencher Teste</button><pre id="userOut">Sem operação.</pre></div><div class="card tablewrap"><h3>Usuários</h3><div id="userTable"></div></div></div>
+<div id="view-usuarios" class="view hidden"><div class="card"><h2>Usuários da Propriedade Ativa</h2><div class="small">Propriedade ativa: <b id="u_prop_ativa">-</b></div><div class="grid"><div class="col-6"><label>Nome do usuário</label><input id="u_nome" placeholder="MARCELO"></div><div class="col-6"><label>Login</label><input id="u_login" placeholder="marcelo"></div><div class="col-4"><label>PIN (4 a 12 números)</label><input type="password" id="u_pin" placeholder="PIN"></div><div class="col-4"><label>Perfil</label><select id="u_perfil"><option>FUNCIONARIO_CAMPO</option><option>PROPRIETARIO</option><option>ADMIN_CONSULTORIA</option></select></div><div class="col-4"><label>Status</label><select id="u_status"><option>ATIVO</option><option>INATIVO</option></select></div></div><button onclick="criarUsuario(this)">Criar Usuário</button><button class="blue" onclick="listarUsuarios(this)">Listar Usuários</button><pre id="userOut">Sem operação.</pre></div><div class="card tablewrap"><h3>Usuários</h3><div id="userTable"></div></div></div>
 
 <div id="view-produtos" class="view hidden"><div class="card"><h2>Produtos da Propriedade Ativa</h2><div class="small">Propriedade ativa: <b id="pr_prop_ativa">-</b></div><div class="grid"><div class="col-6"><label>Nome do produto</label><input id="prod_nome" placeholder="SAL MINERAL TESTE 01"></div><div class="col-6"><label>Tipo</label><select id="prod_tipo"><option>SAL_MINERAL</option><option>SUPLEMENTO</option><option>CONCENTRADO</option><option>FORRAGEM</option><option>OUTRO</option></select></div><div class="col-4"><label>Fabricante</label><input id="prod_fab" placeholder="opcional"></div><div class="col-4"><label>Unidade padrão</label><input id="prod_un" value="SACO"></div><div class="col-2"><label>Kg por unidade</label><input id="prod_kg" type="number" step="0.001" value="30"></div>
 <div class="col-2"><label>Preço/unidade R$</label><input id="prod_preco_un" type="number" step="0.01" placeholder="ex.: 135"></div>
@@ -269,7 +365,7 @@ if('serviceWorker' in navigator) navigator.serviceWorker.register('./service-wor
       <div><label>Largura da boca (m) opcional</label><input id="cm_largura" type="number" step="0.01"></div>
       <div><label>Foto URL/base64 opcional</label><input id="cm_foto"></div>
       <div class="col-12"><label>Observações</label><input id="cm_obs"></div>
-      <div class="col-12"><label>Motivo da alteração/arquivamento</label><input id="cm_motivo" value="Ajuste pela Central V7.8.0"></div>
+      <div class="col-12"><label>Motivo da alteração/arquivamento</label><input id="cm_motivo" value="Ajuste pela Central V7.9.0"></div>
     </div>
     <div class="fichaActions">
       <button class="green" onclick="cmSalvarEdicao(this)">Salvar edição</button>
@@ -331,7 +427,7 @@ if('serviceWorker' in navigator) navigator.serviceWorker.register('./service-wor
     <button class="blue" onclick="diagnosticoCochosSeguro(this)">Puxar cochos agora</button>
     <button class="green" onclick="listarDuplicadosCochos(this)">Listar duplicados</button>
     <button onclick="limparHigieneCochos()">Limpar</button>
-    <pre id="higieneOut">Sem consulta.</pre><div class="small">Na V7.8.0 a consulta roda automaticamente ao abrir a aba. Se continuar “Sem consulta”, o JS não executou.</div>
+    <pre id="higieneOut">Sem consulta.</pre><div class="small">Na V7.9.0 a consulta roda automaticamente ao abrir a aba. Se continuar “Sem consulta”, o JS não executou.</div>
   </div>
   <div class="card tablewrap">
     <h3>Grupos suspeitos</h3>
@@ -532,12 +628,12 @@ if('serviceWorker' in navigator) navigator.serviceWorker.register('./service-wor
 <div id="view-campo" class="view hidden"><div class="card"><h2>Base para App Campo V1.0</h2><p class="small">Mostra o que o App Campo deverá baixar antes do serviço para funcionar offline.</p><div class="sessionbar"><b>Propriedade ativa:</b> <span id="campoPropAtiva">-</span><br><b>Chave:</b> <span id="campoChave">-</span><br><b>Última atualização:</b> <span id="campoAtualizacao">-</span></div><div class="kpirow"><div class="kpi"><b id="bcUsuarios">0</b><br><span class="small">Usuários</span></div><div class="kpi"><b id="bcProdutos">0</b><br><span class="small">Produtos</span></div><div class="kpi"><b id="bcLotes">0</b><br><span class="small">Lotes</span></div><div class="kpi"><b id="bcCochos">0</b><br><span class="small">Cochos</span></div><div class="kpi"><b id="bcAreas">0</b><br><span class="small">Áreas</span></div><div class="kpi"><b id="bcStatus">-</b><br><span class="small">Status</span></div></div><button class="blue" onclick="montarBaseCampo(this)">Montar Base Campo</button><button onclick="baixarBaseCampo()">Baixar JSON da Base</button><button class="gray" onclick="limparBaseCampo()">Limpar Base Local</button><pre id="campoOut">Monte a base depois de ativar uma propriedade.</pre></div></div>
 
 <div id="view-diagnostico" class="view hidden"><div class="card"><h2>Diagnóstico</h2><button class="blue" onclick="testSupabase(this)">Testar conexão</button><button onclick="diagnostico()">Diagnóstico completo</button><button class="gray" onclick="downloadLocalState()">Baixar estado local</button><pre id="diagOut">Sem diagnóstico.</pre></div></div>
-<div class="footer">Cocho Central 7.8.0 · Reprogen</div>
+<div class="footer">Cocho Central 7.9.0 · Reprogen</div>
 </main>
 <script>
 (function(){
 'use strict';
-var APP_VERSION='APP COCHO CENTRAL V7.8.0 SUPABASE — BOTÕES FIX';
+var APP_VERSION='APP COCHO CENTRAL V7.9.0 SUPABASE — BOTÕES FIX';
 var DEFAULT_URL='https://wxnsyozjiosbdwxpodbf.supabase.co';
 var LS_CFG='APP_COCHO_SUPABASE_CFG_V1';
 var LS_SESSION='APP_COCHO_SUPABASE_SESSION_V1';
@@ -593,10 +689,11 @@ window.showTab=function(tab){
   for(i=0;i<tabs.length;i++){tabs[i].classList.remove('active');}
   $('view-'+tab).classList.remove('hidden');
   document.querySelector('[data-tab="'+tab+'"]').classList.add('active');
+  if(tab==='propriedades'){listarPropriedades();pfPrepararMapa();}
   if(tab==='cochos'){listarLotesParaSelect();}
   if(tab==='cochosprov'){carregarLotesConfirmacao();}
   if(tab==='estoque'){carregarSelectEstoque();atualizarEstoque();}
-  if(tab==='painel'&&session.usuario)carregarDia();
+  if(tab==='painel'&&session.usuario){carregarDia();carregarVisao();}
   if(tab==='lancamentos'||tab==='historico'){carregarSelectsLancamento();}
   if(tab==='relatorios'){getBaseEntidades(function(ctx){montarSelectRelatorios(ctx);});}
   updateBadges();
@@ -631,39 +728,150 @@ window.testSupabase=function(btn){
     }).finally(function(){btnUnlock(btn);updateBadges();});
   }catch(e){setOut('configOut',{ok:false,erro:String(e.message||e)});btnUnlock(btn);}
 };
+var pfSeq=0,pfGravando=false;
+function pfPendente(){return _pfOriginal && JSON.stringify(pfValores())!==JSON.stringify(_pfOriginal);}
+function pfLer(id){
+ return getClient().from('propriedades').select('id,chave_fazenda,nome_fazenda,proprietario,municipio,estado,status_fazenda,cpf_cnpj,telefone,car,area_ha,gps_lat,gps_lng,observacoes,updated_at').eq('id',id).limit(1);
+}
 window.listarPropriedades=function(btn){
+  if(!session.propriedade||pfGravando||pfPendente()){return;}
+  var pid=session.propriedade.id,seq=++pfSeq;
+  _pfOriginal=null;
+  $('pfSalvar').disabled=true;
   btnLock(btn,'Listando...');
   try{
-    withTimeout(getClient().from('propriedades').select('id,chave_fazenda,nome_fazenda,proprietario,municipio,estado,status_fazenda,created_at').order('created_at',{ascending:false}).limit(100),30000).then(function(r){
+    withTimeout(pfLer(pid),30000).then(function(r){
+      if(seq!==pfSeq){return;}
+      if(!r.data||!r.data[0]||r.data[0].id!==pid){throw Error('Fazenda indisponível');}
       if(r.error){throw r.error;}
       $('kProps').textContent=(r.data||[]).length;
-      renderProps(r.data||[]);
-      setOut('propOut',{ok:true,total:(r.data||[]).length,propriedades:r.data});
-      setOut('painelOut',{ok:true,total:(r.data||[]).length,propriedades:r.data});
-    }).catch(function(e){setOut('propOut',{ok:false,erro:String(e.message||e)});setOut('painelOut',{ok:false,erro:String(e.message||e)});}).finally(function(){btnUnlock(btn);});
+      renderProps(r.data||[]);preencherFormPropriedade(r.data[0]);pfAviso('');$('pfSalvar').disabled=false;
+      setOut('propOut',{ok:true,total:(r.data||[]).length});
+      setOut('painelOut',{ok:true,total:(r.data||[]).length});
+    }).catch(function(e){setOut('propOut',{ok:false,erro:String(e.message||e)});setOut('painelOut',{ok:false,erro:String(e.message||e)});pfAviso('erro','Não foi possível carregar a fazenda. Confira a internet e clique na aba de novo.');}).finally(function(){btnUnlock(btn);});
   }catch(e){setOut('propOut',{ok:false,erro:String(e.message||e)});setOut('painelOut',{ok:false,erro:String(e.message||e)});btnUnlock(btn);}
 };
+var PF_CAMPOS={pf_nome:'nome_fazenda',pf_chave:'chave_fazenda',pf_prop:'proprietario',pf_doc:'cpf_cnpj',pf_mun:'municipio',pf_uf:'estado',pf_tel:'telefone',pf_car:'car',pf_area:'area_ha',pf_lat:'gps_lat',pf_lng:'gps_lng',pf_obs:'observacoes'};
+var _pfOriginal=null,_pfMapa=null,_pfMarca=null,_pfLimites=null;
+function numBR(v){v=String(v==null?'':v).trim().replace(/\s/g,'');if(!v){return '';}if(v.indexOf(',')>=0){v=v.replace(/\./g,'').replace(',','.');}return v;}
+function soDig(v){return String(v||'').replace(/\D/g,'');}
+function fmtDoc(v){var d=soDig(v);if(d.length>14){return d;}if(d.length<=11){return d.replace(/^(\d{3})(\d)/,'$1.$2').replace(/^(\d{3})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d{1,2})$/,'.$1-$2');}return d.replace(/^(\d{2})(\d)/,'$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d)/,'.$1/$2').replace(/(\d{4})(\d{1,2})$/,'$1-$2');}
+function fmtTel(v){var d=soDig(v);if(d.length>11){return d;}if(d.length<3){return d;}var f='('+d.slice(0,2)+') ';var r=d.slice(2);if(r.length>8){return f+r.slice(0,5)+'-'+r.slice(5);}if(r.length>4){return f+r.slice(0,4)+'-'+r.slice(4);}return f+r;}
+function fmtArea(v){var n=Number(v);return v===''||v==null||!isFinite(n)?'':String(v).replace('.',',');}
+function pfValores(){var o={};Object.keys(PF_CAMPOS).forEach(function(id){o[id]=$(id).value.trim();});return o;}
+function pfAviso(tipo,txt){var el=$('pfMsg');if(!el){return;}if(!txt){el.hidden=true;return;}el.className='pf-msg '+tipo;el.textContent=txt;el.hidden=false;}
+var PF_ERROS={CADASTRO_DESATUALIZADO:['','Outro aparelho alterou a ficha. Copie suas edições e recarregue a página.'],CADASTRO_INCOMPLETO:['','Recarregue a ficha antes de salvar.'],SOMENTE_ADMINISTRADOR_DA_FAZENDA:['','Só o administrador da fazenda pode salvar. Entre novamente com um usuário PROPRIETARIO ou ADMIN_CONSULTORIA.'],NOME_DA_FAZENDA_DE_2_A_120_LETRAS:['pf_nome','Informe o nome da fazenda (2 a 120 letras).'],UF_COM_2_LETRAS:['pf_uf','Escolha a UF.'],'CAR_NO_FORMATO_UF-0000000-CODIGO':['pf_car','O CAR deve seguir o formato do recibo do SICAR: PA-1503507-XXXX.XXXX…'],CPF_COM_11_OU_CNPJ_COM_14_NUMEROS:['pf_doc','CPF tem 11 números e CNPJ tem 14.'],TELEFONE_COM_DDD:['pf_tel','Informe o telefone com DDD.'],NUMERO_INVALIDO:['','Área e coordenadas precisam ser números.'],AREA_EM_HECTARES_INVALIDA:['pf_area','A área precisa ser maior que zero.'],INFORME_LATITUDE_E_LONGITUDE:['pf_lat','Preencha latitude e longitude juntas, ou deixe as duas vazias.'],COORDENADAS_INVALIDAS:['pf_lat','Coordenadas fora do mapa. Confira os números.'],TEMPO_EXCEDIDO:['','A internet demorou para responder. Tente de novo.']};
+function pfMarcarErro(id,txt){Object.keys(PF_CAMPOS).forEach(function(k){if($(k)){$(k).removeAttribute('aria-invalid');}if($(k+'_e')){$(k+'_e').textContent='';}});if(id&&$(id)){$(id).setAttribute('aria-invalid','true');if($(id+'_e')){$(id+'_e').textContent=txt;}$(id).focus();}}
+function pfErro(e){var m=String(e&&e.message||e);var k=Object.keys(PF_ERROS).filter(function(x){return m.indexOf(x)>=0;})[0];
+  if(!k&&/cocho_salvar_propriedade|PGRST202|Could not find the function/.test(m)){pfAviso('erro','O servidor ainda não recebeu a atualização do cadastro. Aplique a migração 20261217040000_cadastro_propriedade.sql no Supabase.');return;}
+  if(!k&&/Failed to fetch|NetworkError/.test(m)){pfAviso('erro','Sem conexão com a internet. Os dados não foram salvos.');return;}
+  if(k){pfMarcarErro(PF_ERROS[k][0],PF_ERROS[k][1]);pfAviso('erro',PF_ERROS[k][1]);}else{pfAviso('erro','Não foi possível salvar: '+m);}}
+function pfValidar(v){
+  if(v.pf_nome.length<2){return ['pf_nome','Informe o nome da fazenda (2 a 120 letras).'];}
+  var d=soDig(v.pf_doc);if(d&&d.length!==11&&d.length!==14){return ['pf_doc','CPF tem 11 números e CNPJ tem 14.'];}
+  var t=soDig(v.pf_tel);if(t&&(t.length<10||t.length>13)){return ['pf_tel','Informe o telefone com DDD.'];}
+  var c=v.pf_car.toUpperCase().replace(/\s/g,'');if(c&&!/^[A-Z]{2}-[0-9]{7}-[0-9A-Z.]{4,}$/.test(c)){return ['pf_car','O CAR deve seguir o formato do recibo do SICAR: PA-1503507-XXXX.XXXX…'];}
+  var a=numBR(v.pf_area);if(a&&!(Number(a)>0)){return ['pf_area','A área precisa ser maior que zero.'];}
+  var la=numBR(v.pf_lat),lo=numBR(v.pf_lng);if(!!la!==!!lo){return ['pf_lat','Preencha latitude e longitude juntas, ou deixe as duas vazias.'];}
+  if(la&&(!isFinite(la)||!isFinite(lo)||Math.abs(la)>90||Math.abs(lo)>180)){return ['pf_lat','Coordenadas fora do mapa. Confira os números.'];}
+  return null;}
+function pfSujo(){var sujo=!!_pfOriginal&&JSON.stringify(pfValores())!==JSON.stringify(_pfOriginal);if($('pfSujo')){$('pfSujo').hidden=!sujo;}if($('pfDesfazer')){$('pfDesfazer').disabled=!sujo;}}
 function renderProps(rows){
-  var h='<table><tr><th>Propriedade</th><th>Proprietário</th><th>Município</th><th>Chave</th><th>Status</th><th>Ação</th></tr>';
-  rows.forEach(function(x,idx){
-    h+='<tr><td>'+esc(x.nome_fazenda)+'</td><td>'+esc(x.proprietario)+'</td><td>'+esc(x.municipio)+'/'+esc(x.estado)+'</td><td>'+esc(x.chave_fazenda)+'</td><td>'+esc(x.status_fazenda)+'</td><td><button onclick="setPropAtivaIdx('+idx+')">Ativar</button></td></tr>';
-  });
-  $('propTable').innerHTML=h+'</table>';
-  window._props=rows;
+  var x=rows[0];window._props=rows;if(!$('pfResumo')){return;}
+  if(!x){setHTML('pfResumo','<div class="small">Nenhuma fazenda conectada. Entre com o login da fazenda.</div>');return;}
+  var itens=[['Proprietário',x.proprietario],['CPF/CNPJ',x.cpf_cnpj],['Município',x.municipio],['UF',x.estado],['Telefone',x.telefone],['CAR',x.car],['Área',x.area_ha],['Sede no mapa',x.gps_lat!=null&&x.gps_lng!=null?1:'']];
+  var feitos=itens.filter(function(i){return i[1]!==null&&i[1]!==undefined&&String(i[1]).trim()!=='';}).length,pct=Math.round(100*(feitos+1)/(itens.length+1));
+  var chip=function(ok,sim,nao){return '<span class="pf-chip '+(ok?'ok':'falta')+'">'+(ok?'✓ ':'! ')+esc(ok?sim:nao)+'</span>';};
+  var local=[x.municipio,x.estado].filter(Boolean).join(' / ');
+  setHTML('pfResumo','<div><h2>'+esc(x.nome_fazenda)+'</h2><div class="pf-local">'+(local?esc(local)+' · ':'')+'Chave '+esc(x.chave_fazenda)+'</div><div class="pf-chips">'
+    +chip(!!x.car,'CAR informado','Falta o CAR')+chip(x.area_ha!=null,fmtArea(x.area_ha)+' ha','Falta a área')+chip(x.gps_lat!=null,'Sede no mapa','Falta a sede no mapa')+chip(!!x.telefone,'Telefone','Falta o telefone')
+    +'<span class="pf-chip">'+esc(x.status_fazenda||'')+'</span></div></div><div class="pf-prog"><div class="small">Cadastro completo</div><b>'+pct+'%</b><div class="pf-barra"><i style="width:'+pct+'%"></i></div></div>');
 }
-window.setPropAtivaIdx=function(idx){
-  var x=(window._props||[])[idx];
-  if(x){session.propriedade=x;localStorage.setItem(LS_SESSION,JSON.stringify(session));updateBadges();setOut('propOut',{ok:true,mensagem:'Propriedade ativa definida.',propriedade:x});}
+function preencherFormPropriedade(x){
+  if(!x||!$('pf_nome')){return;}
+  Object.keys(PF_CAMPOS).forEach(function(id){var v=x[PF_CAMPOS[id]];$(id).value=v==null?'':v;});
+  $('pf_doc').value=fmtDoc($('pf_doc').value);$('pf_tel').value=fmtTel($('pf_tel').value);$('pf_area').value=fmtArea(x.area_ha);
+  _pfOriginal=pfValores();pfMarcarErro();pfSujo();pfMapaAtualizar(true);
+}
+function pfMapaPos(lat,lng,centralizar){
+  if(!_pfMapa){return;}var pos=[lat,lng];
+  if(!_pfMarca){_pfMarca=L.marker(pos,{draggable:true,title:'Sede da fazenda'}).addTo(_pfMapa).bindTooltip('Sede');_pfMarca.on('dragend',function(){var p=_pfMarca.getLatLng();pfDefinirSede(p.lat,p.lng,false);});}
+  else{_pfMarca.setLatLng(pos);}
+  if(centralizar){_pfMapa.setView(pos,Math.max(_pfMapa.getZoom(),15));}
+}
+function pfDefinirSede(lat,lng,centralizar){$('pf_lat').value=lat.toFixed(7);$('pf_lng').value=lng.toFixed(7);pfMapaPos(lat,lng,centralizar);pfMarcarErro();pfSujo();}
+function pfMapaAtualizar(enquadrar){
+  if(!_pfMapa){return;}
+  var la=Number(numBR($('pf_lat').value)),lo=Number(numBR($('pf_lng').value)),tem=$('pf_lat').value!==''&&$('pf_lng').value!==''&&isFinite(la)&&isFinite(lo)&&Math.abs(la)<=90&&Math.abs(lo)<=180;
+  if(tem){pfMapaPos(la,lo,false);}else if(_pfMarca){_pfMapa.removeLayer(_pfMarca);_pfMarca=null;}
+  if(enquadrar){var b=_pfLimites&&_pfLimites.getBounds();if(b&&b.isValid()){if(tem){b.extend([la,lo]);}_pfMapa.fitBounds(b,{padding:[20,20],maxZoom:17});}else if(tem){_pfMapa.setView([la,lo],15);}}
+}
+async function pfCarregarLimites(){
+  if(!_pfMapa||!session.propriedade){return;}
+  try{var r=await getClient().from('areas_fazenda').select('nome_area,tipo_area,geojson').eq('propriedade_id',session.propriedade.id).eq('status_area','ATIVA').eq('tipo_area','PERIMETRO');
+    if(r.error){throw r.error;}_pfLimites.clearLayers();(r.data||[]).forEach(function(row){if(row.geojson&&row.geojson.type==='FeatureCollection'){MapasFazenda.camada(row).addTo(_pfLimites);}});
+    setTxt('pfMapaAviso',_pfLimites.getLayers().length?'Contorno em laranja: perímetro importado em Cochos / Mapa.':'');pfMapaAtualizar(true);
+  }catch(e){setTxt('pfMapaAviso','Não foi possível carregar o perímetro da fazenda.');}
+}
+function pfPrepararMapa(){
+  if(!window.L||!$('pfMapa')){return;}
+  if(!_pfMapa){_pfMapa=L.map('pfMapa').setView([-3.5,-52],5);instalarFundo(_pfMapa);_pfLimites=L.featureGroup().addTo(_pfMapa);_pfMapa.on('click',function(e){pfDefinirSede(e.latlng.lat,e.latlng.lng,false);});}
+  setTimeout(function(){_pfMapa.invalidateSize();pfMapaAtualizar(true);},50);pfCarregarLimites();
+}
+(function(){
+  var ligar=function(){
+    if(!$('pf_doc')){return;}
+    $('pf_doc').addEventListener('input',function(){this.value=fmtDoc(this.value);});
+    $('pf_tel').addEventListener('input',function(){this.value=fmtTel(this.value);});
+    $('pf_car').addEventListener('input',function(){var p=this.selectionStart;this.value=this.value.toUpperCase();try{this.setSelectionRange(p,p);}catch(e){}});
+    ['pf_lat','pf_lng'].forEach(function(id){$(id).addEventListener('change',function(){pfMapaAtualizar(true);});});
+    Object.keys(PF_CAMPOS).forEach(function(id){$(id).addEventListener('input',pfSujo);$(id).addEventListener('change',pfSujo);});
+  };
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',ligar);}else{ligar();}
+})();
+window.desfazerPropriedade=function(){if(pfGravando)return;var x=(window._props||[])[0];if(x){preencherFormPropriedade(x);pfAviso('aviso','Alterações desfeitas.');}};
+window.capturarGPSPropriedade=function(btn){
+  if(!navigator.geolocation){pfAviso('erro','Este aparelho não tem GPS disponível no navegador.');return;}
+  btnLock(btn,'Buscando GPS…');
+  navigator.geolocation.getCurrentPosition(function(pos){
+    pfDefinirSede(pos.coords.latitude,pos.coords.longitude,true);
+    pfAviso('ok','Posição capturada'+(pos.coords.accuracy?' (precisão de '+Math.round(pos.coords.accuracy)+' m)':'')+'. Confira no mapa e clique em Salvar.');btnUnlock(btn);
+  },function(err){pfAviso('erro','Não foi possível usar o GPS. Permita a localização ou marque a sede no mapa.');setOut('propOut',{ok:false,erro:'GPS_FALHOU',mensagem:err.message});btnUnlock(btn);},{enableHighAccuracy:true,timeout:20000,maximumAge:0});
 };
-window.criarPropriedade=function(btn){
-  btnLock(btn,'Criando...');
-  var nome=$('p_nome').value.trim();
-  if(!nome){setOut('propOut',{ok:false,erro:'NOME_OBRIGATORIO'});btnUnlock(btn);return;}
-  var d={chave_fazenda:genChave(nome),nome_fazenda:nome,proprietario:$('p_prop').value.trim(),municipio:$('p_mun').value.trim()||'IRITUIA',estado:$('p_uf').value.trim()||'PA',area_ha:$('p_area').value?Number($('p_area').value):null,observacoes:$('p_obs').value.trim(),status_fazenda:'ATIVA',pin_fazenda_mascarado:'4***'};
-  withTimeout(getClient().from('propriedades').insert(d).select('id,chave_fazenda,nome_fazenda,proprietario,municipio,estado,status_fazenda,pin_fazenda_mascarado').single(),30000).then(function(r){
+window.addEventListener('beforeunload',function(e){if(pfPendente()){e.preventDefault();e.returnValue='';}});
+window.salvarPropriedade=function(btn){
+  if(!propRequired('propOut')){pfAviso('erro','Entre com o login da fazenda antes de salvar.');return;}
+  var base=(window._props||[])[0];
+  if(pfGravando||!_pfOriginal||!base||base.id!==session.propriedade.id){pfAviso('erro','Aguarde o cadastro carregar antes de salvar.');return;}
+  if(!pfPendente()){pfAviso('aviso','Não há alterações para salvar.');return;}
+  var v=pfValores(),erro=pfValidar(v);
+  if(erro){pfMarcarErro(erro[0],erro[1]);pfAviso('erro',erro[1]);return;}
+  pfMarcarErro();
+  var d={nome_fazenda:v.pf_nome,proprietario:v.pf_prop,cpf_cnpj:v.pf_doc,municipio:v.pf_mun,estado:v.pf_uf,telefone:v.pf_tel,car:v.pf_car.toUpperCase().replace(/\s/g,''),area_ha:numBR(v.pf_area),gps_lat:numBR(v.pf_lat),gps_lng:numBR(v.pf_lng),observacoes:v.pf_obs};
+  d.versao=base.updated_at;
+  var limpar=[];
+  Object.keys(PF_CAMPOS).forEach(function(k){
+    var campo=PF_CAMPOS[k];
+    if(k==='pf_chave'){return;}
+    if(v[k]===_pfOriginal[k]){d[campo]=base[campo];}
+    else if(!v[k]&&_pfOriginal[k]){limpar.push(document.querySelector('label[for="'+k+'"]').textContent);}
+  });
+  if(limpar.length&&!confirm('Apagar estes dados da fazenda? '+limpar.join(', '))){return;}
+  pfGravando=true;
+  btnLock(btn,'Salvando…');pfAviso('aviso','Salvando…');
+  withTimeout(pfLer(base.id),30000).then(function(leitura){
+    var atual=leitura.data&&leitura.data[0];
+    if(leitura.error||!atual||atual.id!==base.id||atual.updated_at!==base.updated_at){throw Error('Cadastro indisponível ou alterado em outro aparelho. Copie suas alterações e recarregue antes de tentar novamente.');}
+    return withTimeout(getClient().rpc('cocho_salvar_propriedade',{p_dados:d}),30000);
+  }).then(function(r){
     if(r.error){throw r.error;}
-    session.propriedade=r.data;localStorage.setItem(LS_SESSION,JSON.stringify(session));updateBadges();setOut('propOut',{ok:true,mensagem:'Propriedade criada.',propriedade:r.data});listarPropriedades();
-  }).catch(function(e){setOut('propOut',{ok:false,erro:String(e.message||e)});}).finally(function(){btnUnlock(btn);});
+    var x=r.data;session.propriedade=Object.assign({},session.propriedade,{nome_fazenda:x.nome_fazenda});localStorage.setItem(LS_SESSION,JSON.stringify(session));
+    var pendente=JSON.stringify(v)!==JSON.stringify(pfValores());
+    renderProps([x]);updateBadges();
+    if(pendente){_pfOriginal=v;pfSujo();pfAviso('aviso','Dados enviados. Há novas alterações por salvar.');return;}
+    preencherFormPropriedade(x);
+    pfAviso('ok','Dados da fazenda salvos.');setOut('propOut',{ok:true});
+  }).catch(function(e){pfErro(e);setOut('propOut',{ok:false,erro:String(e.message||e)});}).finally(function(){pfGravando=false;btnUnlock(btn);});
 };
 function propRequired(out){if(!session.propriedade||!session.propriedade.id){setOut(out,{ok:false,erro:'PROPRIEDADE_ATIVA_OBRIGATORIA'});return false;}return true;}
 window.criarUsuario=function(btn){
@@ -2008,6 +2216,23 @@ window.limparSessao=async function(){
   location.reload();
 };
 
+window.novaFazenda=async function(btn){
+ var d={codigo:$('nfCodigo').value.trim(),fazenda:$('nfNome').value.trim(),nome:$('nfAdm').value.trim(),login:$('nfLogin').value.trim(),pin:$('nfPin').value};
+ if(!d.codigo||d.fazenda.length<2||d.nome.length<2)return setOut('nfMsg','Informe o convite e os dois nomes.');
+ if(!/^[a-zA-Z0-9_.-]{3,40}$/.test(d.login))return setOut('nfMsg','Use 3 a 40 letras sem acentos, números, ponto, hífen ou sublinhado no usuário.');
+ if(!/^[0-9]{6,12}$/.test(d.pin)||d.pin!==$('nfConf').value)return setOut('nfMsg','Digite o mesmo PIN de 6 a 12 números nos dois campos.');
+ btnLock(btn,'Criando…');
+ try{
+  var r=await withTimeout(getClient().rpc('cocho_nova_fazenda',{p_dados:d}),30000);
+  if(r.error)throw r.error;
+  if(!r.data)return setOut('nfMsg','Convite incorreto, vencido ou já utilizado. Se já cadastrou, use a chave do convite para entrar.');
+  $('login_chave').value=r.data;$('login_usuario').value=d.login;$('login_pin').value='';
+  $('nfCodigo').value='';btn.hidden=true;
+  setOut('nfMsg','Fazenda criada. Guarde a chave '+r.data+'. Digite seu PIN em Entrar na Central. Depois, complete a ficha em Propriedades e cadastre a equipe em Usuários.');
+  setOut('loginOut','Fazenda criada. Use o PIN escolhido para entrar.');
+ }catch(e){setOut('nfMsg','Não foi possível confirmar. Tente entrar com a chave do convite antes de repetir o cadastro.');}
+ finally{$('nfPin').value='';$('nfConf').value='';btnUnlock(btn);}
+};
 window.ativarAdministrador=async function(btn){
   btnLock(btn,'Ativando...');
   try{
@@ -2021,8 +2246,6 @@ window.ativarAdministrador=async function(btn){
   finally{$('adm_pin').value='';btnUnlock(btn);}
 };
 
-window.preencherTesteProp=function(){$('p_nome').value='FAZENDA TESTE SUPABASE 01';$('p_prop').value='TESTE SUPABASE';$('p_mun').value='IRITUIA';$('p_uf').value='PA';};
-window.preencherTesteUser=function(){$('u_nome').value='MARCELO';$('u_login').value='marcelo';$('u_pin').value='5544';$('u_perfil').value='FUNCIONARIO_CAMPO';};
 window.preencherTesteProduto=function(){$('prod_nome').value='SAL MINERAL TESTE 01';$('prod_tipo').value='SAL_MINERAL';$('prod_un').value='SACO';$('prod_kg').value='30';$('prod_min').value='60';};
 window.preencherTesteLote=function(){$('l_nome').value='LOTE TESTE 01';$('l_cat').value='VACAS';$('l_qtd').value='30';$('l_area').value='PASTO TESTE 01';$('l_status').value='ATIVO';};
 window.preencherTesteCocho=function(){$('c_nome').value='COCHO TESTE 01';$('c_codigo').value='CCH-01';$('c_tipo').value='COCHO_SAL';$('c_area').value='PASTO TESTE 01';$('c_resp').value='MARCELO';$('c_status').value='ATIVO';};
@@ -2194,8 +2417,8 @@ function cmRender(){var rows=cmFiltrados();var alertas=cmAlertas(rows);cmLimparM
 function cmRenderLista(rows,alertas){var h='<table><tr><th>Ação</th><th>Cocho</th><th>Status</th><th>GPS</th><th>Alerta</th></tr>';rows.forEach(function(c){h+='<tr class="cochoListaLinha"><td><button onclick="cmSelecionar(&quot;'+esc(c.id)+'&quot;)">Selecionar</button></td><td>'+esc((c.nome_cocho||'')+' | '+(c.codigo_cocho||''))+'<br><span class="small">'+esc(c.id)+'</span></td><td>'+esc(c.status_cocho||'')+'</td><td>'+esc(c.gps_lat||'')+', '+esc(c.gps_lng||'')+'</td><td>'+(alertas[c.id]?'POSSÍVEL DUPLICADO':'-')+'</td></tr>';});setHTML('cmLista',h+'</table>');}
 function cmSelecionar(id){var c=null;_cmData.forEach(function(x){if(String(x.id)===String(id))c=x;});if(!c)return;_cmSelecionado=c;setVal('cm_nome',c.nome_cocho||'');setVal('cm_codigo',c.codigo_cocho||'');setVal('cm_tipo',c.tipo_cocho||'COCHO_SAL');setVal('cm_status',c.status_cocho||'ATIVO');setVal('cm_lote',c.lote_id||'');setVal('cm_raio',c.raio_aceito_m||50);setVal('cm_lat',c.gps_lat||'');setVal('cm_lng',c.gps_lng||'');setVal('cm_acc',c.gps_precisao_m||'');setVal('cm_comprimento',c.comprimento_m||'');setVal('cm_largura',c.largura_boca_m||'');setVal('cm_foto',c.foto_url||'');setVal('cm_obs',c.observacoes||'');setHTML('cmFichaResumo','<b>'+esc((c.nome_cocho||'')+' | '+(c.codigo_cocho||''))+'</b><br>Status: '+esc(c.status_cocho||'')+' · Tipo: '+esc(c.tipo_cocho||'')+'<br>GPS: '+esc(c.gps_lat||'')+', '+esc(c.gps_lng||''));cmSetDiag('cmFichaOut',{ok:true,selecionado:c});}
 function cmDadosFicha(){return {nome_cocho:($('cm_nome')&&$('cm_nome').value||'').trim(),codigo_cocho:($('cm_codigo')&&$('cm_codigo').value||'').trim(),tipo_cocho:($('cm_tipo')&&$('cm_tipo').value)||'COCHO_SAL',status_cocho:($('cm_status')&&$('cm_status').value)||'ATIVO',lote_id:($('cm_lote')&&$('cm_lote').value)||null,raio_aceito_m:Number(($('cm_raio')&&$('cm_raio').value)||50),comprimento_m:($('cm_comprimento')&&$('cm_comprimento').value)?Number($('cm_comprimento').value):null,largura_boca_m:($('cm_largura')&&$('cm_largura').value)?Number($('cm_largura').value):null,foto_url:($('cm_foto')&&$('cm_foto').value||'').trim(),observacoes:($('cm_obs')&&$('cm_obs').value||'').trim()};}
-function cmSalvarEdicao(btn){if(!_cmSelecionado){cmSetDiag('cmFichaOut',{ok:false,erro:'SELECIONE_COCHO'});return;}var d=cmDadosFicha();var motivo=($('cm_motivo')&&$('cm_motivo').value)||'Edição Central V7.8.0';btnLock(btn,'Salvando...');getClient().from('cochos').update(d).eq('id',_cmSelecionado.id).then(function(r){if(r.error)throw r.error;cmSetDiag('cmFichaOut',{ok:true,mensagem:'Cocho atualizado.',motivo:motivo,antes:_cmSelecionado,depois:d});cmCarregarTudo();}).catch(function(e){cmSetDiag('cmFichaOut',{ok:false,erro:String(e.message||e)});}).finally(function(){btnUnlock(btn);});}
-function cmArquivarSelecionado(btn){if(!_cmSelecionado){cmSetDiag('cmFichaOut',{ok:false,erro:'SELECIONE_COCHO'});return;}if(!confirm('Arquivar/inativar este cocho? O histórico não será apagado.'))return;btnLock(btn,'Arquivando...');getClient().from('cochos').update({status_cocho:'DUPLICADO_ARQUIVADO',observacoes:(($('cm_obs')&&$('cm_obs').value)||'')+' | Arquivado V7.8.0: '+(($('cm_motivo')&&$('cm_motivo').value)||'sem motivo')}).eq('id',_cmSelecionado.id).then(function(r){if(r.error)throw r.error;cmSetDiag('cmFichaOut',{ok:true,mensagem:'Cocho arquivado sem apagar histórico.'});cmCarregarTudo();}).catch(function(e){cmSetDiag('cmFichaOut',{ok:false,erro:String(e.message||e)});}).finally(function(){btnUnlock(btn);});}
+function cmSalvarEdicao(btn){if(!_cmSelecionado){cmSetDiag('cmFichaOut',{ok:false,erro:'SELECIONE_COCHO'});return;}var d=cmDadosFicha();var motivo=($('cm_motivo')&&$('cm_motivo').value)||'Edição Central V7.9.0';btnLock(btn,'Salvando...');getClient().from('cochos').update(d).eq('id',_cmSelecionado.id).then(function(r){if(r.error)throw r.error;cmSetDiag('cmFichaOut',{ok:true,mensagem:'Cocho atualizado.',motivo:motivo,antes:_cmSelecionado,depois:d});cmCarregarTudo();}).catch(function(e){cmSetDiag('cmFichaOut',{ok:false,erro:String(e.message||e)});}).finally(function(){btnUnlock(btn);});}
+function cmArquivarSelecionado(btn){if(!_cmSelecionado){cmSetDiag('cmFichaOut',{ok:false,erro:'SELECIONE_COCHO'});return;}if(!confirm('Arquivar/inativar este cocho? O histórico não será apagado.'))return;btnLock(btn,'Arquivando...');getClient().from('cochos').update({status_cocho:'DUPLICADO_ARQUIVADO',observacoes:(($('cm_obs')&&$('cm_obs').value)||'')+' | Arquivado V7.9.0: '+(($('cm_motivo')&&$('cm_motivo').value)||'sem motivo')}).eq('id',_cmSelecionado.id).then(function(r){if(r.error)throw r.error;cmSetDiag('cmFichaOut',{ok:true,mensagem:'Cocho arquivado sem apagar histórico.'});cmCarregarTudo();}).catch(function(e){cmSetDiag('cmFichaOut',{ok:false,erro:String(e.message||e)});}).finally(function(){btnUnlock(btn);});}
 function cmReativarSelecionado(btn){if(!_cmSelecionado){cmSetDiag('cmFichaOut',{ok:false,erro:'SELECIONE_COCHO'});return;}btnLock(btn,'Reativando...');getClient().from('cochos').update({status_cocho:'ATIVO'}).eq('id',_cmSelecionado.id).then(function(r){if(r.error)throw r.error;cmSetDiag('cmFichaOut',{ok:true,mensagem:'Cocho reativado.'});cmCarregarTudo();}).catch(function(e){cmSetDiag('cmFichaOut',{ok:false,erro:String(e.message||e)});}).finally(function(){btnUnlock(btn);});}
 function cmMarcarPrincipal(){if(!_cmSelecionado){cmSetDiag('cmFichaOut',{ok:false,erro:'SELECIONE_COCHO'});return;}setVal('mm_keep_id',_cmSelecionado.id);cmSetDiag('cmFichaOut',{ok:true,mensagem:'Marcado como principal para mesclagem.',id:_cmSelecionado.id});}
 function cmMarcarDuplicado(){if(!_cmSelecionado){cmSetDiag('cmFichaOut',{ok:false,erro:'SELECIONE_COCHO'});return;}adicionarDuplicadoManual(_cmSelecionado.id);cmSetDiag('cmFichaOut',{ok:true,mensagem:'Marcado como duplicado para mesclagem.',id:_cmSelecionado.id});}
@@ -2203,6 +2426,122 @@ function cmCentralizar(){if(_cmMap&&_cmBounds){_cmMap.fitBounds(_cmBounds,{paddi
 function cmCentralizarSelecionado(){if(_cmMap&&_cmSelecionado&&_cmSelecionado.gps_lat&&_cmSelecionado.gps_lng){_cmMap.setView([Number(_cmSelecionado.gps_lat),Number(_cmSelecionado.gps_lng)],19);}}
 function cmVerHistoricoCocho(btn){if(!_cmSelecionado){setHTML('cmHistorico','Selecione um cocho.');return;}btnLock(btn,'Buscando...');getClient().from('lancamentos_cocho').select('*').eq('cocho_id',_cmSelecionado.id).order('data_hora_iso',{ascending:false}).limit(100).then(function(r){if(r.error)throw r.error;var rows=r.data||[];var total=rows.reduce(function(a,x){return a+Number(x.quantidade_kg||0);},0);var h='<div class="okbox"><b>'+rows.length+'</b> lançamentos · <b>'+total.toFixed(3)+'</b> kg</div><table><tr><th>Data</th><th>Produto</th><th>Kg</th><th>GPS</th></tr>';rows.forEach(function(x){h+='<tr><td>'+esc(x.data_hora_brasilia||x.data_hora_iso||'')+'</td><td>'+esc((x.produto_snapshot&&x.produto_snapshot.nome_produto)||x.produto_nome||x.produto_id||'')+'</td><td>'+esc(x.quantidade_kg||'')+'</td><td>'+esc(x.gps_lat||'')+', '+esc(x.gps_lng||'')+'</td></tr>';});setHTML('cmHistorico',h+'</table>');}).catch(function(e){setHTML('cmHistorico','Erro: '+esc(String(e.message||e)));}).finally(function(){btnUnlock(btn);});}
 
+// ===== Visão geral (dashboard) =====
+var _vgDados=null,_vgConsulta=0;
+function vgDias(){var n=Number(localStorage.getItem('COCHO_VISAO_DIAS')||30);return [7,30,90].indexOf(n)>=0?n:30;}
+function vgFaixa(){try{var f=JSON.parse(localStorage.getItem('COCHO_VISAO_FAIXA')||'{}');return {min:Number(f.min)>0?Number(f.min):60,max:Number(f.max)>0?Number(f.max):120};}catch(e){return {min:60,max:120};}}
+function vgNum(v,c){return Number(v||0).toLocaleString('pt-BR',{maximumFractionDigits:c==null?0:c});}
+function vgDiaBR(x){var d=new Date(x.data_hora_iso||x.data_hora||x.created_at);return isNaN(d)?'':d.toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'});}
+function vgListaDias(n){var base=new Date(hojeISO()+'T12:00:00Z'),out=[];for(var i=n-1;i>=0;i--){out.push(new Date(base.getTime()-i*864e5).toISOString().slice(0,10));}return out;}
+function vgCurta(d){return d.slice(8,10)+'/'+d.slice(5,7);}
+function vgSt(tipo,icone,txt){return '<span class="vg-st '+tipo+'"><span aria-hidden="true">'+icone+'</span>'+esc(txt)+'</span>';}
+window.carregarVisao=async function(){
+  if(!session.propriedade||!session.propriedade.id||!$('visaoCard')){return;}
+  var numero=++_vgConsulta,pid=session.propriedade.id,sb=getClient();
+  setTxt('vgStatus','Consultando a fazenda…');
+  var desde=new Date(new Date(hojeISO()+'T00:00:00-03:00').getTime()-91*864e5).toISOString();
+  try{
+    var r=await withTimeout(Promise.all([
+      sb.from('lancamentos_cocho').select('id,cocho_id,produto_id,lote_id,quantidade_kg,data_hora_iso,data_hora,created_at,gps_lat,gps_lng',{count:'exact'}).eq('propriedade_id',pid).gte('created_at',desde).order('created_at',{ascending:false}).limit(5000),
+      sb.from('cochos').select('*').eq('propriedade_id',pid),
+      sb.from('lotes').select('*').eq('propriedade_id',pid),
+      sb.from('produtos').select('id,nome_produto,saldo_minimo_kg').eq('propriedade_id',pid),
+      sb.rpc('cocho_resumo_diario',{p_dia:hojeISO()})
+    ]),30000);
+    if(numero!==_vgConsulta){return;}
+    r.forEach(function(x){if(x.error){throw x.error;}});
+    if(r[0].count>(r[0].data||[]).length){throw Error('Consulta incompleta');}
+    _vgDados={lanc:r[0].data||[],cochos:r[1].data||[],lotes:r[2].data||[],produtos:r[3].data||[],estoque:(r[4].data&&r[4].data.estoque)||[],cheio:(r[0].data||[]).length>=5000,em:new Date()};
+    renderVisao();
+  }catch(e){if(numero===_vgConsulta){setTxt('vgStatus','Não foi possível carregar a visão geral. Confira a internet e toque em ↻.');}}
+};
+function renderVisao(){
+  var D=_vgDados;if(!D){return;}
+  var n=vgDias(),dias=vgListaDias(n),ini=dias[0],faixa=vgFaixa();
+  document.querySelectorAll('.vg-periodo [data-dias]').forEach(function(b){b.setAttribute('aria-pressed',String(Number(b.dataset.dias)===n));});
+  $('vgMin').value=faixa.min;$('vgMax').value=faixa.max;
+  var porDia={},total=0,comGps=0,cochosAt={},porLote={},porProd={},ultimo={};
+  dias.forEach(function(d){porDia[d]=0;});
+  var cochoMap=mapaPorId(D.cochos),loteMap=mapaPorId(D.lotes);
+  D.lanc.forEach(function(x){
+    var d=vgDiaBR(x),kg=Number(x.quantidade_kg||0);
+    if(x.cocho_id&&(!ultimo[x.cocho_id]||d>ultimo[x.cocho_id])){ultimo[x.cocho_id]=d;}
+    if(!(d in porDia)){return;}
+    porDia[d]+=kg;total+=kg;
+    if(x.gps_lat!=null&&x.gps_lng!=null){comGps++;}
+    if(x.cocho_id){cochosAt[x.cocho_id]=1;}
+    var lid=x.lote_id||idLoteDoCocho(cochoMap[x.cocho_id]);if(lid){porLote[lid]=(porLote[lid]||0)+kg;}
+    var pn=(D.produtos.filter(function(p){return p.id===x.produto_id;})[0]||{}).nome_produto;if(pn){porProd[pn]=(porProd[pn]||0)+kg;}
+  });
+  var lancPer=D.lanc.filter(function(x){return vgDiaBR(x)>=ini;}).length;
+  var ativos=D.cochos.filter(function(c){return String(c.status_cocho||'ATIVO').toUpperCase()==='ATIVO'&&!c.oficial_id;});
+  var pctGps=lancPer?Math.round(100*comGps/lancPer):null;
+  setTxt('vgStatus','Últimos '+n+' dias · '+vgCurta(ini)+' a '+vgCurta(dias[dias.length-1])+' · atualizado às '+D.em.toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit'})+(D.cheio?' · mostrando os 5.000 lançamentos mais recentes':''));
+  setHTML('vgTiles',[
+    ['hero',vgNum(total)+' kg','Sal colocado em '+n+' dias'],
+    ['',vgNum(total/n,1)+' kg','Média por dia'],
+    ['',vgNum(lancPer),'Lançamentos'],
+    ['',vgNum(Object.keys(cochosAt).length)+' de '+vgNum(ativos.length),'Cochos abastecidos'],
+    ['',pctGps==null?'—':pctGps+'%','Lançamentos com GPS']
+  ].map(function(t){return '<div class="vg-tile '+t[0]+'"><b>'+esc(t[1])+'</b><span>'+esc(t[2])+'</span></div>';}).join(''));
+  vgGrafico(dias,porDia,total/n);
+  setHTML('vgTabela','<table><tr><th>Dia</th><th>Sal colocado</th></tr>'+dias.slice().reverse().map(function(d){return '<tr><td>'+vgCurta(d)+'</td><td>'+vgNum(porDia[d],1)+' kg</td></tr>';}).join('')+'</table>');
+  // Consumo por lote
+  var lotes=D.lotes.filter(function(l){return porLote[l.id]||String(l.status_lote||'ATIVO').toUpperCase()==='ATIVO';}).map(function(l){
+    var cab=numeroAnimaisLote(l)||Number(l.quantidade_atual||0),kg=porLote[l.id]||0;return {l:l,cab:cab,kg:kg,g:cab?kg*1000/cab/n:null};
+  }).sort(function(a,b){return (b.g||-1)-(a.g||-1);});
+  var escala=Math.max(faixa.max*1.4,Math.max.apply(null,lotes.map(function(x){return x.g||0;}).concat([0]))*1.1);
+  setHTML('vgLotes',lotes.length?lotes.map(function(x){
+    var st=x.g==null?vgSt('neutro','?','Sem nº de animais'):!x.kg?vgSt('critico','!','Sem consumo'):x.g<faixa.min?vgSt('aviso','↓','Abaixo da faixa'):x.g>faixa.max?vgSt('aviso','↑','Acima da faixa'):vgSt('ok','✓','Na faixa');
+    var pct=function(v){return Math.min(100,100*v/escala).toFixed(1)+'%';};
+    return '<div class="vg-lote"><div><span class="nome">'+esc(x.l.nome_lote||'Lote')+'</span> <span class="small">· '+(x.cab?vgNum(x.cab)+' cab':'animais não informados')+' · '+vgNum(x.kg)+' kg</span></div><div class="valor">'+(x.g==null?'—':vgNum(x.g)+' g')+'</div>'
+      +(x.g==null?'':'<div class="vg-trilho" aria-hidden="true"><div class="alvo" style="left:'+pct(faixa.min)+';width:calc('+pct(faixa.max)+' - '+pct(faixa.min)+')"></div><div class="barra" style="width:'+pct(x.g)+'"></div><div class="val" style="left:'+pct(x.g)+'"></div></div>')
+      +'<div style="grid-column:1/-1">'+st+'</div></div>';
+  }).join(''):'<div class="vg-vazio">Cadastre lotes com a quantidade de animais e vincule aos cochos para ver o consumo por cabeça.</div>');
+  // Estoque e autonomia
+  setHTML('vgEstoque',D.estoque.length?D.estoque.map(function(p){
+    var ritmo=(porProd[p.nome_produto]||0)/n,saldo=Number(p.saldo||0),diasAut=ritmo>0?saldo/ritmo:null,min=Number(p.saldo_minimo_kg||0);
+    var st=saldo<=0?vgSt('critico','!','Sem estoque'):(min&&saldo<=min)?vgSt('critico','!','Abaixo do mínimo'):diasAut!=null&&diasAut<15?vgSt('aviso','!','Repor em breve'):vgSt('ok','✓','Estoque ok');
+    return '<div class="vg-prod"><div class="nome">'+esc(p.nome_produto)+'</div><div class="saldo">'+vgNum(saldo)+' kg</div><div class="det">'+(diasAut==null?'Sem consumo no período':'Dura cerca de '+vgNum(diasAut)+' dias · '+vgNum(ritmo,1)+' kg/dia')+(min?' · mínimo '+vgNum(min)+' kg':'')+'</div><div>'+st+'</div></div>';
+  }).join(''):'<div class="vg-vazio">Nenhum produto cadastrado.</div>');
+  // Cochos parados
+  var limite=new Date(new Date(hojeISO()+'T12:00:00Z').getTime()-7*864e5).toISOString().slice(0,10);
+  var parados=ativos.filter(function(c){return !ultimo[c.id]||ultimo[c.id]<limite;}).sort(function(a,b){return String(ultimo[a.id]||'').localeCompare(String(ultimo[b.id]||''));});
+  setHTML('vgCochos',parados.length?'<div class="vg-cochos">'+parados.slice(0,40).map(function(c){var u=ultimo[c.id];var d=u?Math.round((new Date(hojeISO()+'T12:00:00Z')-new Date(u+'T12:00:00Z'))/864e5):null;
+    return '<div class="vg-cocho"><b>'+esc(c.nome_cocho||c.codigo_cocho||'Cocho')+'</b><small>'+(d==null?'Sem abastecimento em 90 dias':'Último há '+d+' dias ('+vgCurta(u)+')')+'</small></div>';}).join('')+'</div>'+(parados.length>40?'<p class="small">E mais '+(parados.length-40)+' cochos.</p>':''):'<div class="vg-vazio">'+vgSt('ok','✓','Todos os cochos ativos foram abastecidos nos últimos 7 dias.')+'</div>');
+}
+function vgGrafico(dias,porDia,media){
+  var el=$('vgGrafico'),W=Math.max(300,el.clientWidth||600),H=240,m={t:14,r:12,b:26,l:46},iw=W-m.l-m.r,ih=H-m.t-m.b;
+  var max=Math.max.apply(null,dias.map(function(d){return porDia[d];}).concat([media,1]));
+  var passo=Math.pow(10,Math.floor(Math.log10(max/3)));[1,2,2.5,5,10].some(function(k){if(max/(k*passo)<=4){passo*=k;return true;}});
+  var topo=Math.ceil(max/passo)*passo,y=function(v){return m.t+ih-ih*v/topo;},bw=iw/dias.length,larg=Math.max(2,Math.min(24,bw-2));
+  var svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Sal colocado por dia nos últimos '+dias.length+' dias">';
+  for(var v=0;v<=topo+1e-9;v+=passo){svg+='<line x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="'+(v===0?'#b9cfc0':'#e7efe9')+'" stroke-width="1"/><text x="'+(m.l-6)+'" y="'+(y(v)+4)+'" text-anchor="end" font-size="11" fill="#607060">'+vgNum(v)+'</text>';}
+  var cada=dias.length<=10?1:dias.length<=31?5:15;
+  dias.forEach(function(d,i){
+    var x=m.l+i*bw+(bw-larg)/2,v=porDia[d],h=ih*v/topo,r=Math.min(4,larg/2,h);
+    svg+='<g class="barra" tabindex="0" data-i="'+i+'" aria-label="'+vgCurta(d)+': '+vgNum(v,1)+' kg"><rect class="hit" x="'+(m.l+i*bw)+'" y="'+m.t+'" width="'+bw+'" height="'+ih+'" fill="transparent"/>';
+    if(h>0.5){var yb=m.t+ih;svg+='<path d="M'+x+' '+yb+'V'+(yb-h+r)+'Q'+x+' '+(yb-h)+' '+(x+r)+' '+(yb-h)+'H'+(x+larg-r)+'Q'+(x+larg)+' '+(yb-h)+' '+(x+larg)+' '+(yb-h+r)+'V'+yb+'Z" fill="#198754"/>';}
+    svg+='</g>';
+    if((dias.length-1-i)%cada===0){svg+='<text x="'+(m.l+i*bw+bw/2)+'" y="'+(H-8)+'" text-anchor="middle" font-size="11" fill="#607060">'+vgCurta(d)+'</text>';}
+  });
+  if(media>0){var ym=y(media);svg+='<line x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+ym+'" y2="'+ym+'" stroke="#607060" stroke-width="1.5" stroke-dasharray="6 4" pointer-events="none"/><text x="'+(m.l+6)+'" y="'+(ym-6)+'" text-anchor="start" font-size="11" font-weight="700" fill="#4a5f50" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" pointer-events="none">média '+vgNum(media,1)+' kg</text>';}
+  el.innerHTML=svg+'</svg>';
+  var tip=$('vgTip'),mostrar=function(g){var i=Number(g.dataset.i),d=dias[i],bx=g.getBoundingClientRect(),pb=el.parentNode.getBoundingClientRect();
+    tip.innerHTML='<b>'+esc(new Date(d+'T12:00:00Z').toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit',timeZone:'UTC'}))+'</b>'+vgNum(porDia[d],1)+' kg';tip.hidden=false;
+    var lx=bx.left-pb.left+bx.width/2-tip.offsetWidth/2;tip.style.left=Math.max(0,Math.min(pb.width-tip.offsetWidth,lx))+'px';tip.style.top=(el.offsetTop+4)+'px';};
+  el.querySelectorAll('.barra').forEach(function(g){g.addEventListener('mouseenter',function(){mostrar(g);});g.addEventListener('focus',function(){mostrar(g);});g.addEventListener('mouseleave',function(){tip.hidden=true;});g.addEventListener('blur',function(){tip.hidden=true;});});
+}
+(function(){
+  var ligar=function(){
+    if(!$('visaoCard')){return;}
+    document.querySelectorAll('.vg-periodo [data-dias]').forEach(function(b){b.onclick=function(){localStorage.setItem('COCHO_VISAO_DIAS',b.dataset.dias);renderVisao();};});
+    var salvarFaixa=function(){var mi=Number(numBR($('vgMin').value)),ma=Number(numBR($('vgMax').value));if(mi>0&&ma>mi){localStorage.setItem('COCHO_VISAO_FAIXA',JSON.stringify({min:mi,max:ma}));renderVisao();}else{$('vgMin').value=vgFaixa().min;$('vgMax').value=vgFaixa().max;}};
+    $('vgMin').addEventListener('change',salvarFaixa);$('vgMax').addEventListener('change',salvarFaixa);
+    var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){if(_vgDados&&!$('view-painel').classList.contains('hidden')){renderVisao();}},200);});
+  };
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',ligar);}else{ligar();}
+})();
 function loadSession(){try{session=JSON.parse(localStorage.getItem(LS_SESSION)||'{}')||{};}catch(e){session={};}}
 Object.assign(window,{cmArquivarSelecionado,cmCarregarTudo,cmCentralizar,cmCentralizarSelecionado,cmMarcarDuplicado,cmMarcarPrincipal,cmReativarSelecionado,cmSalvarEdicao,cmSelecionar,cmVerHistoricoCocho,limparHigieneCochos,listarDuplicadosCochos,mesclarDuplicadosSelecionados,selecionarGrupoDuplicadoCocho});
 loadConfig();loadSession();
@@ -2211,7 +2550,7 @@ if(!localStorage.getItem(LS_SESSION+'_token')||!session.usuario||!(Date.parse(se
   document.querySelector('nav').hidden=true;
   document.querySelectorAll('.tab:not([data-tab="painel"]),#view-painel>.card:not(#acesso)').forEach(el=>el.hidden=true);
 }else{
-  $('acesso').hidden=true;carregarDia();listarPropriedades();listarLancamentos();listarUsuarios();listarProdutos();listarCochos();listarLotes();
+  $('acesso').hidden=true;carregarDia();carregarVisao();listarPropriedades();listarLancamentos();listarUsuarios();listarProdutos();listarCochos();listarLotes();
 }
 updateBadges();setInterval(updateBadges,10000);window.addEventListener('online',updateBadges);window.addEventListener('offline',updateBadges);
 })();

@@ -1,0 +1,38 @@
+begin;
+do $$
+declare codigo text:=gen_random_uuid()::text; k text:=gen_random_uuid()::text; pin text:=floor(random()*900000+100000)::text;
+ d jsonb:=jsonb_build_object('codigo',codigo,'fazenda','Teste isolado','nome','Teste','login','gestor','pin',pin);
+ t jsonb; x jsonb; item jsonb; f uuid; p uuid; c uuid; anterior uuid;
+begin
+ select id into anterior from public.propriedades limit 1;
+ insert into cocho_privado.convites_nova_fazenda(codigo_hash,chave) values(extensions.digest(codigo,'sha256'),k);
+ set local role anon;
+ if exists(select from public.propriedades) then raise exception 'anon'; end if;
+ if public.cocho_nova_fazenda(d-'codigo') is not null then raise exception 'sem convite'; end if;
+ if public.cocho_nova_fazenda(d) is distinct from k then raise exception 'cadastro'; end if;
+ if public.cocho_nova_fazenda(d) is not null then raise exception 'reuso'; end if;
+ t:=public.cocho_login(k,'gestor',pin,true);
+ f:=(t->'propriedade'->>'id')::uuid;
+ if f is null or f=anterior then raise exception 'login'; end if;
+ perform set_config('request.headers',jsonb_build_object('x-cocho-session',t->>'token')::text,true);
+ select to_jsonb(a)||jsonb_build_object('versao',updated_at,'municipio','Teste') into strict x from public.propriedades a;
+ if (x->>'id')::uuid<>f then raise exception 'isolamento'; end if;
+ begin perform public.cocho_salvar_propriedade(x-'telefone');raise exception 'parcial'; exception when raise_exception then if sqlerrm<>'CADASTRO_INCOMPLETO' then raise;end if;end;
+ perform public.cocho_salvar_propriedade(x);
+ begin perform public.cocho_salvar_propriedade(x||'{"versao":"2000-01-01"}');raise exception 'conflito'; exception when raise_exception then if sqlerrm<>'CADASTRO_DESATUALIZADO' then raise;end if;end;
+ insert into public.usuarios_app(propriedade_id,chave_fazenda,nome_usuario,login_usuario,pin_mascarado,perfil_usuario) values(f,k,'Campo','vaqueiro',pin,'FUNCIONARIO_CAMPO');
+ insert into public.produtos(propriedade_id,nome_produto) values(f,'Sal teste') returning id into p;
+ insert into public.cochos(propriedade_id,nome_cocho) values(f,'Cocho teste') returning id into c;
+ t:=public.cocho_login(k,'vaqueiro',pin,false);
+ if t is null then raise exception 'login Campo';end if;
+ perform set_config('request.headers',jsonb_build_object('x-cocho-session',t->>'token')::text,true);
+ if exists(select from public.propriedades) or not exists(select from public.produtos where id=p) or exists(select from public.cochos where propriedade_id<>f) then raise exception 'isolamento Campo'; end if;
+ begin perform public.cocho_salvar_propriedade(x);raise exception 'campo'; exception when raise_exception then if sqlerrm<>'SOMENTE_ADMINISTRADOR_DA_FAZENDA' then raise;end if;end;
+ item:=jsonb_build_object('propriedade_id',f,'usuario_id',t->'usuario'->>'id','produto_id',p,'cocho_id',c,'data_hora_iso',now(),'quantidade_kg',25,'id_operacao_cliente',gen_random_uuid());
+ perform public.cocho_enviar(item,null);
+ perform public.cocho_enviar(item,null);
+ reset role;
+ if (select count(*) from public.lancamentos_cocho where propriedade_id=f)<>1 then raise exception 'duplicado'; end if;
+end $$;
+select 'ok' resultado;
+rollback;

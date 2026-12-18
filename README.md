@@ -1,4 +1,4 @@
-# Cocho Central 7.8.0
+# Cocho Central 7.9.0
 
 ## Computador
 
@@ -38,3 +38,15 @@ Use Ver no mapa ou marque as camadas desejadas. Para trocar um mapa, arquive a v
 ## Satélite
 
 No painel diário e nos dois mapas de cochos, use Mapa ou Satélite no canto superior direito. O primeiro acesso usa Esri World Imagery. A preferência é salva por tela neste aparelho. A troca preserva o zoom, os pontos e os limites da fazenda. As imagens exigem internet e podem ser de datas diferentes.
+
+## Cadastro da propriedade
+
+Em Propriedades, o administrador completa os dados da fazenda conectada: nome, proprietário, CPF/CNPJ, município, UF, telefone, CAR, área total em hectares e coordenadas da sede. Use Capturar GPS atual na sede ou digite as coordenadas. Vírgula decimal é aceita. A chave, o status e o PIN da fazenda não mudam por esta tela. O salvamento usa cocho_salvar_propriedade, que só aceita administradores da própria fazenda.
+
+Aplique a migração 20261217040000_cadastro_propriedade.sql antes de publicar esta versão da Central. O teste fica em supabase/tests/cadastro_propriedade.sql.
+
+## Fazenda independente
+
+Na tela de entrada, abra **Cadastrar nova fazenda**. Cada convite privado é válido para uma fazenda e expira em 14 dias. Informe os nomes da fazenda e do administrador, um usuário e um PIN de 6 a 12 números. Guarde a chave e entre. Em Propriedades, complete os dados. Em Usuários, crie um FUNCIONARIO_CAMPO ativo com PIN próprio. Cadastre produtos, saldo inicial, cochos e lotes. No Campo, use a chave da nova fazenda, o login do funcionário e seu PIN com internet no primeiro acesso.
+
+A migração 20261217150000_nova_fazenda.sql complementa a anterior com convites, proteção de leitura e conferência da versão ao salvar. Execute os testes em ambiente isolado.
