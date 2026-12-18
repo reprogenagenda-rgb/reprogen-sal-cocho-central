@@ -339,7 +339,12 @@ window.MapasFazenda = (function(){
       }catch(e){avisar(erro(e),true);}finally{travar(false);}
     };
     $('mfAtualizar').onclick=carregar;$('mfArquivoMorto').onchange=render;
-    return {abrir(){if(!pronto)carregar();},rever(){if(preview)enquadrar(preview);}};
+    return {buscarPonto(p){
+      $('carBox').open=true;
+      $('carBox').scrollIntoView({block:'center'});
+      if(!$('carUF').value){resetBusca();ponto=p;$('carRepeat').hidden=false;carMsg('Selecione a UF e toque em Buscar de novo.');return;}
+      buscar(p);
+    },abrir(){if(!pronto)carregar();},rever(){if(preview)enquadrar(preview);}};
   }
   return {criar,ler,camada};
 })();

@@ -165,13 +165,30 @@ if('serviceWorker' in navigator) navigator.serviceWorker.register('./service-wor
 .mfLinha i{display:inline-block;width:13px;height:13px;margin:0 8px;border-radius:3px}
 .mfLinha button,#mfAtualizar{background:#e6f2ec;color:#164d39}
 </style>
-</head>
+<style>
+:root{--g:#0e5846;--line:#d7e3db}body{background:#f4f7f3;color:#173f35}main{padding:12px 16px 44px}
+header{background:#103f35}header .top{max-width:1150px;margin:auto}nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;overflow:visible}
+nav .tab{margin:0;display:flex;align-items:center;justify-content:center;gap:7px;font-size:14px;min-height:52px;font-weight:700;padding:9px 2px}
+nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+nav .tab.active{background:#124c3e;color:white}nav .active svg{color:#d6ef94}
+.subnav{display:flex;flex-wrap:wrap;gap:6px;padding:6px 0 10px}
+.subnav button{background:transparent;color:#36594e;font-weight:700;min-height:40px;border-radius:9px;margin:0;padding:9px 14px;font-size:14px}
+.subnav button.active{background:#d8ecde;color:#104e39}
+.xyPanel{border:1px solid #c6dfd1;background:#eff7f2;padding:15px;border-radius:14px;margin:13px 0}
+.xyPanel h3{margin:0 0 5px}.xyPair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.xyField{display:flex;gap:5px;align-items:center}.xyField input{min-width:0;flex:1;margin:0;font-variant-numeric:tabular-nums;font-size:16px}
+.xyField button{background:#deede4;color:#0d503d;min-width:46px;min-height:45px;font-size:21px;margin:0;padding:7px;border:1px solid #add2bc}
+.xyHint{margin:6px 0;line-height:1.5;font-size:14px;color:#375f52;overflow-wrap:anywhere}
+.xyHint.error{color:#942d15;font-weight:700}.xyPanel button{min-height:44px}
+#mapaCochosIntegrado{scroll-margin-top:115px}#cmFichaResumo,.xyPanel,.subnav{scroll-margin-top:125px}
+#view-suporte summary{padding:12px;cursor:pointer;font-weight:700}#view-suporte .view{display:block}
+@media(max-width:840px){main{padding:7px 9px 36px}nav{grid-template-columns:repeat(3,minmax(0,1fr))}nav .tab{font-size:13px;min-height:55px;flex-direction:column;gap:4px}.subnav button{padding:8px 10px;font-size:13px}.card{min-width:0}.xyPair{grid-template-columns:1fr}.xyPanel{padding:11px}.xyPanel>button{width:100%;margin:4px 0}.sessionbar{overflow-wrap:anywhere}.grid>*{min-width:0}}
+</style></head>
 <body>
 <header><div class="top"><div><h1>Cocho Central</h1><div class="sub">Abastecimentos e estoque da fazenda</div></div><div class="badges"><button type="button" id="instalarPC" hidden>Instalar no computador</button><span id="netBadge" class="badge">Online?</span><span id="cloudBadge" class="badge warn">Supabase não testado</span><span id="sessBadge" class="badge blue">Sem propriedade ativa</span><span id="hourBadge" class="badge">Brasília</span></div></div><div id="comoInstalar" role="status" hidden>Abra esta página no Edge ou Chrome e procure o ícone de instalação na barra de endereço. Se já instalou, procure Cocho Central no menu Iniciar.</div></header>
 <main>
-<nav>
-<button class="tab active" data-tab="painel" onclick="showTab('painel')">Painel</button><button class="tab" data-tab="config" onclick="showTab('config')">Config Supabase</button><button class="tab" data-tab="propriedades" onclick="showTab('propriedades')">Propriedades</button><button class="tab" data-tab="usuarios" onclick="showTab('usuarios')">Usuários</button><button class="tab" data-tab="produtos" onclick="showTab('produtos')">Produtos</button><button class="tab" data-tab="estoque" onclick="showTab('estoque')">Estoque</button><button class="tab" data-tab="lotes" onclick="showTab('lotes')">Lotes</button><button class="tab" data-tab="cochosmapa" onclick="showTab('cochosmapa')">Cochos / Mapa</button><button class="tab" data-tab="cochos" onclick="showTab('cochos')">Cochos GPS</button><button class="tab" data-tab="mapacochos" onclick="showTab('mapacochos')">Mapa de Cochos</button><button class="tab" data-tab="higiene" onclick="showTab('higiene')">Higienizar Cochos</button><button class="tab" data-tab="cochosprov" onclick="showTab('cochosprov')">Cochos Provisórios</button><button class="tab" data-tab="lancamentos" onclick="showTab('lancamentos')">Lançamentos</button><button class="tab" data-tab="historico" onclick="showTab('historico')">Histórico</button><button class="tab" data-tab="relatorios" onclick="showTab('relatorios')">Relatórios</button><button class="tab" data-tab="fechamento" onclick="showTab('fechamento')">Fechamento</button><button class="tab" data-tab="gerencial" onclick="showTab('gerencial')">Gerencial</button><button class="tab" data-tab="campo" onclick="showTab('campo')">Base Campo</button><button class="tab" data-tab="diagnostico" onclick="showTab('diagnostico')">Diagnóstico</button>
-</nav>
+<nav aria-label="Menu principal"><button class="tab active" data-tab="painel" data-menu="0" onclick="showTab('painel')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z"/></svg>Início</button><button class="tab" data-tab="cochosmapa" data-menu="1" onclick="showTab('cochosmapa')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z M9 3v15M15 6v15"/></svg>Mapa</button><button class="tab" data-tab="estoque" data-menu="2" onclick="showTab('estoque')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4-9 5z M3 7v10l9 5 9-5V7M12 12v10"/></svg>Estoque</button><button class="tab" data-tab="lancamentos" data-menu="3" onclick="showTab('lancamentos')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4H3v17h18V4h-4 M8 2h8v5H8z M8 12h8M8 16h5"/></svg>Lançamentos</button><button class="tab" data-tab="relatorios" data-menu="4" onclick="showTab('relatorios')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18 M8 16V9m5 7V4m5 12v-5"/></svg>Relatórios</button><button class="tab" data-tab="propriedades" data-menu="5" onclick="showTab('propriedades')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h4m4 0h10M3 18h10m4 0h4M3 12h8m4 0h6 M7 4h4v4H7z M11 10h4v4h-4zM13 16h4v4h-4z"/></svg>Gestão</button></nav>
+<div class="subnav" data-section="1" hidden><button data-page="cochosmapa" onclick="showTab('cochosmapa')">Mapa da fazenda</button><button data-page="cochos" onclick="showTab('cochos')">Novo cocho</button><button data-page="cochosprov" onclick="showTab('cochosprov')">Provisórios</button><button data-page="higiene" onclick="showTab('higiene')">Duplicidades</button></div><div class="subnav" data-section="2" hidden><button data-page="estoque" onclick="showTab('estoque')">Saldo e movimentações</button><button data-page="produtos" onclick="showTab('produtos')">Produtos</button></div><div class="subnav" data-section="3" hidden><button data-page="lancamentos" onclick="showTab('lancamentos')">Registrar</button><button data-page="historico" onclick="showTab('historico')">Histórico</button></div><div class="subnav" data-section="4" hidden><button data-page="relatorios" onclick="showTab('relatorios')">Consumo por cocho</button><button data-page="fechamento" onclick="showTab('fechamento')">Fechamento</button><button data-page="gerencial" onclick="showTab('gerencial')">Gerencial</button></div><div class="subnav" data-section="5" hidden><button data-page="propriedades" onclick="showTab('propriedades')">Propriedade</button><button data-page="usuarios" onclick="showTab('usuarios')">Usuários</button><button data-page="lotes" onclick="showTab('lotes')">Lotes</button><button data-page="suporte" onclick="showTab('suporte')">Suporte</button></div>
 <div class="sessionbar" id="sessionCompact"><b>Sessão:</b> sem propriedade ativa. <button class="gray" onclick="limparSessao()" style="padding:6px 9px;font-size:12px">Sair</button></div>
 
 <div id="view-painel" class="view">
@@ -227,7 +244,7 @@ if('serviceWorker' in navigator) navigator.serviceWorker.register('./service-wor
 <button onclick="showTab('cochosmapa')">Gerenciar cochos no mapa</button></section>
 <section><h3>Estoque atual na nuvem</h3><div id="diaEstoque"></div>
 <button onclick="showTab('estoque')">Registrar entrada ou ajuste</button>
-<button onclick="showTab('produtos');listarProdutos()">Produtos</button></section></div>
+<button onclick="showTab('produtos')">Produtos</button></section></div>
 <h3>Registros do dia</h3><div id="diaLista" class="tablewrap"></div>
 </div><div class="card"><h2>Cadastros da fazenda</h2><div class="kpirow"><div class="kpi"><b id="kProps">0</b><br><span class="small">Propriedades</span></div><div class="kpi"><b id="kUsers">0</b><br><span class="small">Usuários</span></div><div class="kpi"><b id="kProd">0</b><br><span class="small">Produtos</span></div><div class="kpi"><b id="kLotes">0</b><br><span class="small">Lotes</span></div><div class="kpi"><b id="kCochos">0</b><br><span class="small">Cochos</span></div><div class="kpi"><b id="kLanc">0</b><br><span class="small">Lançamentos</span></div></div><button class="blue" onclick="testSupabase(this)">Testar Supabase</button><button onclick="listarPropriedades(this)">Listar Propriedades</button><pre id="painelOut">Aguardando teste...</pre></div></div>
 
@@ -263,12 +280,12 @@ if('serviceWorker' in navigator) navigator.serviceWorker.register('./service-wor
 <details class="pf-tec"><summary>Detalhes técnicos</summary><pre id="propOut">Sem operação.</pre></details>
 </div></div>
 
-<div id="view-usuarios" class="view hidden"><div class="card"><h2>Usuários da Propriedade Ativa</h2><div class="small">Propriedade ativa: <b id="u_prop_ativa">-</b></div><div class="grid"><div class="col-6"><label>Nome do usuário</label><input id="u_nome" placeholder="MARCELO"></div><div class="col-6"><label>Login</label><input id="u_login" placeholder="marcelo"></div><div class="col-4"><label>PIN (4 a 12 números)</label><input type="password" id="u_pin" placeholder="PIN"></div><div class="col-4"><label>Perfil</label><select id="u_perfil"><option>FUNCIONARIO_CAMPO</option><option>PROPRIETARIO</option><option>ADMIN_CONSULTORIA</option></select></div><div class="col-4"><label>Status</label><select id="u_status"><option>ATIVO</option><option>INATIVO</option></select></div></div><button onclick="criarUsuario(this)">Criar Usuário</button><button class="blue" onclick="listarUsuarios(this)">Listar Usuários</button><pre id="userOut">Sem operação.</pre></div><div class="card tablewrap"><h3>Usuários</h3><div id="userTable"></div></div></div>
+<div id="view-usuarios" class="view hidden"><div class="card"><h2>Usuários da Propriedade Ativa</h2><div class="small">Propriedade ativa: <b id="u_prop_ativa">-</b></div><div class="grid"><div class="col-6"><label>Nome do usuário</label><input id="u_nome" placeholder="Nome"></div><div class="col-6"><label>Login</label><input id="u_login" placeholder="marcelo"></div><div class="col-4"><label>PIN (4 a 12 números)</label><input type="password" id="u_pin" placeholder="PIN"></div><div class="col-4"><label>Perfil</label><select id="u_perfil"><option>FUNCIONARIO_CAMPO</option><option>PROPRIETARIO</option><option>ADMIN_CONSULTORIA</option></select></div><div class="col-4"><label>Status</label><select id="u_status"><option>ATIVO</option><option>INATIVO</option></select></div></div><button onclick="criarUsuario(this)">Criar Usuário</button><button class="blue" onclick="listarUsuarios(this)">Listar Usuários</button><pre id="userOut">Sem operação.</pre></div><div class="card tablewrap"><h3>Usuários</h3><div id="userTable"></div></div></div>
 
 <div id="view-produtos" class="view hidden"><div class="card"><h2>Produtos da Propriedade Ativa</h2><div class="small">Propriedade ativa: <b id="pr_prop_ativa">-</b></div><div class="grid"><div class="col-6"><label>Nome do produto</label><input id="prod_nome" placeholder="SAL MINERAL TESTE 01"></div><div class="col-6"><label>Tipo</label><select id="prod_tipo"><option>SAL_MINERAL</option><option>SUPLEMENTO</option><option>CONCENTRADO</option><option>FORRAGEM</option><option>OUTRO</option></select></div><div class="col-4"><label>Fabricante</label><input id="prod_fab" placeholder="opcional"></div><div class="col-4"><label>Unidade padrão</label><input id="prod_un" value="SACO"></div><div class="col-2"><label>Kg por unidade</label><input id="prod_kg" type="number" step="0.001" value="30"></div>
 <div class="col-2"><label>Preço/unidade R$</label><input id="prod_preco_un" type="number" step="0.01" placeholder="ex.: 135"></div>
 <div class="col-2"><label>Preço/kg R$</label><input id="prod_preco_kg" type="number" step="0.0001" placeholder="auto/opcional"></div>
-<div class="col-2"><label>Saldo mínimo kg</label><input id="prod_min" type="number" step="0.001" value="60"></div></div><button onclick="criarProduto(this)">Criar Produto</button><button class="blue" onclick="listarProdutos(this)">Listar Produtos</button><button class="warn" onclick="preencherTesteProduto()">Preencher Teste</button><pre id="prodOut">Sem operação.</pre></div><div class="card tablewrap"><h3>Produtos</h3><div id="prodTable"></div></div></div>
+<div class="col-2"><label>Saldo mínimo kg</label><input id="prod_min" type="number" step="0.001" value="60"></div></div><button onclick="criarProduto(this)">Criar Produto</button><button class="blue" onclick="listarProdutos(this)">Listar Produtos</button><pre id="prodOut">Sem operação.</pre></div><div class="card tablewrap"><h3>Produtos</h3><div id="prodTable"></div></div></div>
 
 
 <div id="view-estoque" class="view hidden">
@@ -301,14 +318,14 @@ if('serviceWorker' in navigator) navigator.serviceWorker.register('./service-wor
 </div>
 
 
-<div id="view-lotes" class="view hidden"><div class="card"><h2>Lotes da Propriedade Ativa</h2><div class="small">Propriedade ativa: <b id="l_prop_ativa">-</b></div><div class="grid"><div class="col-6"><label>Nome do lote</label><input id="l_nome" placeholder="LOTE TESTE 01"></div><div class="col-3"><label>Categoria</label><select id="l_cat"><option>VACAS</option><option>NOVILHAS</option><option>BEZERROS</option><option>BEZERRAS</option><option>GARROTES</option><option>OUTRO</option></select></div><div class="col-3"><label>Quantidade de animais</label><input id="l_qtd" type="number" value="0"></div><div class="col-6"><label>Área/Pasto</label><input id="l_area" placeholder="PASTO 01"></div><div class="col-6"><label>Status</label><select id="l_status"><option>ATIVO</option><option>INATIVO</option></select></div><div class="col-12"><label>Observação</label><input id="l_obs" placeholder="opcional"></div></div><button onclick="criarLote(this)">Criar Lote</button><button class="blue" onclick="listarLotes(this)">Listar Lotes</button><button class="warn" onclick="preencherTesteLote()">Preencher Teste</button><pre id="loteOut">Sem operação.</pre></div><div class="card tablewrap"><h3>Lotes</h3><div id="loteTable"></div></div></div>
+<div id="view-lotes" class="view hidden"><div class="card"><h2>Lotes da Propriedade Ativa</h2><div class="small">Propriedade ativa: <b id="l_prop_ativa">-</b></div><div class="grid"><div class="col-6"><label>Nome do lote</label><input id="l_nome" placeholder="LOTE TESTE 01"></div><div class="col-3"><label>Categoria</label><select id="l_cat"><option>VACAS</option><option>NOVILHAS</option><option>BEZERROS</option><option>BEZERRAS</option><option>GARROTES</option><option>OUTRO</option></select></div><div class="col-3"><label>Quantidade de animais</label><input id="l_qtd" type="number" value="0"></div><div class="col-6"><label>Área/Pasto</label><input id="l_area" placeholder="PASTO 01"></div><div class="col-6"><label>Status</label><select id="l_status"><option>ATIVO</option><option>INATIVO</option></select></div><div class="col-12"><label>Observação</label><input id="l_obs" placeholder="opcional"></div></div><button onclick="criarLote(this)">Criar Lote</button><button class="blue" onclick="listarLotes(this)">Listar Lotes</button><pre id="loteOut">Sem operação.</pre></div><div class="card tablewrap"><h3>Lotes</h3><div id="loteTable"></div></div></div>
 
 
 <div id="view-cochosmapa" class="view hidden">
   <div class="card">
-    <h2>Cochos / Mapa</h2>
+    <h2>Mapa da fazenda</h2>
     <div class="okbox">
-      Fluxo principal: veja o mapa, selecione o cocho, confira a ficha, edite/arquive/mescle e acompanhe o consumo do lote vinculado. O cocho é o ponto físico fixo; a análise gerencial é do lote.
+      Selecione um cocho no mapa para editar a ficha. Para localizar um ponto, digite as coordenadas abaixo ou use a busca de CAR.
     </div>
     <div class="grid">
       <div class="col-4"><label>Mostrar</label><select id="cmFiltro"><option value="TODOS">Todos</option><option value="ATIVOS">Ativos</option><option value="PROVISORIOS">Provisórios</option><option value="ARQUIVADOS">Arquivados</option></select></div>
@@ -355,7 +372,17 @@ if('serviceWorker' in navigator) navigator.serviceWorker.register('./service-wor
       <div id="mfLista"></div>
       <label><input id="mfArquivoMorto" type="checkbox"> Mostrar arquivados</label>
     </section>
-    <div id="mapaCochosIntegrado"></div>
+    <section class="xyPanel">
+<h3>Localizar por coordenadas</h3>
+<p class="xyHint">Digite os graus decimais com vírgula ou ponto. Use ± para mudar o sinal. Sul e oeste são negativos.</p>
+<div class="xyPair"><div><label for="pt_lat">Latitude</label><input id="pt_lat" placeholder="-1,769237"></div><div><label for="pt_lng">Longitude</label><input id="pt_lng" placeholder="-47,437357"></div></div>
+<button id="ptVer">Ver ponto no mapa</button>
+<button class="blue" id="ptCAR">Buscar CAR neste ponto</button>
+<button id="ptNovo">Novo cocho aqui</button>
+<button class="gray" id="ptFicha">Usar no cocho selecionado</button>
+<button class="gray" id="ptLimpar">Limpar ponto</button>
+<div id="ptMsg" role="status" class="xyHint"></div></section>
+<div id="mapaCochosIntegrado"></div>
   </div>
 
   <div class="card">
@@ -368,17 +395,17 @@ if('serviceWorker' in navigator) navigator.serviceWorker.register('./service-wor
       <div><label>Status</label><select id="cm_status"><option value="ATIVO">ATIVO</option><option value="INATIVO">INATIVO</option><option value="PROVISORIO_PENDENTE_CONFIRMACAO">PROVISORIO_PENDENTE_CONFIRMACAO</option><option value="DUPLICADO_ARQUIVADO">DUPLICADO_ARQUIVADO</option></select></div>
       <div><label>Lote vinculado</label><select id="cm_lote"></select></div>
       <div><label>Raio aceito (m)</label><input id="cm_raio" type="number" value="50"></div>
-      <div><label>GPS lat</label><input id="cm_lat" readonly></div>
-      <div><label>GPS lng</label><input id="cm_lng" readonly></div>
+      <div><label>Latitude</label><input id="cm_lat"></div>
+      <div><label>Longitude</label><input id="cm_lng"></div>
       <div><label>Precisão GPS (m)</label><input id="cm_acc" readonly></div>
       <div><label>Comprimento (m) opcional</label><input id="cm_comprimento" type="number" step="0.01"></div>
       <div><label>Largura da boca (m) opcional</label><input id="cm_largura" type="number" step="0.01"></div>
       <div><label>Foto URL/base64 opcional</label><input id="cm_foto"></div>
       <div class="col-12"><label>Observações</label><input id="cm_obs"></div>
-      <div class="col-12"><label>Motivo da alteração/arquivamento</label><input id="cm_motivo" value="Ajuste pela Central V8.0.0"></div>
+      <div class="col-12"><label>Motivo da alteração/arquivamento</label><input id="cm_motivo" value="Ajuste pela Central V9.0.0"></div>
     </div>
     <div class="fichaActions">
-      <button class="green" onclick="cmSalvarEdicao(this)">Salvar edição</button>
+      <div class="xyHint" id="cmMsg" role="status"></div><button id="cmVer" class="blue">Conferir posição no mapa</button><button class="green" onclick="cmSalvarEdicao(this)">Salvar edição</button>
       <button class="warn" onclick="cmArquivarSelecionado(this)">Arquivar/Inativar</button>
       <button class="blue" onclick="cmReativarSelecionado(this)">Reativar</button>
       <button onclick="cmMarcarPrincipal()">Marcar como principal</button>
@@ -400,7 +427,7 @@ if('serviceWorker' in navigator) navigator.serviceWorker.register('./service-wor
   </div>
 </div>
 
-<div id="view-cochos" class="view hidden"><div class="card"><h2>Cochos com GPS</h2><div class="small">Propriedade ativa: <b id="c_prop_ativa">-</b></div><div class="grid"><div class="col-6"><label>Nome do cocho</label><input id="c_nome" placeholder="COCHO TESTE 01"></div><div class="col-3"><label>Código</label><input id="c_codigo" placeholder="CCH-01"></div><div class="col-3"><label>Tipo</label><select id="c_tipo"><option>COCHO_SAL</option><option>COCHO_MINERAL</option><option>COCHO_PROTEINADO</option><option>COCHO_RACAO</option><option>BEBEDOURO</option><option>OUTRO</option></select></div><div class="col-6"><label>Lote vinculado</label><select id="c_lote"><option value="">Sem lote</option></select></div><div class="col-6"><label>Área/Pasto</label><input id="c_area" placeholder="PASTO 01"></div><div class="col-4"><label>Latitude</label><input id="c_lat" placeholder="-1.234567"></div><div class="col-4"><label>Longitude</label><input id="c_lng" placeholder="-47.123456"></div><div class="col-4"><label>Precisão GPS (m)</label><input id="c_acc" placeholder="opcional"></div><div class="col-6"><label>Responsável GPS</label><input id="c_resp" placeholder="MARCELO"></div><div class="col-6"><label>Status</label><select id="c_status"><option>ATIVO</option><option>INATIVO</option></select></div><div class="col-12"><label>Observação</label><input id="c_obs" placeholder="opcional"></div></div><button class="blue" onclick="capturarGPSCocho(this)">Capturar GPS atual</button><button onclick="criarCocho(this)">Criar Cocho</button><button class="blue" onclick="listarCochos(this)">Listar Cochos</button><button class="warn" onclick="preencherTesteCocho()">Preencher Teste</button><pre id="cochoOut">Sem operação.</pre></div><div class="card tablewrap"><h3>Cochos</h3><div id="cochoTable"></div></div></div>
+<div id="view-cochos" class="view hidden"><div class="card"><h2>Cadastrar cocho</h2><div class="small">Propriedade ativa: <b id="c_prop_ativa">-</b></div><div class="grid"><div class="col-6"><label>Nome do cocho</label><input id="c_nome" placeholder="Ex.: Cocho do pasto norte"></div><div class="col-3"><label>Código</label><input id="c_codigo" placeholder="CCH-01"></div><div class="col-3"><label>Tipo</label><select id="c_tipo"><option>COCHO_SAL</option><option>COCHO_MINERAL</option><option>COCHO_PROTEINADO</option><option>COCHO_RACAO</option><option>BEBEDOURO</option><option>OUTRO</option></select></div><div class="col-6"><label>Lote vinculado</label><select id="c_lote"><option value="">Sem lote</option></select></div><div class="col-6"><label>Área/Pasto</label><input id="c_area" placeholder="PASTO 01"></div><div class="col-4"><label>Latitude</label><input id="c_lat" placeholder="-1.234567"></div><div class="col-4"><label>Longitude</label><input id="c_lng" placeholder="-47.123456"></div><div class="col-4"><label>Precisão GPS (m)</label><input id="c_acc" placeholder="opcional"></div><div class="col-6"><label>Responsável GPS</label><input id="c_resp" placeholder="Nome"></div><div class="col-6"><label>Status</label><select id="c_status"><option>ATIVO</option><option>INATIVO</option></select></div><div class="col-12"><label>Observação</label><input id="c_obs" placeholder="opcional"></div></div><button class="blue" onclick="capturarGPSCocho(this)">Capturar GPS atual</button><button id="cVer">Ver ponto no mapa</button><button onclick="criarCocho(this)">Criar cocho</button><div class="xyHint" id="cMsg" role="status"></div><button class="blue" onclick="listarCochos(this)">Listar Cochos</button><pre id="cochoOut">Sem operação.</pre></div><div class="card tablewrap"><h3>Cochos</h3><div id="cochoTable"></div></div></div>
 
 
 
@@ -437,7 +464,7 @@ if('serviceWorker' in navigator) navigator.serviceWorker.register('./service-wor
     <button class="blue" onclick="diagnosticoCochosSeguro(this)">Puxar cochos agora</button>
     <button class="green" onclick="listarDuplicadosCochos(this)">Listar duplicados</button>
     <button onclick="limparHigieneCochos()">Limpar</button>
-    <pre id="higieneOut">Sem consulta.</pre><div class="small">Na V8.0.0 a consulta roda automaticamente ao abrir a aba. Se continuar “Sem consulta”, o JS não executou.</div>
+    <pre id="higieneOut">Sem consulta.</pre><div class="small">Na V9.0.0 a consulta roda automaticamente ao abrir a aba. Se continuar “Sem consulta”, o JS não executou.</div>
   </div>
   <div class="card tablewrap">
     <h3>Grupos suspeitos</h3>
@@ -474,7 +501,7 @@ if('serviceWorker' in navigator) navigator.serviceWorker.register('./service-wor
 </div>
 
 <div id="view-cochosprov" class="view hidden">
-<div class="card"><h2>Listar Provisórios Cloud Fix</h2><div class="okbox">Cochos provisórios vêm do Campo. A Central confirma como oficial, consolida duplicados por código/GPS e transfere todo o histórico para o cocho oficial.</div><button class="blue" onclick="listarCochosProvisorios(this)">Listar Provisórios</button><button onclick="limparEditorCochoProv()">Limpar editor</button><pre id="provOut">Sem consulta.</pre></div>
+<div class="card"><h2>Revisar cochos provisórios</h2><div class="okbox">Cochos provisórios vêm do Campo. A Central confirma como oficial, consolida duplicados por código/GPS e transfere todo o histórico para o cocho oficial.</div><button class="blue" onclick="listarCochosProvisorios(this)">Listar Provisórios</button><button onclick="limparEditorCochoProv()">Limpar editor</button><pre id="provOut">Sem consulta.</pre></div>
 <div class="card tablewrap"><h3>Provisórios encontrados</h3><div id="provTable"></div></div>
 <div class="card"><h3>Revisar e confirmar</h3><div class="grid">
 <div class="col-6"><label>ID provisório</label><input id="prov_id" readonly></div>
@@ -507,7 +534,7 @@ if('serviceWorker' in navigator) navigator.serviceWorker.register('./service-wor
       <div class="col-12"><label>Observação</label><input id="lan_obs" placeholder="Ex.: cocho vazio / abastecimento normal / sobrou sal"></div>
     </div>
     <button class="blue" onclick="capturarGPSLancamento(this)">Capturar GPS do lançamento</button>
-    <button class="warn" onclick="preencherTesteLancamento()">Preencher Teste</button>
+
     <button onclick="criarLancamento(this)">Salvar Lançamento</button>
     <button class="blue" onclick="listarLancamentos(this)">Listar Lançamentos</button>
     <pre id="lanOut">Sem operação.</pre>
@@ -635,15 +662,15 @@ if('serviceWorker' in navigator) navigator.serviceWorker.register('./service-wor
   <div class="card tablewrap"><h3>Resumo por Cocho / Lote</h3><div id="gerCochoTable"></div></div>
 </div>
 
-<div id="view-campo" class="view hidden"><div class="card"><h2>Base para App Campo V1.0</h2><p class="small">Mostra o que o App Campo deverá baixar antes do serviço para funcionar offline.</p><div class="sessionbar"><b>Propriedade ativa:</b> <span id="campoPropAtiva">-</span><br><b>Chave:</b> <span id="campoChave">-</span><br><b>Última atualização:</b> <span id="campoAtualizacao">-</span></div><div class="kpirow"><div class="kpi"><b id="bcUsuarios">0</b><br><span class="small">Usuários</span></div><div class="kpi"><b id="bcProdutos">0</b><br><span class="small">Produtos</span></div><div class="kpi"><b id="bcLotes">0</b><br><span class="small">Lotes</span></div><div class="kpi"><b id="bcCochos">0</b><br><span class="small">Cochos</span></div><div class="kpi"><b id="bcAreas">0</b><br><span class="small">Áreas</span></div><div class="kpi"><b id="bcStatus">-</b><br><span class="small">Status</span></div></div><button class="blue" onclick="montarBaseCampo(this)">Montar Base Campo</button><button onclick="baixarBaseCampo()">Baixar JSON da Base</button><button class="gray" onclick="limparBaseCampo()">Limpar Base Local</button><pre id="campoOut">Monte a base depois de ativar uma propriedade.</pre></div></div>
+<div id="view-campo" class="view hidden"><div class="card"><h2>Base manual do Campo</h2><p class="small">Mostra o que o App Campo deverá baixar antes do serviço para funcionar offline.</p><div class="sessionbar"><b>Propriedade ativa:</b> <span id="campoPropAtiva">-</span><br><b>Chave:</b> <span id="campoChave">-</span><br><b>Última atualização:</b> <span id="campoAtualizacao">-</span></div><div class="kpirow"><div class="kpi"><b id="bcUsuarios">0</b><br><span class="small">Usuários</span></div><div class="kpi"><b id="bcProdutos">0</b><br><span class="small">Produtos</span></div><div class="kpi"><b id="bcLotes">0</b><br><span class="small">Lotes</span></div><div class="kpi"><b id="bcCochos">0</b><br><span class="small">Cochos</span></div><div class="kpi"><b id="bcAreas">0</b><br><span class="small">Áreas</span></div><div class="kpi"><b id="bcStatus">-</b><br><span class="small">Status</span></div></div><button class="blue" onclick="montarBaseCampo(this)">Montar Base Campo</button><button onclick="baixarBaseCampo()">Baixar JSON da Base</button><button class="gray" onclick="limparBaseCampo()">Limpar Base Local</button><pre id="campoOut">Monte a base depois de ativar uma propriedade.</pre></div></div>
 
 <div id="view-diagnostico" class="view hidden"><div class="card"><h2>Diagnóstico</h2><button class="blue" onclick="testSupabase(this)">Testar conexão</button><button onclick="diagnostico()">Diagnóstico completo</button><button class="gray" onclick="downloadLocalState()">Baixar estado local</button><pre id="diagOut">Sem diagnóstico.</pre></div></div>
-<div class="footer">Cocho Central 8.0.0 · Reprogen</div>
+<div class="footer">Cocho Central 9.0.0 · Reprogen</div>
 </main>
 <script>
 (function(){
 'use strict';
-var APP_VERSION='APP COCHO CENTRAL V8.0.0 SUPABASE — BOTÕES FIX';
+var APP_VERSION='APP COCHO CENTRAL V9.0.0 SUPABASE — BOTÕES FIX';
 var DEFAULT_URL='https://wxnsyozjiosbdwxpodbf.supabase.co';
 var LS_CFG='APP_COCHO_SUPABASE_CFG_V1';
 var LS_SESSION='APP_COCHO_SUPABASE_SESSION_V1';
@@ -655,7 +682,14 @@ function $(id){return document.getElementById(id);}
 function setTxt(id,val){var el=$(id); if(el){el.textContent=val;}}
 function setHTML(id,val){var el=$(id); if(el){el.innerHTML=val;}}
 function nowBR(){try{return new Date().toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'});}catch(e){return new Date().toLocaleString();}}
-function setOut(id,obj){var el=$(id);if(el){el.textContent=(typeof obj==='string')?obj:JSON.stringify(obj,null,2);}}
+function setOut(id,obj){
+  const el=$(id);if(!el)return;
+  el.textContent=typeof obj==='string'?obj:JSON.stringify(obj,null,2);
+  const aviso=$(id+'Aviso');if(!aviso)return;
+  const falha=obj?.ok===false;
+  const texto=typeof obj==='string'?obj:obj?.mensagem||(falha?String(obj.erro||'Verifique os dados.').replace(/_/g,' '):obj?.total!=null?obj.total+' registros encontrados.':obj?.total_lancamentos!=null?obj.total_lancamentos+' lançamentos no período.':'');
+  aviso.textContent=texto;aviso.classList.toggle('error',falha);
+}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];});}
 function normalizar(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]+/g,'');}
 function genChave(nome){return 'COCHO-'+normalizar(nome).slice(0,18)+'-'+Math.random().toString(36).slice(2,6).toUpperCase()+'-'+new Date().getFullYear();}
@@ -697,8 +731,23 @@ window.showTab=function(tab){
   var views=document.querySelectorAll('.view'),tabs=document.querySelectorAll('.tab'),i;
   for(i=0;i<views.length;i++){views[i].classList.add('hidden');}
   for(i=0;i<tabs.length;i++){tabs[i].classList.remove('active');}
+  if(tab==='mapacochos')tab='cochosmapa';
+  if(['campo','config','diagnostico'].includes(tab))tab='suporte';
   $('view-'+tab).classList.remove('hidden');
-  document.querySelector('[data-tab="'+tab+'"]').classList.add('active');
+  const link=document.querySelector('[data-page="'+tab+'"]');
+  const sec=link?link.parentElement.dataset.section:'0';
+  document.querySelectorAll('.subnav').forEach(g=>g.hidden=g.dataset.section!==sec);
+  document.querySelectorAll('nav .tab,.subnav button').forEach(b=>{
+    const chosen=b.dataset.menu===sec||b.dataset.page===tab;
+    b.classList.toggle('active',chosen);
+    if(chosen)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+  });
+  if(tab==='usuarios')listarUsuarios();
+  if(tab==='produtos')listarProdutos();
+  if(tab==='lotes')listarLotes();
+  if(tab==='cochosprov')listarCochosProvisorios();
+  if(tab==='lancamentos')listarLancamentos();
+  if(tab==='cochos')listarCochos();
   if(tab==='propriedades'){listarPropriedades();pfPrepararMapa();}
   if(tab==='cochos'){listarLotesParaSelect();}
   if(tab==='cochosprov'){carregarLotesConfirmacao();}
@@ -782,7 +831,7 @@ function pfValidar(v){
   var t=soDig(v.pf_tel);if(t&&(t.length<10||t.length>13)){return ['pf_tel','Informe o telefone com DDD.'];}
   var c=v.pf_car.toUpperCase().replace(/\s/g,'');if(c&&!/^[A-Z]{2}-[0-9]{7}-[0-9A-Z.]{4,}$/.test(c)){return ['pf_car','O CAR deve seguir o formato do recibo do SICAR: PA-1503507-XXXX.XXXX…'];}
   var a=numBR(v.pf_area);if(a&&!(Number(a)>0)){return ['pf_area','A área precisa ser maior que zero.'];}
-  var la=numBR(v.pf_lat),lo=numBR(v.pf_lng);if(!!la!==!!lo){return ['pf_lat','Preencha latitude e longitude juntas, ou deixe as duas vazias.'];}
+  var la=grau(v.pf_lat),lo=grau(v.pf_lng);if(!!la!==!!lo){return ['pf_lat','Preencha latitude e longitude juntas, ou deixe as duas vazias.'];}
   if(la&&(!isFinite(la)||!isFinite(lo)||Math.abs(la)>90||Math.abs(lo)>180)){return ['pf_lat','Coordenadas fora do mapa. Confira os números.'];}
   return null;}
 function pfSujo(){var sujo=!!_pfOriginal&&JSON.stringify(pfValores())!==JSON.stringify(_pfOriginal);if($('pfSujo')){$('pfSujo').hidden=!sujo;}if($('pfDesfazer')){$('pfDesfazer').disabled=!sujo;}}
@@ -812,7 +861,7 @@ function pfMapaPos(lat,lng,centralizar){
 function pfDefinirSede(lat,lng,centralizar){$('pf_lat').value=lat.toFixed(7);$('pf_lng').value=lng.toFixed(7);pfMapaPos(lat,lng,centralizar);pfMarcarErro();pfSujo();}
 function pfMapaAtualizar(enquadrar){
   if(!_pfMapa){return;}
-  var la=Number(numBR($('pf_lat').value)),lo=Number(numBR($('pf_lng').value)),tem=$('pf_lat').value!==''&&$('pf_lng').value!==''&&isFinite(la)&&isFinite(lo)&&Math.abs(la)<=90&&Math.abs(lo)<=180;
+  var la=Number(grau($('pf_lat').value)),lo=Number(grau($('pf_lng').value)),tem=$('pf_lat').value!==''&&$('pf_lng').value!==''&&isFinite(la)&&isFinite(lo)&&Math.abs(la)<=90&&Math.abs(lo)<=180;
   if(tem){pfMapaPos(la,lo,false);}else if(_pfMarca){_pfMapa.removeLayer(_pfMarca);_pfMarca=null;}
   if(enquadrar){var b=_pfLimites&&_pfLimites.getBounds();if(b&&b.isValid()){if(tem){b.extend([la,lo]);}_pfMapa.fitBounds(b,{padding:[20,20],maxZoom:17});}else if(tem){_pfMapa.setView([la,lo],15);}}
 }
@@ -820,7 +869,7 @@ async function pfCarregarLimites(){
   if(!_pfMapa||!session.propriedade){return;}
   try{var r=await getClient().from('areas_fazenda').select('nome_area,tipo_area,geojson').eq('propriedade_id',session.propriedade.id).eq('status_area','ATIVA').eq('tipo_area','PERIMETRO');
     if(r.error){throw r.error;}_pfLimites.clearLayers();(r.data||[]).forEach(function(row){if(row.geojson&&row.geojson.type==='FeatureCollection'){MapasFazenda.camada(row).addTo(_pfLimites);}});
-    setTxt('pfMapaAviso',_pfLimites.getLayers().length?'Contorno em laranja: perímetro importado em Cochos / Mapa.':'');pfMapaAtualizar(true);
+    setTxt('pfMapaAviso',_pfLimites.getLayers().length?'Contorno em laranja: perímetro importado em Mapa da fazenda.':'');pfMapaAtualizar(true);
   }catch(e){setTxt('pfMapaAviso','Não foi possível carregar o perímetro da fazenda.');}
 }
 function pfPrepararMapa(){
@@ -857,7 +906,7 @@ window.salvarPropriedade=function(btn){
   var v=pfValores(),erro=pfValidar(v);
   if(erro){pfMarcarErro(erro[0],erro[1]);pfAviso('erro',erro[1]);return;}
   pfMarcarErro();
-  var d={nome_fazenda:v.pf_nome,proprietario:v.pf_prop,cpf_cnpj:v.pf_doc,municipio:v.pf_mun,estado:v.pf_uf,telefone:v.pf_tel,car:v.pf_car.toUpperCase().replace(/\s/g,''),area_ha:numBR(v.pf_area),gps_lat:numBR(v.pf_lat),gps_lng:numBR(v.pf_lng),observacoes:v.pf_obs};
+  var d={nome_fazenda:v.pf_nome,proprietario:v.pf_prop,cpf_cnpj:v.pf_doc,municipio:v.pf_mun,estado:v.pf_uf,telefone:v.pf_tel,car:v.pf_car.toUpperCase().replace(/\s/g,''),area_ha:numBR(v.pf_area),gps_lat:grau(v.pf_lat),gps_lng:grau(v.pf_lng),observacoes:v.pf_obs};
   d.versao=base.updated_at;
   var limpar=[];
   Object.keys(PF_CAMPOS).forEach(function(k){
@@ -982,11 +1031,19 @@ async function mostrarLimitesDia(){
       pontosDia.eachLayer(p=>b.extend(p.getLatLng()));
       mapaDia.fitBounds(b,{padding:[20,20],maxZoom:18});
       setTxt('diaLimiteAviso','Contorno em laranja. Os pontos indicam os abastecimentos.');
-    }else setTxt('diaLimiteAviso','Importe um limite em Cochos / Mapa.');
+    }else setTxt('diaLimiteAviso','Importe um limite em Mapa da fazenda.');
   }catch(e){if(versao===versaoLimites)setTxt('diaLimiteAviso','Não foi possível carregar os limites.');}
 }
 $('diaLimite').onchange=mostrarLimitesDia;
 function kgDia(v){return Number(v||0).toLocaleString('pt-BR',{maximumFractionDigits:3})+' kg';}
+const consultasDia=new Map();
+function resumoDia(data){
+  if(!consultasDia.has(data)){
+    const p=Promise.resolve(getClient().rpc('cocho_resumo_diario',{p_dia:data})).finally(()=>consultasDia.delete(data));
+    consultasDia.set(data,p);
+  }
+  return consultasDia.get(data);
+}
 window.carregarDia=async function(){
   var numero=++consultaDia;
   if(!$('diaFiltro').value)$('diaFiltro').value=hojeISO();
@@ -995,7 +1052,7 @@ window.carregarDia=async function(){
   if(pontosDia)pontosDia.clearLayers();
   versaoLimites++;if(limitesDia)limitesDia.clearLayers();
   try{
-    var r=await withTimeout(getClient().rpc('cocho_resumo_diario',{p_dia:$('diaFiltro').value}),25000);
+    var r=await withTimeout(resumoDia($('diaFiltro').value),25000);
     if(numero!==consultaDia)return;
     if(r.error)throw r.error;
     if(!r.data)throw new Error('Entre novamente para consultar a fazenda.');
@@ -1030,7 +1087,7 @@ window.carregarDia=async function(){
     mostrarLimitesDia();
     setHTML('diaLista',rows.length?'<table><tr><th>Hora</th><th>Cocho</th><th>Produto</th><th>Quantidade</th><th>Responsável</th><th>Localização</th></tr>'+linhas+'</table>':'Nenhum lançamento recebido neste dia.');
     setTxt('diaStatus','Horário de Brasília · Atualizado às '+new Date().toLocaleTimeString('pt-BR',{timeZone:'America/Sao_Paulo'})+' · Somente registros enviados à nuvem');
-    setTxt('cloudBadge','Conectado');
+    setTxt('cloudBadge','Conectado');$('cloudBadge').className='badge';
   }catch(e){if(numero===consultaDia)setTxt('diaStatus','Consulta não concluída. '+String(e.message||e));}
 };
 
@@ -1090,10 +1147,19 @@ window.registrarEntradaEstoque=function(btn){
     setOut('estOut',{ok:true,mensagem:'Movimentação salva no Supabase.',destino:'CLOUD_SUPABASE',movimentacao:r.data});
     atualizarEstoque();
   }).catch(function(e){
-    
+
     setOut('estOut','Não foi possível confirmar a movimentação. Confira o saldo antes de repetir. '+String(e.message||e));
   }).finally(function(){btnUnlock(btn);});
 };
+async function paginar(q){
+  const data=[];q=q.order('id');
+  for(let i=0;;i+=500){
+    const r=await q.range(i,i+499);
+    if(r.error)throw r.error;
+    data.push(...r.data);
+    if(r.data.length<500)return {data};
+  }
+}
 async function todosEstoque(tabela,pid){
   var data=[];
   for(var i=0;;i+=500){
@@ -1103,12 +1169,7 @@ async function todosEstoque(tabela,pid){
     if(r.data.length<500)return {data:data};
   }
 }
-function buscarMovimentacoesEstoque(pid){
-  return getClient().from('movimentacoes_estoque').select('*').eq('propriedade_id',pid).limit(3000).then(function(r){
-    if(r.error){return {data:[],erro:String(r.error.message||r.error)};}
-    return {data:r.data||[],erro:null};
-  }).catch(function(e){return {data:[],erro:String(e.message||e)};});
-}
+function buscarMovimentacoesEstoque(pid){return todosEstoque('movimentacoes_estoque',pid);}
 window.atualizarEstoque=function(btn){
   if(!propRequired('estOut')){return;}
   if(btn){btnLock(btn,'Atualizando...');}
@@ -1233,7 +1294,7 @@ function renderLotes(rows){var h='<table><tr><th>Lote</th><th>Categoria</th><th>
 function listarLotesParaSelect(){
   if(!session.propriedade||!session.propriedade.id||!$('c_lote')){return;}
   getClient().from('lotes').select('id,nome_lote,status_lote').eq('propriedade_id',session.propriedade.id).order('nome_lote',{ascending:true}).then(function(r){
-    if(r.error){return;} window._lotes=r.data||[]; var h='<option value="">Sem lote</option>'; window._lotes.forEach(function(x){h+='<option value="'+esc(x.id)+'">'+esc(x.nome_lote)+'</option>';}); $('c_lote').innerHTML=h; if($('kLotes')){$('kLotes').textContent=window._lotes.length;}
+    if(r.error){return;} var anterior=$('c_lote').value; window._lotes=r.data||[]; var h='<option value="">Sem lote</option>'; window._lotes.forEach(function(x){h+='<option value="'+esc(x.id)+'">'+esc(x.nome_lote)+'</option>';}); $('c_lote').innerHTML=h;if(anterior&&window._lotes.some(l=>l.id===anterior))$('c_lote').value=anterior; if($('kLotes')){$('kLotes').textContent=window._lotes.length;}
   });
 }
 window.capturarGPSCocho=function(btn){
@@ -1244,29 +1305,111 @@ window.capturarGPSCocho=function(btn){
     setOut('cochoOut',{ok:true,mensagem:'GPS capturado.',latitude:$('c_lat').value,longitude:$('c_lng').value,precisao_m:$('c_acc').value,data_hora_brasilia:nowBR()}); btnUnlock(btn);
   },function(err){setOut('cochoOut',{ok:false,erro:'GPS_FALHOU',codigo:err.code,mensagem:err.message,orientacao:'Permita localização no navegador ou digite latitude/longitude manualmente.'}); btnUnlock(btn);},{enableHighAccuracy:true,timeout:20000,maximumAge:0});
 };
-window.criarCocho=function(btn){
-  if(!propRequired('cochoOut')){return;}
-  btnLock(btn,'Criando...');
-  var d=montarPayloadCocho();
-  if(!d.nome_cocho){setOut('cochoOut',{ok:false,erro:'NOME_COCHO_OBRIGATORIO'});btnUnlock(btn);return;}
-  if(d.gps_lat===null||d.gps_lng===null){setOut('cochoOut',{ok:false,erro:'GPS_DO_COCHO_OBRIGATORIO',mensagem:'O GPS do cocho é obrigatório porque ele é o ponto físico fixo. Foto e dimensões são opcionais.'});btnUnlock(btn);return;}
-  withTimeout(getClient().from('cochos').insert(d).select('*').single(),30000).then(function(r){
-    if(r.error){throw r.error;}
-    setOut('cochoOut',{ok:true,mensagem:'Cocho criado com GPS e cadastro técnico.',cocho:r.data});
-    listarCochos();
-  }).catch(function(e){
-    var msg=String(e.message||e);
-    if(msg.indexOf('comprimento_m')>=0||msg.indexOf('largura_boca_m')>=0||msg.indexOf('area_boca_m2')>=0||msg.indexOf('foto_')>=0||msg.indexOf('column')>=0){
-      var basic=payloadCochoBasico(d);
-      return withTimeout(getClient().from('cochos').insert(basic).select('*').single(),30000).then(function(r2){
-        if(r2.error){throw r2.error;}
-        setOut('cochoOut',{ok:true,alerta:'COLUNAS_TECNICAS_AUSENTES',mensagem:'Cocho criado com GPS obrigatório. Foto/dimensões não foram salvas no Supabase porque faltam colunas técnicas. Rode SQL V7.0 quando quiser persistir esses campos.',cocho:r2.data,cadastro_tecnico_local:{comprimento_m:d.comprimento_m,largura_boca_m:d.largura_boca_m,area_boca_m2:d.area_boca_m2,foto_nome:d.foto_nome}});
-        listarCochos();
-      });
+// Uma única leitura de coordenadas em graus decimais, inclusive no teclado móvel.
+function grau(raw){
+  const v=String(raw??'').trim().replace(/^[−–—]/,'-').replace(/^([+-])\s+/,'$1');
+  if(!v)return '';
+  return /^[+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+)$/.test(v)?v.replace(',','.'):'NaN';
+}
+function parGPS(prefix){
+  const a=grau($(prefix+'_lat').value),b=grau($(prefix+'_lng').value);
+  if(!a||!b)throw Error('Preencha latitude e longitude.');
+  if(!Number.isFinite(+a)||Math.abs(+a)>90)throw Error('Latitude inválida. Use graus decimais entre −90 e 90.');
+  if(!Number.isFinite(+b)||Math.abs(+b)>180)throw Error('Longitude inválida. Use graus decimais entre −180 e 180.');
+  return {lat:+a,lng:+b};
+}
+function avisoGPS(id,msg,erro=false){
+  $(id).textContent=msg;$(id).classList.toggle('error',erro);
+}
+function definirGPS(prefix,p){
+  $(prefix+'_lat').value=String(p.lat);$(prefix+'_lng').value=String(p.lng);
+}
+function botoesSinal(){
+  for(const prefix of ['pt','cm','c','pf','lan']){
+    for(const dir of ['lat','lng']){
+      const field=$(prefix+'_'+dir),wrap=document.createElement('div'),btn=document.createElement('button');
+      wrap.className='xyField';field.before(wrap);wrap.append(field);
+      field.type='text';field.inputMode='decimal';field.autocomplete='off';
+      const titulo=dir==='lat'?'latitude':'longitude';
+      field.setAttribute('aria-label',titulo);btn.type='button';btn.textContent='±';
+      btn.setAttribute('aria-label','Inverter sinal da '+titulo);
+      btn.onclick=()=>{
+        const v=field.value.trim().replace(/^[−–—]/,'-');
+        field.value=v.startsWith('-')?v.slice(1):'-'+v.replace(/^\+/,'');
+        field.dispatchEvent(new Event('input',{bubbles:true}));
+        field.dispatchEvent(new Event('change',{bubbles:true}));field.focus();
+      };
+      wrap.append(btn);
     }
-    setOut('cochoOut',{ok:false,erro:msg,orientacao:'GPS é obrigatório. Se a falha for coluna técnica ausente, rode SQL opcional V7.0.'});
-  }).finally(function(){btnUnlock(btn);});
+  }
+}
+let ptMarker=null,ptAtual=null;
+function removerPonto(){
+  if(ptMarker)_cmMap.removeLayer(ptMarker);
+  ptMarker=null;ptAtual=null;
+}
+function verPonto(p){
+  if(!cmPrepararMapa())return;
+  removerPonto();ptAtual=p;
+  ptMarker=L.circleMarker([p.lat,p.lng],{radius:10,color:'#fff',weight:3,fillColor:'#7534bb',fillOpacity:1,interactive:false}).addTo(_cmMap);
+  ptMarker.bindTooltip('Ponto manual · '+p.lat+' / '+p.lng,{permanent:true,direction:'top'}).openTooltip();
+  _cmMap.invalidateSize();_cmMap.setView([p.lat,p.lng],17,{animate:false});
+  avisoGPS('ptMsg','Prévia em '+p.lat+' / '+p.lng+'. Nenhum cadastro foi alterado.');
+  $('mapaCochosIntegrado').scrollIntoView({block:'center'});
+}
+function comPonto(fn){
+  try{fn(parGPS('pt'))}catch(e){avisoGPS('ptMsg',e.message,true)}
+}
+botoesSinal();
+$('ptVer').onclick=()=>comPonto(verPonto);
+$('ptLimpar').onclick=()=>{removerPonto();definirGPS('pt',{lat:'',lng:''});avisoGPS('ptMsg','');};
+for(const k of ['pt_lat','pt_lng'])$(k).oninput=()=>{removerPonto();avisoGPS('ptMsg','');};
+$('ptNovo').onclick=()=>comPonto(p=>{
+  if(($('c_lat').value||$('c_lng').value)&&!confirm('Usar estas coordenadas no lugar das que estão no formulário de novo cocho?'))return;
+  showTab('cochos');definirGPS('c',p);$('c_acc').value='';
+  avisoGPS('cMsg','Ponto manual recebido. Confira os dados e toque em Criar cocho.');$('c_nome').focus();
+});
+$('ptCAR').onclick=()=>comPonto(p=>{
+  if(!cmPrepararMapa())return;
+  removerPonto();painelMapas.buscarPonto(p);
+});
+$('ptFicha').onclick=()=>comPonto(p=>{
+  if(!_cmSelecionado)return avisoGPS('ptMsg','Selecione primeiro o cocho no mapa ou na lista.',true);
+  definirGPS('cm',p);$('cm_acc').value='';
+  avisoGPS('cmMsg','Coordenadas preenchidas. Confira antes de salvar a edição.');
+  $('cm_lat').scrollIntoView({block:'center'});
+});
+$('cmVer').onclick=()=>{
+  try{const p=parGPS('cm');definirGPS('pt',p);verPonto(p)}
+  catch(e){avisoGPS('cmMsg',e.message,true)}
 };
+$('cVer').onclick=()=>{
+  try{const p=parGPS('c');showTab('cochosmapa');definirGPS('pt',p);verPonto(p)}
+  catch(e){avisoGPS('cMsg',e.message,true)}
+};
+for(const k of ['c_lat','c_lng'])$(k).addEventListener('input',()=>{$('c_acc').value=''});
+window.criarCocho=async function(btn){
+  if(!propRequired('cochoOut'))return;
+  btnLock(btn,'Salvando…');
+  try{
+    const p=parGPS('c'),nome=$('c_nome').value.trim();
+    if(!nome)throw Error('Informe o nome do cocho.');
+    const acc=grau($('c_acc').value);
+    if(acc&&(!Number.isFinite(+acc)||+acc<0))throw Error('Confira a precisão em metros.');
+    const d={propriedade_id:session.propriedade.id,nome_cocho:nome,codigo_cocho:$('c_codigo').value.trim()||null,
+      tipo_cocho:$('c_tipo').value,lote_id:$('c_lote').value||null,area_pasto:$('c_area').value.trim()||null,
+      gps_lat:p.lat,gps_lng:p.lng,gps_precisao_m:acc?+acc:null,gps_data_hora:new Date().toISOString(),
+      responsavel_gps:$('c_resp').value.trim()||null,status_cocho:$('c_status').value,observacoes:$('c_obs').value.trim()||null};
+    const r=await withTimeout(getClient().from('cochos').insert(d).select('id').single(),30000);
+    if(r.error)throw r.error;
+    avisoGPS('cMsg','Cocho “'+nome+'” cadastrado. Abra o mapa para conferir.');
+    ['c_nome','c_codigo','c_obs','c_acc','c_lat','c_lng'].forEach(k=>$(k).value='');
+    removerPonto();listarCochos();
+  }catch(e){avisoGPS('cMsg',e.code==='23505'?'Já existe um cocho com estes dados. Confira a lista.':e.message,true)}
+  finally{btnUnlock(btn)}
+};
+
+
 window.listarCochos=function(btn){
   if(!propRequired('cochoOut')){return;} btnLock(btn,'Listando...');
   withTimeout(getClient().from('cochos').select('*').eq('propriedade_id',session.propriedade.id).order('created_at',{ascending:false}),30000).then(function(r){if(r.error){throw r.error;} window._cochos=r.data||[]; if($('kCochos')){$('kCochos').textContent=window._cochos.length;} renderCochos(window._cochos); setOut('cochoOut',{ok:true,total:window._cochos.length,cochos:window._cochos});}).catch(function(e){setOut('cochoOut',{ok:false,erro:String(e.message||e)});}).finally(function(){btnUnlock(btn);});
@@ -1291,7 +1434,7 @@ function snapProv(x){var s=x.cocho_provisorio_snapshot||{};if(typeof s==='string
 function isProvLanc(x){return !!(x&&(x.cocho_provisorio===true||x.requer_confirmacao_central===true||isProvId(x.cocho_id)||x.cocho_provisorio_snapshot));}
 function gpsProv(x){var s=snapProv(x);return {lat:Number(s.gps_lat||x.gps_lat||0)||null,lng:Number(s.gps_lng||x.gps_lng||0)||null,acc:Number(s.gps_precisao_m||x.gps_precisao_m||0)||null};}
 function oficiais(cochos){return (cochos||[]).filter(ehCochoAtivo);}
-function oficialProximo(lat,lng,cochos){var best=null;oficiais(cochos).forEach(function(c){if(!c.gps_lat||!c.gps_lng)return;var d=distanciaMetros(lat,lng,c.gps_lat,c.gps_lng);if(d!==null&&(!best||d<best.dist))best={cocho:c,dist:d};});return best;}
+function oficialProximo(lat,lng,cochos){var best=null;oficiais(cochos).forEach(function(c){if(c.gps_lat==null||c.gps_lng==null)return;var d=distanciaMetros(lat,lng,c.gps_lat,c.gps_lng);if(d!==null&&(!best||d<best.dist))best={cocho:c,dist:d};});return best;}
 function carregarLotesConfirmacao(){if(!session.propriedade||!session.propriedade.id)return;getClient().from('lotes').select('*').eq('propriedade_id',session.propriedade.id).order('nome_lote',{ascending:true}).then(function(r){var h='<option value="">Sem lote</option>';(r.data||[]).forEach(function(l){h+='<option value="'+esc(l.id)+'">'+esc(l.nome_lote||l.nome||l.id)+'</option>';});setHTML('prov_lote_oficial',h);});}
 window.listarCochosProvisorios=function(btn){
   if(!propRequired('provOut'))return;
@@ -1299,8 +1442,8 @@ window.listarCochosProvisorios=function(btn){
   carregarLotesConfirmacao();
   var sb=getClient(),pid=session.propriedade.id;
   Promise.all([
-    sb.from('cochos').select('*').eq('propriedade_id',pid).limit(5000),
-    sb.from('lancamentos_cocho').select('*').eq('propriedade_id',pid).order('created_at',{ascending:false}).limit(5000)
+    todosEstoque('cochos',pid),
+    paginar(sb.from('lancamentos_cocho').select('*').eq('propriedade_id',pid).order('created_at',{ascending:false}))
   ]).then(function(res){
     if(res[0].error)throw res[0].error;
     if(res[1].error)throw res[1].error;
@@ -1685,14 +1828,14 @@ function carregarSelectsLancamento(){
       h+='<option value="'+esc(x.id)+'">'+esc(nome)+'</option>';
       hh+='<option value="'+esc(x.id)+'">'+esc(nome)+'</option>';
     });
-    setHTML('lan_cocho',h);
-    setHTML('hist_cocho',hh);
+    const lastCocho=$('lan_cocho').value,lastHist=$('hist_cocho').value;setHTML('lan_cocho',h);if(lastCocho)$('lan_cocho').value=lastCocho;
+    setHTML('hist_cocho',hh);if(lastHist)$('hist_cocho').value=lastHist;
   });
   sb.from('produtos').select('id,nome_produto,tipo_produto,status_produto').eq('propriedade_id',pid).order('nome_produto',{ascending:true}).then(function(r){
     if(r.error){return;}
     var h='<option value="">Selecione o produto</option>';
     (r.data||[]).forEach(function(x){h+='<option value="'+esc(x.id)+'">'+esc(x.nome_produto)+' | '+esc(x.tipo_produto)+'</option>';});
-    setHTML('lan_produto',h);
+    const lastProduto=$('lan_produto').value;setHTML('lan_produto',h);if(lastProduto)$('lan_produto').value=lastProduto;
   });
   sb.from('usuarios_app').select('id,nome_usuario,login_usuario,status_usuario').eq('propriedade_id',pid).order('nome_usuario',{ascending:true}).then(function(r){
     if(r.error){return;}
@@ -1733,7 +1876,8 @@ window.criarLancamento=function(btn){
   if(!kg||kg<=0){setOut('lanOut',{ok:false,erro:'KG_OBRIGATORIO'});btnUnlock(btn);return;}
   if(!$('lan_op').value){$('lan_op').value=genOperacaoCliente();}
   if(!$('lan_data_br').value){$('lan_data_br').value=nowBR();}
-  var temGps=!!($('lan_lat').value&&$('lan_lng').value);
+  var temGps=!!($('lan_lat').value.trim()||$('lan_lng').value.trim()),pontoLan;
+  if(temGps){try{pontoLan=parGPS('lan')}catch(e){setOut('lanOut',e.message);btnUnlock(btn);return;}}
   var d={
     propriedade_id:session.propriedade.id,
     cocho_id:cochoId,
@@ -1742,8 +1886,8 @@ window.criarLancamento=function(btn){
     quantidade_kg:kg,
     data_hora_brasilia:$('lan_data_br').value,
     data_hora_iso:new Date().toISOString(),
-    gps_lat:$('lan_lat').value?Number($('lan_lat').value):null,
-    gps_lng:$('lan_lng').value?Number($('lan_lng').value):null,
+    gps_lat:temGps?pontoLan.lat:null,
+    gps_lng:temGps?pontoLan.lng:null,
     gps_precisao_m:$('lan_acc').value?Number($('lan_acc').value):null,
     status_gps:temGps?'COM_GPS':'SEM_GPS',
     observacoes:$('lan_obs').value.trim(),
@@ -1776,8 +1920,8 @@ function getBaseEntidades(callback){
   if(!pid){callback({cochos:[],produtos:[],usuarios:[]});return;}
   var sb=getClient();
   Promise.all([
-    sb.from('cochos').select('*').eq('propriedade_id',pid),
-    sb.from('produtos').select('*').eq('propriedade_id',pid),
+    todosEstoque('cochos',pid),
+    todosEstoque('produtos',pid),
     sb.from('usuarios_app').select('id,nome_usuario,login_usuario,perfil_usuario,status_usuario,propriedade_id').eq('propriedade_id',pid)
   ]).then(function(res){
     callback({
@@ -1826,10 +1970,10 @@ function renderLancamentos(rows,target,ctx){
 window.consultarHistorico=function(btn){
   if(!propRequired('histOut')){return;}
   btnLock(btn,'Consultando...');
-  var q=getClient().from('lancamentos_cocho').select('*').eq('propriedade_id',session.propriedade.id).order('created_at',{ascending:false}).limit(500);
+  var q=getClient().from('lancamentos_cocho').select('*').eq('propriedade_id',session.propriedade.id).order('created_at',{ascending:false});
   if($('hist_cocho').value){q=q.eq('cocho_id',$('hist_cocho').value);}
   if($('hist_ini').value){q=q.gte('created_at',$('hist_ini').value+'T00:00:00');}
-  if($('hist_fim').value){q=q.lte('created_at',$('hist_fim').value+'T23:59:59');}
+  if($('hist_fim').value){q=q.lte('created_at',$('hist_fim').value+'T23:59:59');} q=paginar(q);
   withTimeout(q,30000).then(function(r){
     if(r.error){throw r.error;}
     var rows=r.data||[];
@@ -1900,10 +2044,10 @@ function diasEntreDatas(ini,fim,rows){
 function montarSelectRelatorios(ctx){
   var hc='<option value="">Todos os cochos</option>';
   (ctx.cochos||[]).forEach(function(c){hc+='<option value="'+esc(c.id)+'">'+esc(nomeCochoObj(c))+'</option>';});
-  if($('rel_cocho')&&!$('rel_cocho').dataset.loaded){$('rel_cocho').innerHTML=hc;$('rel_cocho').dataset.loaded='1';}
+  if($('rel_cocho')){const atual=$('rel_cocho').value;$('rel_cocho').innerHTML=hc;if(atual)$('rel_cocho').value=atual;}
   var hp='<option value="">Todos os produtos</option>';
   (ctx.produtos||[]).forEach(function(p){hp+='<option value="'+esc(p.id)+'">'+esc(nomeProdutoObj(p))+'</option>';});
-  if($('rel_produto')&&!$('rel_produto').dataset.loaded){$('rel_produto').innerHTML=hp;$('rel_produto').dataset.loaded='1';}
+  if($('rel_produto')){const atual=$('rel_produto').value;$('rel_produto').innerHTML=hp;if(atual)$('rel_produto').value=atual;}
 }
 function fmt4(n){return Number(n||0).toFixed(4).replace('.',',');}
 function fmt3(n){return Number(n||0).toFixed(3).replace('.',',');}
@@ -1913,10 +2057,10 @@ window.gerarRelatorioConsumo=function(btn){
   btnLock(btn,'Gerando...');
   var sb=getClient(),pid=session.propriedade.id;
   Promise.all([
-    sb.from('cochos').select('*').eq('propriedade_id',pid),
-    sb.from('produtos').select('*').eq('propriedade_id',pid),
+    todosEstoque('cochos',pid),
+    todosEstoque('produtos',pid),
     sb.from('usuarios_app').select('id,nome_usuario,login_usuario,perfil_usuario,status_usuario,propriedade_id').eq('propriedade_id',pid),
-    sb.from('lotes').select('*').eq('propriedade_id',pid)
+    todosEstoque('lotes',pid)
   ]).then(function(ent){
     var ctx={cochos:[],produtos:[],usuarios:[],lotes:[]};
     ctx.cochos=(ent[0]&&!ent[0].error)?(ent[0].data||[]):[];
@@ -1924,11 +2068,11 @@ window.gerarRelatorioConsumo=function(btn){
     ctx.usuarios=(ent[2]&&!ent[2].error)?(ent[2].data||[]):[];
     ctx.lotes=(ent[3]&&!ent[3].error)?(ent[3].data||[]):[];
     montarSelectRelatorios(ctx);
-    var q=sb.from('lancamentos_cocho').select('*').eq('propriedade_id',pid).order('created_at',{ascending:false}).limit(2000);
+    var q=sb.from('lancamentos_cocho').select('*').eq('propriedade_id',pid).order('created_at',{ascending:false});
     if($('rel_ini').value){q=q.gte('created_at',$('rel_ini').value+'T00:00:00');}
     if($('rel_fim').value){q=q.lte('created_at',$('rel_fim').value+'T23:59:59');}
     if($('rel_cocho').value){q=q.eq('cocho_id',$('rel_cocho').value);}
-    if($('rel_produto').value){q=q.eq('produto_id',$('rel_produto').value);}
+    if($('rel_produto').value){q=q.eq('produto_id',$('rel_produto').value);} q=paginar(q);
     return withTimeout(q,45000).then(function(r){
       if(r.error){throw r.error;}
       var rows=r.data||[], cochos=mapaPorId(ctx.cochos), produtos=mapaPorId(ctx.produtos), lotes=mapaPorId(ctx.lotes);
@@ -2004,10 +2148,10 @@ window.gerarFechamentoConsumo=function(btn){
   btnLock(btn,'Fechando...');
   var sb=getClient(), pid=session.propriedade.id;
   Promise.all([
-    sb.from('cochos').select('*').eq('propriedade_id',pid),
-    sb.from('produtos').select('*').eq('propriedade_id',pid),
-    sb.from('lotes').select('*').eq('propriedade_id',pid),
-    sb.from('lancamentos_cocho').select('*').eq('propriedade_id',pid).order('created_at',{ascending:false}).limit(3000)
+    todosEstoque('cochos',pid),
+    todosEstoque('produtos',pid),
+    todosEstoque('lotes',pid),
+    paginar(sb.from('lancamentos_cocho').select('*').eq('propriedade_id',pid).order('created_at',{ascending:false}))
   ]).then(function(res){
     for(var i=0;i<res.length;i++){if(res[i].error){throw res[i].error;}}
     var cochos=res[0].data||[], produtos=res[1].data||[], lotes=res[2].data||[], rows=res[3].data||[];
@@ -2113,10 +2257,10 @@ window.gerarRelatorioGerencial=function(btn){
   btnLock(btn,'Gerando...');
   var sb=getClient(),pid=session.propriedade.id;
   Promise.all([
-    sb.from('cochos').select('*').eq('propriedade_id',pid),
-    sb.from('produtos').select('*').eq('propriedade_id',pid),
-    sb.from('lotes').select('*').eq('propriedade_id',pid),
-    sb.from('lancamentos_cocho').select('*').eq('propriedade_id',pid).order('created_at',{ascending:false}).limit(5000),
+    todosEstoque('cochos',pid),
+    todosEstoque('produtos',pid),
+    todosEstoque('lotes',pid),
+    paginar(sb.from('lancamentos_cocho').select('*').eq('propriedade_id',pid).order('created_at',{ascending:false})),
     buscarMovimentacoesEstoque(pid)
   ]).then(function(res){
     if(res[0].error){throw res[0].error;}
@@ -2195,7 +2339,7 @@ function renderBaseCampo(b){
 window.montarBaseCampo=function(btn){
   if(!propRequired('campoOut')){return;}btnLock(btn,'Montando...');
   var pid=session.propriedade.id,sb=getClient();
-  var tasks=[sb.from('usuarios_app').select('id,nome_usuario,login_usuario,perfil_usuario,status_usuario').eq('propriedade_id',pid),sb.from('produtos').select('id,nome_produto,tipo_produto,unidade_padrao,kg_por_unidade,saldo_minimo_kg,status_produto').eq('propriedade_id',pid),sb.from('lotes').select('*').eq('propriedade_id',pid),sb.from('cochos').select('*').eq('propriedade_id',pid),sb.from('areas_fazenda').select('*').eq('propriedade_id',pid)];
+  var tasks=[sb.from('usuarios_app').select('id,nome_usuario,login_usuario,perfil_usuario,status_usuario').eq('propriedade_id',pid),sb.from('produtos').select('id,nome_produto,tipo_produto,unidade_padrao,kg_por_unidade,saldo_minimo_kg,status_produto').eq('propriedade_id',pid),todosEstoque('lotes',pid),todosEstoque('cochos',pid),sb.from('areas_fazenda').select('*').eq('propriedade_id',pid)];
   withTimeout(Promise.all(tasks),45000).then(function(res){for(var i=0;i<res.length;i++){if(res[i].error){throw res[i].error;}}var base={app:'APP COCHO CAMPO BASE V1',origem:'CENTRAL V6.2 SUPABASE',gerado_em_brasilia:nowBR(),propriedade:session.propriedade,usuarios:res[0].data||[],produtos:res[1].data||[],lotes:res[2].data||[],cochos:res[3].data||[],areas_fazenda:(res[4].data||[]).filter(x=>x.status_area==='ATIVA')};localStorage.setItem(BASE_CAMPO_LS,JSON.stringify(base));renderBaseCampo(base);if($('kLotes')){$('kLotes').textContent=base.lotes.length;} if($('kCochos')){$('kCochos').textContent=base.cochos.length;} setOut('campoOut',{ok:true,mensagem:'Base Campo montada.',resumo:{usuarios:base.usuarios.length,produtos:base.produtos.length,lotes:base.lotes.length,cochos:base.cochos.length,areas:base.areas_fazenda.length}});}).catch(function(e){setOut('campoOut',{ok:false,erro:String(e.message||e)});}).finally(function(){btnUnlock(btn);});
 };
 window.baixarBaseCampo=function(){var raw=localStorage.getItem(BASE_CAMPO_LS);if(!raw){setOut('campoOut',{ok:false,erro:'BASE_CAMPO_NAO_MONTADA'});return;}var blob=new Blob([raw],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='base_campo_'+(((session.propriedade||{}).chave_fazenda)||'sem_fazenda')+'.json';a.click();};
@@ -2419,22 +2563,42 @@ if(session.propriedade?.id){
 }
 setTimeout(function(){try{_cmMap.invalidateSize();}catch(e){}},250);return true;}
 function cmLimparMapa(){if(!_cmMap)return;_cmMarkers.forEach(function(m){try{_cmMap.removeLayer(m);}catch(e){}});_cmMarkers=[];}
-function cmCarregarTudo(btn){btnLock(btn,'Carregando...');cmSetDiag('cmOut',{ok:true,fase:'CARREGANDO_COCHOS_MAPA'});try{if((!session||!session.propriedade||!session.propriedade.id)&&typeof loadSession==='function'){loadSession();}if(!session||!session.propriedade||!session.propriedade.id){cmSetDiag('cmOut',{ok:false,erro:'SEM_PROPRIEDADE_INTERNA'});btnUnlock(btn);return;}if(!cmPrepararMapa()){btnUnlock(btn);return;}var sb=getClient(),pid=session.propriedade.id;Promise.all([sb.from('cochos').select('*').eq('propriedade_id',pid).limit(5000),sb.from('lotes').select('*').eq('propriedade_id',pid).limit(5000)]).then(function(res){if(res[0].error)throw res[0].error;if(res[1].error)throw res[1].error;_cmData=res[0].data||[];_cmLotes=res[1].data||[];cmPopularLotes();cmRender();cmSetDiag('cmOut',{ok:true,total_cochos:_cmData.length,total_lotes:_cmLotes.length,orientacao:'Clique no ponto do mapa ou na lista para abrir a ficha.'});}).catch(function(e){cmSetDiag('cmOut',{ok:false,erro:String(e.message||e)});}).finally(function(){btnUnlock(btn);});}catch(e){cmSetDiag('cmOut',{ok:false,erro:String(e.message||e),fase:'ERRO_GERAL'});btnUnlock(btn);}}
+function cmCarregarTudo(btn){btnLock(btn,'Carregando...');cmSetDiag('cmOut',{ok:true,fase:'CARREGANDO_COCHOS_MAPA'});try{if((!session||!session.propriedade||!session.propriedade.id)&&typeof loadSession==='function'){loadSession();}if(!session||!session.propriedade||!session.propriedade.id){cmSetDiag('cmOut',{ok:false,erro:'SEM_PROPRIEDADE_INTERNA'});btnUnlock(btn);return;}if(!cmPrepararMapa()){btnUnlock(btn);return;}var sb=getClient(),pid=session.propriedade.id;Promise.all([todosEstoque('cochos',pid),sb.from('lotes').select('*').eq('propriedade_id',pid).limit(5000)]).then(function(res){if(res[0].error)throw res[0].error;if(res[1].error)throw res[1].error;_cmData=res[0].data||[];_cmLotes=res[1].data||[];cmPopularLotes();cmRender();
+if(_cmSelecionado){const id=_cmSelecionado.id;_cmSelecionado=null;cmSelecionar(id);}cmSetDiag('cmOut',{ok:true,total_cochos:_cmData.length,total_lotes:_cmLotes.length,orientacao:'Clique no ponto do mapa ou na lista para abrir a ficha.'});}).catch(function(e){cmSetDiag('cmOut',{ok:false,erro:String(e.message||e)});}).finally(function(){btnUnlock(btn);});}catch(e){cmSetDiag('cmOut',{ok:false,erro:String(e.message||e),fase:'ERRO_GERAL'});btnUnlock(btn);}}
 function cmPopularLotes(){var h='<option value="">Sem lote definido</option>';_cmLotes.forEach(function(l){h+='<option value="'+esc(l.id)+'">'+esc((l.nome_lote||l.nome||'LOTE')+(l.quantidade_animais?' — '+l.quantidade_animais+' animais':''))+'</option>';});setHTML('cm_lote',h);}
 function cmFiltrados(){var f=($('cmFiltro')&&$('cmFiltro').value)||'TODOS';return _cmData.filter(function(c){var cl=cmClass(c);if(f==='ATIVOS')return cl==='ativo';if(f==='PROVISORIOS')return cl==='provisorio';if(f==='ARQUIVADOS')return cl==='arquivado';return true;});}
-function cmAlertas(rows){var raio=Number(($('cmRaioDup')&&$('cmRaioDup').value)||15),a={};for(var i=0;i<rows.length;i++){for(var j=i+1;j<rows.length;j++){if(!rows[i].gps_lat||!rows[i].gps_lng||!rows[j].gps_lat||!rows[j].gps_lng)continue;var d=distanciaMetros(rows[i].gps_lat,rows[i].gps_lng,rows[j].gps_lat,rows[j].gps_lng);if(d!==null&&d<=raio&&cmClass(rows[i])!=='arquivado'&&cmClass(rows[j])!=='arquivado'){a[rows[i].id]=true;a[rows[j].id]=true;}}}return a;}
-function cmRender(){var rows=cmFiltrados();var alertas=cmAlertas(rows);cmLimparMapa();var bounds=[];rows.forEach(function(c){if(!c.gps_lat||!c.gps_lng)return;var lat=Number(c.gps_lat),lng=Number(c.gps_lng);if(!isFinite(lat)||!isFinite(lng))return;var m=L.circleMarker([lat,lng],{radius:11,weight:2,color:'#0b2e1d',fillColor:cmCor(c,!!alertas[c.id]),fillOpacity:0.9});m.on('click',function(){cmSelecionar(c.id);});m.bindTooltip(esc((c.nome_cocho||'COCHO')+' | '+(c.codigo_cocho||'')));m.addTo(_cmMap);_cmMarkers.push(m);bounds.push([lat,lng]);if(c.raio_aceito_m&&Number(c.raio_aceito_m)>0){var circle=L.circle([lat,lng],{radius:Number(c.raio_aceito_m),color:cmCor(c,!!alertas[c.id]),weight:1,fillOpacity:0.04});circle.addTo(_cmMap);_cmMarkers.push(circle);}});if(bounds.length){_cmBounds=L.latLngBounds(bounds);_cmMap.fitBounds(_cmBounds,{padding:[30,30]});}cmRenderLista(rows,alertas);painelMapas?.rever();}
+function cmAlertas(rows){var raio=Number(($('cmRaioDup')&&$('cmRaioDup').value)||15),a={};for(var i=0;i<rows.length;i++){for(var j=i+1;j<rows.length;j++){if([rows[i].gps_lat,rows[i].gps_lng,rows[j].gps_lat,rows[j].gps_lng].some(v=>v==null))continue;var d=distanciaMetros(rows[i].gps_lat,rows[i].gps_lng,rows[j].gps_lat,rows[j].gps_lng);if(d!==null&&d<=raio&&cmClass(rows[i])!=='arquivado'&&cmClass(rows[j])!=='arquivado'){a[rows[i].id]=true;a[rows[j].id]=true;}}}return a;}
+function cmRender(){var rows=cmFiltrados();var alertas=cmAlertas(rows);cmLimparMapa();var bounds=[];rows.forEach(function(c){if(c.gps_lat==null||c.gps_lng==null)return;var lat=Number(c.gps_lat),lng=Number(c.gps_lng);if(!isFinite(lat)||!isFinite(lng))return;var m=L.circleMarker([lat,lng],{radius:11,weight:2,color:'#0b2e1d',fillColor:cmCor(c,!!alertas[c.id]),fillOpacity:0.9});m.on('click',function(){cmSelecionar(c.id);});m.bindTooltip(esc((c.nome_cocho||'COCHO')+' | '+(c.codigo_cocho||'')));m.addTo(_cmMap);_cmMarkers.push(m);bounds.push([lat,lng]);if(c.raio_aceito_m&&Number(c.raio_aceito_m)>0){var circle=L.circle([lat,lng],{radius:Number(c.raio_aceito_m),color:cmCor(c,!!alertas[c.id]),weight:1,fillOpacity:0.04});circle.addTo(_cmMap);_cmMarkers.push(circle);}});if(bounds.length){_cmBounds=L.latLngBounds(bounds);if(!ptAtual)_cmMap.fitBounds(_cmBounds,{padding:[30,30]});}cmRenderLista(rows,alertas);if(!ptAtual)painelMapas?.rever();}
 function cmRenderLista(rows,alertas){var h='<table><tr><th>Ação</th><th>Cocho</th><th>Status</th><th>GPS</th><th>Alerta</th></tr>';rows.forEach(function(c){h+='<tr class="cochoListaLinha"><td><button onclick="cmSelecionar(&quot;'+esc(c.id)+'&quot;)">Selecionar</button></td><td>'+esc((c.nome_cocho||'')+' | '+(c.codigo_cocho||''))+'<br><span class="small">'+esc(c.id)+'</span></td><td>'+esc(c.status_cocho||'')+'</td><td>'+esc(c.gps_lat||'')+', '+esc(c.gps_lng||'')+'</td><td>'+(alertas[c.id]?'POSSÍVEL DUPLICADO':'-')+'</td></tr>';});setHTML('cmLista',h+'</table>');}
-function cmSelecionar(id){var c=null;_cmData.forEach(function(x){if(String(x.id)===String(id))c=x;});if(!c)return;_cmSelecionado=c;setVal('cm_nome',c.nome_cocho||'');setVal('cm_codigo',c.codigo_cocho||'');setVal('cm_tipo',c.tipo_cocho||'COCHO_SAL');setVal('cm_status',c.status_cocho||'ATIVO');setVal('cm_lote',c.lote_id||'');setVal('cm_raio',c.raio_aceito_m||50);setVal('cm_lat',c.gps_lat||'');setVal('cm_lng',c.gps_lng||'');setVal('cm_acc',c.gps_precisao_m||'');setVal('cm_comprimento',c.comprimento_m||'');setVal('cm_largura',c.largura_boca_m||'');setVal('cm_foto',c.foto_url||'');setVal('cm_obs',c.observacoes||'');setHTML('cmFichaResumo','<b>'+esc((c.nome_cocho||'')+' | '+(c.codigo_cocho||''))+'</b><br>Status: '+esc(c.status_cocho||'')+' · Tipo: '+esc(c.tipo_cocho||'')+'<br>GPS: '+esc(c.gps_lat||'')+', '+esc(c.gps_lng||''));cmSetDiag('cmFichaOut',{ok:true,selecionado:c});}
+let fichaInicial=null;
+function cmSelecionar(id){var c=null;_cmData.forEach(function(x){if(String(x.id)===String(id))c=x;});if(!c)return;_cmSelecionado=c;setVal('cm_nome',c.nome_cocho||'');setVal('cm_codigo',c.codigo_cocho||'');for(const [key,val] of [['cm_tipo',c.tipo_cocho],['cm_status',c.status_cocho]]){
+ if(val&&![...$(key).options].some(o=>o.value===val))$(key).add(new Option(val,val));
+}
+setVal('cm_tipo',c.tipo_cocho||'COCHO_SAL');setVal('cm_status',c.status_cocho||'ATIVO');setVal('cm_lote',c.lote_id||'');setVal('cm_raio',c.raio_aceito_m||50);setVal('cm_lat',c.gps_lat??'');setVal('cm_lng',c.gps_lng??'');setVal('cm_acc',c.gps_precisao_m||'');setVal('cm_comprimento',c.comprimento_m||'');setVal('cm_largura',c.largura_boca_m||'');setVal('cm_foto',c.foto_url||'');setVal('cm_obs',c.observacoes||'');setHTML('cmFichaResumo','<b>'+esc((c.nome_cocho||'')+' | '+(c.codigo_cocho||''))+'</b><br>Status: '+esc(c.status_cocho||'')+' · Tipo: '+esc(c.tipo_cocho||'')+'<br>GPS: '+esc(c.gps_lat||'')+', '+esc(c.gps_lng||''));fichaInicial=cmDadosFicha();cmSetDiag('cmFichaOut',{ok:true,selecionado:c});}
 function cmDadosFicha(){return {nome_cocho:($('cm_nome')&&$('cm_nome').value||'').trim(),codigo_cocho:($('cm_codigo')&&$('cm_codigo').value||'').trim(),tipo_cocho:($('cm_tipo')&&$('cm_tipo').value)||'COCHO_SAL',status_cocho:($('cm_status')&&$('cm_status').value)||'ATIVO',lote_id:($('cm_lote')&&$('cm_lote').value)||null,raio_aceito_m:Number(($('cm_raio')&&$('cm_raio').value)||50),comprimento_m:($('cm_comprimento')&&$('cm_comprimento').value)?Number($('cm_comprimento').value):null,largura_boca_m:($('cm_largura')&&$('cm_largura').value)?Number($('cm_largura').value):null,foto_url:($('cm_foto')&&$('cm_foto').value||'').trim(),observacoes:($('cm_obs')&&$('cm_obs').value||'').trim()};}
-function cmSalvarEdicao(btn){if(!_cmSelecionado){cmSetDiag('cmFichaOut',{ok:false,erro:'SELECIONE_COCHO'});return;}var d=cmDadosFicha();var motivo=($('cm_motivo')&&$('cm_motivo').value)||'Edição Central V8.0.0';btnLock(btn,'Salvando...');getClient().from('cochos').update(d).eq('id',_cmSelecionado.id).then(function(r){if(r.error)throw r.error;cmSetDiag('cmFichaOut',{ok:true,mensagem:'Cocho atualizado.',motivo:motivo,antes:_cmSelecionado,depois:d});cmCarregarTudo();}).catch(function(e){cmSetDiag('cmFichaOut',{ok:false,erro:String(e.message||e)});}).finally(function(){btnUnlock(btn);});}
-function cmArquivarSelecionado(btn){if(!_cmSelecionado){cmSetDiag('cmFichaOut',{ok:false,erro:'SELECIONE_COCHO'});return;}if(!confirm('Arquivar/inativar este cocho? O histórico não será apagado.'))return;btnLock(btn,'Arquivando...');getClient().from('cochos').update({status_cocho:'DUPLICADO_ARQUIVADO',observacoes:(($('cm_obs')&&$('cm_obs').value)||'')+' | Arquivado V8.0.0: '+(($('cm_motivo')&&$('cm_motivo').value)||'sem motivo')}).eq('id',_cmSelecionado.id).then(function(r){if(r.error)throw r.error;cmSetDiag('cmFichaOut',{ok:true,mensagem:'Cocho arquivado sem apagar histórico.'});cmCarregarTudo();}).catch(function(e){cmSetDiag('cmFichaOut',{ok:false,erro:String(e.message||e)});}).finally(function(){btnUnlock(btn);});}
+function cmSalvarEdicao(btn){if(!_cmSelecionado){avisoGPS('cmMsg','Selecione um cocho no mapa ou na lista.',true);cmSetDiag('cmFichaOut',{ok:false,erro:'SELECIONE_COCHO'});return;}var d=cmDadosFicha();
+  const alvo=_cmSelecionado;
+  if(!d.nome_cocho)return avisoGPS('cmMsg','Informe o nome do cocho.',true);
+  for(const key in d)if(fichaInicial&&d[key]===fichaInicial[key])delete d[key];
+  if($('cm_lat').value||$('cm_lng').value||alvo.gps_lat!=null||alvo.gps_lng!=null){
+    let p;try{p=parGPS('cm')}catch(e){avisoGPS('cmMsg',e.message,true);return}
+    if(alvo.gps_lat==null||alvo.gps_lng==null||p.lat!==Number(alvo.gps_lat)||p.lng!==Number(alvo.gps_lng)){
+      if(!confirm('Alterar a posição de '+alvo.nome_cocho+' para '+p.lat+' / '+p.lng+'?'))return;
+      Object.assign(d,{gps_lat:p.lat,gps_lng:p.lng,gps_precisao_m:null,gps_data_hora:new Date().toISOString()});
+    }
+  }
+  if(!Object.keys(d).length)return avisoGPS('cmMsg','Nenhuma alteração para salvar.');
+  d.updated_at=new Date().toISOString();
+  var motivo=($('cm_motivo')&&$('cm_motivo').value)||'Edição Central V9.0.0';btnLock(btn,'Salvando...');let atualizacao=getClient().from('cochos').update(d).eq('id',alvo.id).eq('propriedade_id',session.propriedade.id);
+  if(alvo.updated_at)atualizacao=atualizacao.eq('updated_at',alvo.updated_at);
+  atualizacao.select('id').single().then(function(r){if(r.error)throw r.error;removerPonto();avisoGPS('cmMsg','Cocho atualizado.');cmSetDiag('cmFichaOut',{ok:true,mensagem:'Cocho atualizado.',motivo:motivo,antes:_cmSelecionado,depois:d});cmCarregarTudo();}).catch(function(e){avisoGPS("cmMsg","Não foi possível salvar. Atualize os cochos e confira a ficha.",true);cmSetDiag('cmFichaOut',{ok:false,erro:String(e.message||e)});}).finally(function(){btnUnlock(btn);});}
+function cmArquivarSelecionado(btn){if(!_cmSelecionado){cmSetDiag('cmFichaOut',{ok:false,erro:'SELECIONE_COCHO'});return;}if(!confirm('Arquivar/inativar este cocho? O histórico não será apagado.'))return;btnLock(btn,'Arquivando...');getClient().from('cochos').update({status_cocho:'DUPLICADO_ARQUIVADO',observacoes:(($('cm_obs')&&$('cm_obs').value)||'')+' | Arquivado V9.0.0: '+(($('cm_motivo')&&$('cm_motivo').value)||'sem motivo')}).eq('id',_cmSelecionado.id).then(function(r){if(r.error)throw r.error;cmSetDiag('cmFichaOut',{ok:true,mensagem:'Cocho arquivado sem apagar histórico.'});cmCarregarTudo();}).catch(function(e){cmSetDiag('cmFichaOut',{ok:false,erro:String(e.message||e)});}).finally(function(){btnUnlock(btn);});}
 function cmReativarSelecionado(btn){if(!_cmSelecionado){cmSetDiag('cmFichaOut',{ok:false,erro:'SELECIONE_COCHO'});return;}btnLock(btn,'Reativando...');getClient().from('cochos').update({status_cocho:'ATIVO'}).eq('id',_cmSelecionado.id).then(function(r){if(r.error)throw r.error;cmSetDiag('cmFichaOut',{ok:true,mensagem:'Cocho reativado.'});cmCarregarTudo();}).catch(function(e){cmSetDiag('cmFichaOut',{ok:false,erro:String(e.message||e)});}).finally(function(){btnUnlock(btn);});}
 function cmMarcarPrincipal(){if(!_cmSelecionado){cmSetDiag('cmFichaOut',{ok:false,erro:'SELECIONE_COCHO'});return;}setVal('mm_keep_id',_cmSelecionado.id);cmSetDiag('cmFichaOut',{ok:true,mensagem:'Marcado como principal para mesclagem.',id:_cmSelecionado.id});}
 function cmMarcarDuplicado(){if(!_cmSelecionado){cmSetDiag('cmFichaOut',{ok:false,erro:'SELECIONE_COCHO'});return;}adicionarDuplicadoManual(_cmSelecionado.id);cmSetDiag('cmFichaOut',{ok:true,mensagem:'Marcado como duplicado para mesclagem.',id:_cmSelecionado.id});}
 function cmCentralizar(){if(_cmMap&&_cmBounds){_cmMap.fitBounds(_cmBounds,{padding:[30,30]});setTimeout(function(){_cmMap.invalidateSize();},200);}}
 function cmCentralizarSelecionado(){if(_cmMap&&_cmSelecionado&&_cmSelecionado.gps_lat&&_cmSelecionado.gps_lng){_cmMap.setView([Number(_cmSelecionado.gps_lat),Number(_cmSelecionado.gps_lng)],19);}}
-function cmVerHistoricoCocho(btn){if(!_cmSelecionado){setHTML('cmHistorico','Selecione um cocho.');return;}btnLock(btn,'Buscando...');getClient().from('lancamentos_cocho').select('*').eq('cocho_id',_cmSelecionado.id).order('data_hora_iso',{ascending:false}).limit(100).then(function(r){if(r.error)throw r.error;var rows=r.data||[];var total=rows.reduce(function(a,x){return a+Number(x.quantidade_kg||0);},0);var h='<div class="okbox"><b>'+rows.length+'</b> lançamentos · <b>'+total.toFixed(3)+'</b> kg</div><table><tr><th>Data</th><th>Produto</th><th>Kg</th><th>GPS</th></tr>';rows.forEach(function(x){h+='<tr><td>'+esc(x.data_hora_brasilia||x.data_hora_iso||'')+'</td><td>'+esc((x.produto_snapshot&&x.produto_snapshot.nome_produto)||x.produto_nome||x.produto_id||'')+'</td><td>'+esc(x.quantidade_kg||'')+'</td><td>'+esc(x.gps_lat||'')+', '+esc(x.gps_lng||'')+'</td></tr>';});setHTML('cmHistorico',h+'</table>');}).catch(function(e){setHTML('cmHistorico','Erro: '+esc(String(e.message||e)));}).finally(function(){btnUnlock(btn);});}
+function cmVerHistoricoCocho(btn){if(!_cmSelecionado){setHTML('cmHistorico','Selecione um cocho.');return;}btnLock(btn,'Buscando...');paginar(getClient().from('lancamentos_cocho').select('*').eq('cocho_id',_cmSelecionado.id).order('data_hora_iso',{ascending:false})).then(function(r){if(r.error)throw r.error;var rows=r.data||[];var total=rows.reduce(function(a,x){return a+Number(x.quantidade_kg||0);},0);var h='<div class="okbox"><b>'+rows.length+'</b> lançamentos · <b>'+total.toFixed(3)+'</b> kg</div><table><tr><th>Data</th><th>Produto</th><th>Kg</th><th>GPS</th></tr>';rows.forEach(function(x){h+='<tr><td>'+esc(x.data_hora_brasilia||x.data_hora_iso||'')+'</td><td>'+esc((x.produto_snapshot&&x.produto_snapshot.nome_produto)||x.produto_nome||x.produto_id||'')+'</td><td>'+esc(x.quantidade_kg||'')+'</td><td>'+esc(x.gps_lat||'')+', '+esc(x.gps_lng||'')+'</td></tr>';});setHTML('cmHistorico',h+'</table>');}).catch(function(e){setHTML('cmHistorico','Erro: '+esc(String(e.message||e)));}).finally(function(){btnUnlock(btn);});}
 
 // ===== Visão geral (dashboard) =====
 var _vgDados=null,_vgConsulta=0;
@@ -2452,16 +2616,16 @@ window.carregarVisao=async function(){
   var desde=new Date(new Date(hojeISO()+'T00:00:00-03:00').getTime()-91*864e5).toISOString();
   try{
     var r=await withTimeout(Promise.all([
-      sb.from('lancamentos_cocho').select('id,cocho_id,produto_id,lote_id,quantidade_kg,data_hora_iso,data_hora,created_at,gps_lat,gps_lng',{count:'exact'}).eq('propriedade_id',pid).gte('created_at',desde).order('created_at',{ascending:false}).limit(5000),
-      sb.from('cochos').select('*').eq('propriedade_id',pid),
-      sb.from('lotes').select('*').eq('propriedade_id',pid),
+      paginar(sb.from('lancamentos_cocho').select('id,cocho_id,produto_id,lote_id,quantidade_kg,data_hora_iso,data_hora,created_at,gps_lat,gps_lng').eq('propriedade_id',pid).gte('created_at',desde).order('created_at',{ascending:false})),
+      todosEstoque('cochos',pid),
+      todosEstoque('lotes',pid),
       sb.from('produtos').select('id,nome_produto,saldo_minimo_kg').eq('propriedade_id',pid),
-      sb.rpc('cocho_resumo_diario',{p_dia:hojeISO()})
+      resumoDia(hojeISO())
     ]),30000);
     if(numero!==_vgConsulta){return;}
     r.forEach(function(x){if(x.error){throw x.error;}});
     if(r[0].count>(r[0].data||[]).length){throw Error('Consulta incompleta');}
-    _vgDados={lanc:r[0].data||[],cochos:r[1].data||[],lotes:r[2].data||[],produtos:r[3].data||[],estoque:(r[4].data&&r[4].data.estoque)||[],cheio:(r[0].data||[]).length>=5000,em:new Date()};
+    _vgDados={lanc:r[0].data||[],cochos:r[1].data||[],lotes:r[2].data||[],produtos:r[3].data||[],estoque:(r[4].data&&r[4].data.estoque)||[],cheio:false,em:new Date()};
     renderVisao();
   }catch(e){if(numero===_vgConsulta){setTxt('vgStatus','Não foi possível carregar a visão geral. Confira a internet e toque em ↻.');}}
 };
@@ -2554,13 +2718,31 @@ function vgGrafico(dias,porDia,media){
 })();
 function loadSession(){try{session=JSON.parse(localStorage.getItem(LS_SESSION)||'{}')||{};}catch(e){session={};}}
 Object.assign(window,{cmArquivarSelecionado,cmCarregarTudo,cmCentralizar,cmCentralizarSelecionado,cmMarcarDuplicado,cmMarcarPrincipal,cmReativarSelecionado,cmSalvarEdicao,cmSelecionar,cmVerHistoricoCocho,limparHigieneCochos,listarDuplicadosCochos,mesclarDuplicadosSelecionados,selecionarGrupoDuplicadoCocho});
+(function organizarSuporte(){
+  const sec=document.createElement('div');sec.id='view-suporte';sec.className='view hidden';
+  sec.innerHTML='<div class="card"><h2>Suporte e contingência</h2><p>Use estas ferramentas com orientação da equipe de suporte. Os arquivos exportados podem conter dados da fazenda.</p></div>';
+  $('view-diagnostico').after(sec);
+  for(const [id,titulo] of [['campo','Base manual do Campo'],['diagnostico','Diagnóstico e cópia local'],['config','Conexão com a nuvem']]){
+    const el=$('view-'+id),det=document.createElement('details');det.className='card';
+    det.innerHTML='<summary>'+titulo+'</summary>';el.className='';det.append(el);sec.append(det);
+  }
+  for(const id of ['userOut','prodOut','loteOut','cochoOut','estOut','lanOut','histOut','relOut','fecOut','gerOut','provOut']){
+    const el=$(id);if(!el)continue;
+    const aviso=document.createElement('div');aviso.id=id+'Aviso';aviso.className='xyHint';aviso.setAttribute('role','status');
+    const det=document.createElement('details');det.innerHTML='<summary style="cursor:pointer;font-size:13px">Detalhes técnicos</summary>';
+    el.before(aviso,det);det.append(el);
+  }
+  const limpeza=document.querySelector('[onclick="limparEstoqueLocal()"]');
+  if(limpeza){limpeza.textContent='Limpar estoque local antigo';$('view-diagnostico').append(limpeza)}
+  $('kProps').closest('.card').hidden=true;
+})();
 loadConfig();loadSession();
 if(!localStorage.getItem(LS_SESSION+'_token')||!session.usuario||!(Date.parse(session.expira)>Date.now())){
   session={};localStorage.removeItem(LS_SESSION);
   document.querySelector('nav').hidden=true;
   document.querySelectorAll('.tab:not([data-tab="painel"]),#view-painel>.card:not(#acesso)').forEach(el=>el.hidden=true);
 }else{
-  $('acesso').hidden=true;carregarDia();carregarVisao();listarPropriedades();listarLancamentos();listarUsuarios();listarProdutos();listarCochos();listarLotes();
+  $('acesso').hidden=true;carregarDia();carregarVisao();
 }
 updateBadges();setInterval(updateBadges,10000);window.addEventListener('online',updateBadges);window.addEventListener('offline',updateBadges);
 })();

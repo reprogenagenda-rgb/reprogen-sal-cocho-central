@@ -1,4 +1,17 @@
-# Cocho Central 8.0.0
+# Cocho Central 9.0.0
+
+## Navegação da versão 9
+
+- Início reúne o painel diário e a visão por período.
+- Mapa reúne o mapa da fazenda, novos cochos, provisórios e análise de duplicidades.
+- Estoque reúne saldos, entradas, ajustes e produtos.
+- Lançamentos reúne registros e histórico.
+- Relatórios reúne consumo por cocho, fechamento e gerencial.
+- Gestão reúne propriedade, usuários, lotes e suporte. A base manual do Campo e o diagnóstico ficam em Suporte.
+
+### Localizar por coordenadas
+
+Em Mapa, use Localizar por coordenadas. Digite latitude e longitude em graus decimais, com ponto ou vírgula. Use o botão ± para trocar o sinal de cada valor. Sul e oeste usam sinal negativo. Confira a prévia com Ver ponto no mapa. Para pesquisar limites, selecione a UF e use Buscar CAR neste ponto. Para cadastrar, toque em Novo cocho aqui e complete o formulário. Para mudar um cocho, selecione-o, preencha as coordenadas na ficha, confira a posição e use Salvar edição.
 
 ## Computador
 
@@ -6,7 +19,7 @@
 
 ## Android
 
-[Baixar CochoCentral-8.0.0.apk](https://raw.githubusercontent.com/reprogenagenda-rgb/reprogen-sal-cocho-central/main/downloads/CochoCentral-8.0.0.apk) · [Ver SHA-256](downloads/CochoCentral-8.0.0.apk.sha256)
+[Baixar CochoCentral-9.0.0.apk](https://raw.githubusercontent.com/reprogenagenda-rgb/reprogen-sal-cocho-central/main/downloads/CochoCentral-9.0.0.apk) · [Ver SHA-256](downloads/CochoCentral-9.0.0.apk.sha256)
 
 Android 8 ou mais recente, com WebView atualizado. Abra o APK baixado e confirme a instalação. Entre com internet no primeiro acesso e permita a localização durante o uso. A versão Android possui armazenamento separado da versão web. Envie os lançamentos pendentes no navegador antes de mudar de versão.
 
@@ -29,7 +42,7 @@ O painel mostra lançamentos pela data do abastecimento em horário de Brasília
 
 ## Mapas da fazenda
 
-Em Cochos / Mapa, escolha Importar mapa. Confira a prévia tracejada, dê um nome, escolha o tipo e use Salvar na fazenda. A Central guarda as linhas e polígonos com seus nomes em GeoJSON. O arquivo original e os demais atributos ficam fora do banco. Os pontos avulsos são ignorados. Guarde seu arquivo original.
+Em Mapa, escolha Importar mapa. Confira a prévia tracejada, dê um nome, escolha o tipo e use Salvar na fazenda. A Central guarda as linhas e polígonos com seus nomes em GeoJSON. O arquivo original e os demais atributos ficam fora do banco. Os pontos avulsos são ignorados. Guarde seu arquivo original.
 
 Use KML, KMZ, GeoJSON em graus (longitude e latitude) ou ZIP contendo Shapefile e sua projeção .prj. O arquivo de entrada pode ter até 10 MB. Cada mapa aceita até mil elementos, 75 mil vértices e 4 MB de GeoJSON convertido. Verifique a posição sobre a imagem de satélite, especialmente após converter projeções. O desenho serve para manejo e não certifica divisas.
 
@@ -53,7 +66,7 @@ A migração 20261217150000_nova_fazenda.sql complementa a anterior com convites
 
 ## Busca do CAR
 
-Em Cochos / Mapa, abra Buscar CAR por localização. Confira a UF da fazenda, escolha o raio e use o GPS ou toque no mapa. A consulta requer internet e uma sessão administrativa da fazenda. O SICAR recebe uma janela de coordenadas e a UF. Os resultados podem incluir imóveis vizinhos, sobreposições e cadastros inativos. Confira a situação e o recibo antes de usar Preparar importação e Salvar na fazenda. A consulta tem limite de 60 resultados por área e pode ser reduzida pelo tamanho do mapa. Em caso de indisponibilidade, importe o arquivo do imóvel. O perímetro salvo é uma cópia da data da consulta. Não altera o número do CAR na ficha.
+Em Mapa, abra Buscar CAR por localização. Confira a UF da fazenda, escolha o raio e use o GPS ou toque no mapa. A consulta requer internet e uma sessão administrativa da fazenda. O SICAR recebe uma janela de coordenadas e a UF. Os resultados podem incluir imóveis vizinhos, sobreposições e cadastros inativos. Confira a situação e o recibo antes de usar Preparar importação e Salvar na fazenda. A consulta tem limite de 60 resultados por área e pode ser reduzida pelo tamanho do mapa. Em caso de indisponibilidade, importe o arquivo do imóvel. O perímetro salvo é uma cópia da data da consulta. Não altera o número do CAR na ficha.
 
 ## Painel Reprogen 1.1.0
 
