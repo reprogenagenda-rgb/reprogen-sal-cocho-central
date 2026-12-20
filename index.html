@@ -172,6 +172,33 @@ button.ampliarMapa:focus-visible{outline:3px solid #efae31}
 #provSucesso:not(:empty){margin:12px 0;padding:15px;background:#ddf4e7;color:#064936;border-radius:12px;font-weight:700}
 .fichaNova .error{font-weight:bold;color:#972c18}
 #avisoNovo,#view-cochosprov,.fichaNova{scroll-margin-top:145px}
+dialog.localGPS{position:fixed;inset:0;margin:auto;max-width:410px;width:calc(100% - 26px);height:fit-content;max-height:86vh;box-sizing:border-box;overflow:auto;border:none;padding:22px;border-radius:22px;background:white;color:#143c30;z-index:2147483646;box-shadow:0 12px 55px #0c281960}
+.localGPS::backdrop{background:#031c16a8}
+.localGPS strong{font:700 12px system-ui;letter-spacing:1.3px;color:#845219;text-transform:uppercase}
+.localGPS h2{font:800 25px system-ui;letter-spacing:-.6px;margin:5px 0;color:#0a4336}
+.localGPS p{font:15px/1.45 system-ui;color:#48615a;margin:0 0 12px}
+.localGPS .opcaoLocal{background:#eff6f1;padding:13px;border-radius:12px;margin-top:16px;overflow-wrap:anywhere}
+.opcaoLocal small,.opcaoLocal b{display:block;font:700 15px system-ui;color:#28554a}
+.opcaoLocal b{font-size:18px;color:#0c392c;margin-top:3px}
+.localGPS button{width:100%;margin:8px 0 0;padding:12px;min-height:52px;background:#07624b;color:white;font:700 16px system-ui;border:0;border-radius:12px;cursor:pointer}
+.localGPS button.voltar{background:#eef1ef;color:#2d5045}
+.localGPS button.alternativa{background:#ffefcd;color:#6d430b}
+
+.simples{max-width:740px;margin:12px auto;padding:clamp(16px,3vw,27px)}
+.simples h2{font-size:clamp(22px,4vw,29px);line-height:1.16;letter-spacing:-.65px;margin:0 0 18px}
+.simples label{font-size:15px;font-weight:700;display:block;margin:12px 0 5px}
+.simples input,.simples select{min-height:48px;font-size:16px}
+.simples summary{cursor:pointer;color:#205648;font-size:15px;font-weight:700;padding:15px 0}
+.simples details{margin:10px 0;border-block:1px solid #dce6de}
+.simples button.gpsClaro,.simples button.acaoPrincipal{display:block;width:100%;min-height:49px;margin:14px 0 0;background:#e2f2eb;color:#095440;font-size:16px}
+.simples button.acaoPrincipal{min-height:55px;background:#056349;color:white;font-size:18px}
+.simples button.verClaro{background:transparent;color:#06674d;margin:0;padding:9px 1px;min-height:42px;font-size:15px}
+.linhaRec{display:flex;align-items:center;justify-content:space-between;gap:9px}
+.linhaRec h3{margin:0}
+.itemRec{border-top:1px solid #dfebe3;padding:14px 0;overflow-wrap:anywhere}
+.itemRec .linhaRec>strong{font-size:19px;color:#075843;white-space:nowrap}
+.itemRec small{display:block;color:#50675f;font-size:14px;margin-top:5px}
+.itemRec span{display:inline-block;font-size:12px;color:#804409;background:#fff0d2;padding:4px 7px;border-radius:7px;margin-top:5px}
 </style>
 <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
 <script src="./vendor/leaflet/leaflet.js"></script>
@@ -213,6 +240,28 @@ nav .tab.active{background:#124c3e;color:white}nav .active svg{color:#d6ef94}
 #mapaCochosIntegrado{scroll-margin-top:115px}#cmFichaResumo,.xyPanel,.subnav{scroll-margin-top:125px}
 #view-suporte summary{padding:12px;cursor:pointer;font-weight:700}#view-suporte .view{display:block}
 @media(max-width:840px){main{padding:7px 9px 36px}nav{grid-template-columns:repeat(3,minmax(0,1fr))}nav .tab{font-size:13px;min-height:55px;flex-direction:column;gap:4px}.subnav button{padding:8px 10px;font-size:13px}.card{min-width:0}.xyPair{grid-template-columns:1fr}.xyPanel{padding:11px}.xyPanel>button{width:100%;margin:4px 0}.sessionbar{overflow-wrap:anywhere}.grid>*{min-width:0}}
+@media(max-width:840px){
+.compacta header .sub,.compacta #instalarPC,.compacta #hourBadge,.compacta #cloudBadge,.compacta nav svg{display:none}
+.compacta .top{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.compacta .top h1{font-size:16px;white-space:nowrap}
+.compacta .badges{justify-content:flex-end;flex-wrap:wrap}
+.compacta #sessBadge{max-width:48vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.compacta nav .tab{min-height:42px;padding:6px;font-size:13px}
+.compacta .subnav{gap:3px;padding-bottom:2px}
+.compacta .subnav button{padding:5px 5px;font-size:13px}
+.compacta .subnav[data-section='1']{display:grid;grid-template-columns:1fr 1fr}
+.compacta .subnav[hidden]{display:none}
+.compacta #sessionCompact{margin:0;padding:0;font-size:0;background:none;border:0;text-align:right}
+.compacta #sessionCompact b,.compacta #sessionCompact span,.compacta #sessionCompact br{display:none}
+.compacta #sessionCompact button{background:transparent;color:#225547;font-size:13px!important;padding:3px 8px!important;min-height:29px;margin:0}
+.compacta .simples{margin:7px auto}
+.compacta #view-cochos .simples>.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.compacta #view-cochos .simples>.grid>.col-6{grid-column:auto}
+.compacta #view-cochos .xyField button{min-width:36px;padding:4px}
+.compacta .simples label{margin:9px 0 4px}
+.compacta .simples details{margin:7px 0}
+.compacta .simples summary{padding:12px 0}
+}
 </style></head>
 <body>
 <header><div class="top"><div><h1>Cocho Central</h1><div class="sub">Abastecimentos e estoque da fazenda</div></div><div class="badges"><button type="button" id="instalarPC" hidden>Instalar no computador</button><span id="netBadge" class="badge">Online?</span><span id="cloudBadge" class="badge warn">Supabase não testado</span><span id="sessBadge" class="badge blue">Sem propriedade ativa</span><span id="hourBadge" class="badge">Brasília</span></div></div><div id="comoInstalar" role="status" hidden>Abra esta página no Edge ou Chrome e procure o ícone de instalação na barra de endereço. Se já instalou, procure Cocho Central no menu Iniciar.</div></header>
@@ -435,7 +484,7 @@ nav .tab.active{background:#124c3e;color:white}nav .active svg{color:#d6ef94}
       <div><label>Largura da boca (m) opcional</label><input id="cm_largura" type="number" step="0.01"></div>
       <div><label>Foto URL/base64 opcional</label><input id="cm_foto"></div>
       <div class="col-12"><label>Observações</label><input id="cm_obs"></div>
-      <div class="col-12"><label>Motivo da alteração/arquivamento</label><input id="cm_motivo" value="Ajuste pela Central V9.4.0"></div>
+      <div class="col-12"><label>Motivo da alteração/arquivamento</label><input id="cm_motivo" value="Ajuste pela Central V9.5.0"></div>
     </div>
     <div class="fichaActions">
       <div class="xyHint" id="cmMsg" role="status"></div><button id="cmVer" class="blue">Conferir posição no mapa</button><button class="green" onclick="cmSalvarEdicao(this)">Salvar edição</button>
@@ -460,7 +509,17 @@ nav .tab.active{background:#124c3e;color:white}nav .active svg{color:#d6ef94}
   </div>
 </div>
 
-<div id="view-cochos" class="view hidden"><div class="card"><h2>Cadastrar cocho</h2><div class="small">Propriedade ativa: <b id="c_prop_ativa">-</b></div><div class="grid"><div class="col-6"><label>Nome do cocho</label><input id="c_nome" placeholder="Ex.: Cocho do pasto norte"></div><div class="col-3"><label>Código</label><input id="c_codigo" placeholder="CCH-01"></div><div class="col-3"><label>Tipo</label><select id="c_tipo"><option>COCHO_SAL</option><option>COCHO_MINERAL</option><option>COCHO_PROTEINADO</option><option>COCHO_RACAO</option><option>BEBEDOURO</option><option>OUTRO</option></select></div><div class="col-6"><label>Lote vinculado</label><select id="c_lote"><option value="">Sem lote</option></select></div><div class="col-6"><label>Área/Pasto</label><input id="c_area" placeholder="PASTO 01"></div><div class="col-4"><label>Latitude</label><input id="c_lat" placeholder="-1.234567"></div><div class="col-4"><label>Longitude</label><input id="c_lng" placeholder="-47.123456"></div><div class="col-4"><label>Precisão GPS (m)</label><input id="c_acc" placeholder="opcional"></div><div class="col-6"><label>Responsável GPS</label><input id="c_resp" placeholder="Nome"></div><div class="col-6"><label>Status</label><select id="c_status"><option>ATIVO</option><option>INATIVO</option></select></div><div class="col-12"><label>Observação</label><input id="c_obs" placeholder="opcional"></div></div><button class="blue" onclick="capturarGPSCocho(this)">Capturar GPS atual</button><button id="cVer">Ver ponto no mapa</button><button onclick="criarCocho(this)">Criar cocho</button><div class="xyHint" id="cMsg" role="status"></div><button class="blue" onclick="listarCochos(this)">Listar Cochos</button><div class="xyHint retorno" role="status" id="cochoOut"></div></div><div class="card tablewrap"><h3>Cochos</h3><div id="cochoTable"></div></div></div>
+<div id="view-cochos" class="view hidden">
+<div class="card simples"><span id="c_prop_ativa" hidden></span><h2>Novo cocho</h2>
+<label for="c_nome">Nome do cocho</label><input id="c_nome" placeholder="Ex. Pasto Norte">
+<button class="gpsClaro" onclick="capturarGPSCocho(this)">Usar minha localização</button>
+<div class="grid"><div class="col-6"><label>Latitude</label><input id="c_lat" placeholder="-1.234567"></div><div class="col-6"><label>Longitude</label><input id="c_lng" placeholder="-47.123456"></div></div>
+<button class="verClaro" id="cVer">Conferir no mapa</button>
+<details><summary>Lote, tipo e outros detalhes</summary><div class="grid"><div class="col-6"><label>Lote vinculado</label><select id="c_lote"><option value="">Sem lote</option></select></div><div class="col-3"><label>Tipo</label><select id="c_tipo"><option>COCHO_SAL</option><option>COCHO_MINERAL</option><option>COCHO_PROTEINADO</option><option>COCHO_RACAO</option><option>BEBEDOURO</option><option>OUTRO</option></select></div><div class="col-3"><label>Código</label><input id="c_codigo" placeholder="CCH-01"></div><div class="col-6"><label>Área/Pasto</label><input id="c_area" placeholder="PASTO 01"></div><div class="col-6"><label>Status</label><select id="c_status"><option>ATIVO</option><option>INATIVO</option></select></div><div class="col-4"><label>Precisão GPS (m)</label><input id="c_acc" placeholder="opcional"></div><div class="col-6"><label>Responsável GPS</label><input id="c_resp" placeholder="Nome"></div><div class="col-12"><label>Observação</label><input id="c_obs" placeholder="opcional"></div></div></details>
+<div class="xyHint retorno" role="status" id="cochoOut"></div>
+<button class="acaoPrincipal" onclick="criarCocho(this)">Cadastrar cocho</button>
+<div class="xyHint" id="cMsg" role="status"></div></div>
+<details class="card simples"><summary>Ver cochos cadastrados</summary><div class="tablewrap" id="cochoTable"></div></details></div>
 
 
 
@@ -541,30 +600,20 @@ nav .tab.active{background:#124c3e;color:white}nav .active svg{color:#d6ef94}
 <div id="provTable"></div></div>
 
 <div id="view-lancamentos" class="view hidden">
-  <div class="card">
-    <h2>Lançamento de Abastecimento por Cocho</h2>
-    <div class="okbox">Este é o modelo que o futuro <b>App Cocho Campo</b> vai enviar para a Central: cocho, produto/sal, kg colocado, operador, data/hora, GPS e observação.</div>
-    <div class="grid">
-      <div class="col-6"><label>Cocho abastecido</label><select id="lan_cocho"><option value="">Selecione o cocho</option></select></div>
-      <div class="col-6"><label>Produto / sal / suplemento</label><select id="lan_produto"><option value="">Selecione o produto</option></select></div>
-      <div class="col-3"><label>Quantidade colocada (kg)</label><input id="lan_kg" type="number" step="0.001" placeholder="30"></div>
-      <div class="col-3"><label>Operador</label><select id="lan_operador"><option value="">Selecione</option></select></div>
-      <div class="col-3"><label>Data/hora Brasília</label><input id="lan_data_br" placeholder="automático"></div>
-      <div class="col-3"><label>ID operação cliente</label><input id="lan_op" placeholder="automático"></div>
-      <div class="col-4"><label>Latitude do lançamento</label><input id="lan_lat" placeholder="opcional"></div>
-      <div class="col-4"><label>Longitude do lançamento</label><input id="lan_lng" placeholder="opcional"></div>
-      <div class="col-4"><label>Precisão GPS (m)</label><input id="lan_acc" placeholder="opcional"></div>
-      <div class="col-12"><label>Observação</label><input id="lan_obs" placeholder="Ex.: cocho vazio / abastecimento normal / sobrou sal"></div>
-    </div>
-    <button class="blue" onclick="capturarGPSLancamento(this)">Capturar GPS do lançamento</button>
-
-    <button onclick="criarLancamento(this)">Salvar Lançamento</button>
-    <button class="blue" onclick="listarLancamentos(this)">Listar Lançamentos</button>
-    <div class="xyHint retorno" role="status" id="lanOut"></div>
-  </div>
-  <div class="card tablewrap"><h3>Lançamentos recentes</h3><div id="lanTable"></div></div>
+<div class="card simples"><h2>Registrar abastecimento</h2>
+<label for="lan_cocho">Cocho</label><select id="lan_cocho"><option value="">Selecione o cocho</option></select>
+<button class="verClaro" onclick="showTab('cochos')">+ Novo cocho</button>
+<label for="lan_produto">Produto</label><select id="lan_produto"><option value="">Selecione o produto</option></select>
+<label for="lan_kg">Quantidade em kg</label><input id="lan_kg" inputmode="decimal" type="number" min="0.001" step="0.001" placeholder="0">
+<input type="hidden" id="lan_op"><input type="hidden" id="lan_data_br">
+<details><summary>Operador e observação</summary><div class="grid"><div class="col-12"><label>Operador</label><select id="lan_operador"><option value="">Selecione</option></select></div><div class="col-12"><label>Observação</label><input id="lan_obs" placeholder="Ex.: cocho vazio / abastecimento normal / sobrou sal"></div></div></details>
+<button class="gpsClaro" onclick="capturarGPSLancamento(this)">Usar minha localização</button>
+<div id="gpsLanResumo" role="status" class="xyHint"></div><details id="coordsLan"><summary>Coordenadas manuais</summary><div class="grid"><div class="col-4"><label>Latitude</label><input id="lan_lat" placeholder="opcional"></div><div class="col-4"><label>Longitude</label><input id="lan_lng" placeholder="opcional"></div><div class="col-4"><label>Precisão GPS (m)</label><input id="lan_acc" placeholder="opcional"></div></div></details>
+<button class="acaoPrincipal" onclick="criarLancamento(this)">Salvar lançamento</button>
+<div class="xyHint retorno" role="status" id="lanOut"></div>
 </div>
-
+<div class="card simples"><div class="linhaRec"><h3>Recentes</h3><button class="verClaro" onclick="showTab('historico')">Ver histórico</button></div>
+<div id="lanTable"></div></div></div>
 <div id="view-historico" class="view hidden">
   <div class="card">
     <h2>Histórico por Cocho</h2>
@@ -688,12 +737,12 @@ nav .tab.active{background:#124c3e;color:white}nav .active svg{color:#d6ef94}
 <div id="view-campo" class="view hidden"><div class="card"><h2>Base manual do Campo</h2><p class="small">Mostra o que o App Campo deverá baixar antes do serviço para funcionar offline.</p><div class="sessionbar"><b>Propriedade ativa:</b> <span id="campoPropAtiva">-</span><br><b>Chave:</b> <span id="campoChave">-</span><br><b>Última atualização:</b> <span id="campoAtualizacao">-</span></div><div class="kpirow"><div class="kpi"><b id="bcUsuarios">0</b><br><span class="small">Usuários</span></div><div class="kpi"><b id="bcProdutos">0</b><br><span class="small">Produtos</span></div><div class="kpi"><b id="bcLotes">0</b><br><span class="small">Lotes</span></div><div class="kpi"><b id="bcCochos">0</b><br><span class="small">Cochos</span></div><div class="kpi"><b id="bcAreas">0</b><br><span class="small">Áreas</span></div><div class="kpi"><b id="bcStatus">-</b><br><span class="small">Status</span></div></div><button class="blue" onclick="montarBaseCampo(this)">Montar Base Campo</button><button onclick="baixarBaseCampo()">Baixar JSON da Base</button><button class="gray" onclick="limparBaseCampo()">Limpar Base Local</button><pre id="campoOut">Monte a base depois de ativar uma propriedade.</pre></div></div>
 
 <div id="view-diagnostico" class="view hidden"><div class="card"><h2>Diagnóstico</h2><button class="blue" onclick="testSupabase(this)">Testar conexão</button><button onclick="diagnostico()">Diagnóstico completo</button><button class="gray" onclick="downloadLocalState()">Baixar estado local</button><pre id="diagOut">Sem diagnóstico.</pre></div></div>
-<div class="footer">Cocho Central 9.4.0 · Reprogen</div>
+<div class="footer">Cocho Central 9.5.0 · Reprogen</div>
 </main>
 <script>
 (function(){
 'use strict';
-var APP_VERSION='APP COCHO CENTRAL V9.4.0 SUPABASE — BOTÕES FIX';
+var APP_VERSION='APP COCHO CENTRAL V9.5.0 SUPABASE — BOTÕES FIX';
 var DEFAULT_URL='https://wxnsyozjiosbdwxpodbf.supabase.co';
 var LS_CFG='APP_COCHO_SUPABASE_CFG_V1';
 var LS_SESSION='APP_COCHO_SUPABASE_SESSION_V1';
@@ -806,6 +855,7 @@ window.showTab=function(tab){
   var views=document.querySelectorAll('.view'),tabs=document.querySelectorAll('.tab'),i;
   for(i=0;i<views.length;i++){views[i].classList.add('hidden');}
   for(i=0;i<tabs.length;i++){tabs[i].classList.remove('active');}
+  document.body.classList.toggle('compacta',tab==='cochos'||tab==='lancamentos');
   if(tab==='mapacochos')tab='cochosmapa';
   if(['campo','config','diagnostico'].includes(tab))tab='suporte';
   $('view-'+tab).classList.remove('hidden');
@@ -821,7 +871,7 @@ window.showTab=function(tab){
   if(tab==='produtos')listarProdutos();
   if(tab==='lotes')listarLotes();
   if(tab==='cochosprov')listarCochosProvisorios();
-  if(tab==='lancamentos')listarLancamentos();
+  if(tab==='lancamentos'){setTxt('lanOut','');listarLancamentos();}
   if(tab==='cochos')listarCochos();
   if(tab==='propriedades'){listarPropriedades();pfPrepararMapa();}
   if(tab==='cochos'){listarLotesParaSelect();}
@@ -1524,11 +1574,24 @@ window.criarCocho=async function(btn){
       tipo_cocho:$('c_tipo').value,lote_id:$('c_lote').value||null,area_pasto:$('c_area').value.trim()||null,
       gps_lat:p.lat,gps_lng:p.lng,gps_precisao_m:acc?+acc:null,gps_data_hora:new Date().toISOString(),
       responsavel_gps:$('c_resp').value.trim()||null,status_cocho:$('c_status').value,observacoes:$('c_obs').value.trim()||null};
+    const pontos=await withTimeout(todosEstoque('cochos',d.propriedade_id),18000);
+    const locais=noLocal(pontos.data,p.lat,p.lng);
+    if(locais.length){
+      const escolhido=await confirmarLocal(locais,'novo');
+      if(!escolhido){avisoGPS('cMsg','Nenhum cocho criado. Confira a localização.',true);return;}
+      if(escolhido!=='novo'){
+        abrirLancamentoCocho(escolhido);
+        return;
+      }
+    }
     const r=await withTimeout(getClient().from('cochos').insert(d).select('id').single(),30000);
     if(r.error)throw r.error;
     avisoGPS('cMsg','Cocho “'+nome+'” cadastrado. Abra o mapa para conferir.');
     ['c_nome','c_codigo','c_obs','c_acc','c_lat','c_lng'].forEach(k=>$(k).value='');
     removerPonto();listarCochos();
+    const usar=document.createElement('button');usar.className='verClaro';usar.textContent='Registrar abastecimento aqui';
+    usar.onclick=()=>abrirLancamentoCocho({...d,id:r.data.id});
+    if(d.status_cocho==='ATIVO')$('cMsg').append(document.createElement('br'),usar);
   }catch(e){avisoGPS('cMsg',e.code==='23505'?'Já existe um cocho com estes dados. Confira a lista.':e.message,true)}
   finally{btnUnlock(btn)}
 };
@@ -1536,7 +1599,7 @@ window.criarCocho=async function(btn){
 
 window.listarCochos=function(btn){
   if(!propRequired('cochoOut')){return;} btnLock(btn,'Listando...');
-  withTimeout(getClient().from('cochos').select('*').eq('propriedade_id',session.propriedade.id).order('created_at',{ascending:false}),30000).then(function(r){if(r.error){throw r.error;} window._cochos=r.data||[]; if($('kCochos')){$('kCochos').textContent=window._cochos.length;} renderCochos(window._cochos); setOut('cochoOut',{ok:true,total:window._cochos.length,cochos:window._cochos});}).catch(function(e){setOut('cochoOut',{ok:false,erro:String(e.message||e)});}).finally(function(){btnUnlock(btn);});
+  withTimeout(getClient().from('cochos').select('*').eq('propriedade_id',session.propriedade.id).order('created_at',{ascending:false}),30000).then(function(r){if(r.error){throw r.error;} window._cochos=r.data||[]; if($('kCochos')){$('kCochos').textContent=window._cochos.length;} renderCochos(window._cochos); setTxt('cochoOut','');}).catch(function(e){setOut('cochoOut',{ok:false,erro:String(e.message||e)});}).finally(function(){btnUnlock(btn);});
 };
 function renderCochos(rows){
   var h='<table><tr><th>Cocho</th><th>Código</th><th>Tipo</th><th>GPS</th><th>Dimensões</th><th>Foto</th><th>Precisão</th><th>Raio</th><th>Status</th></tr>';
@@ -1853,17 +1916,23 @@ function genOperacaoCliente(){
   function p(n){return (n<10?'0':'')+n;}
   return 'OP-'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds())+'-COCHO-'+Math.random().toString(36).slice(2,6).toUpperCase();
 }
+function abrirLancamentoCocho(c){
+  showTab('lancamentos');
+  $('lan_cocho').replaceChildren(new Option(c.nome_cocho+' · '+(c.codigo_cocho||''),c.id,true,true));
+  setTxt('lanOut','Cocho selecionado. Confira o produto e o peso.');
+  window.scrollTo(0,0);
+}
 function carregarSelectsLancamento(){
   if(!session.propriedade||!session.propriedade.id){return;}
   var sb=getClient(),pid=session.propriedade.id;
-  sb.from('cochos').select('id,nome_cocho,codigo_cocho,status_cocho,gps_lat,gps_lng').eq('propriedade_id',pid).order('nome_cocho',{ascending:true}).then(function(r){
+  paginar(sb.from('cochos').select('id,nome_cocho,codigo_cocho,status_cocho,gps_lat,gps_lng').eq('propriedade_id',pid).order('nome_cocho',{ascending:true})).then(function(r){
     if(r.error){return;}
     window._cochosLanc=r.data||[];
     var h='<option value="">Selecione o cocho</option>';
     var hh='<option value="">Todos os cochos</option>';
     window._cochosLanc.forEach(function(x){
       var nome=(x.nome_cocho||'')+(x.codigo_cocho?' | '+x.codigo_cocho:'');
-      h+='<option value="'+esc(x.id)+'">'+esc(nome)+'</option>';
+      if(ehCochoAtivo(x)||pendenteCampo(x))h+='<option value="'+esc(x.id)+'">'+esc(nome)+'</option>';
       hh+='<option value="'+esc(x.id)+'">'+esc(nome)+'</option>';
     });
     const lastCocho=$('lan_cocho').value,lastHist=$('hist_cocho').value;setHTML('lan_cocho',h);if(lastCocho)$('lan_cocho').value=lastCocho;
@@ -1872,14 +1941,14 @@ function carregarSelectsLancamento(){
   sb.from('produtos').select('id,nome_produto,tipo_produto,status_produto').eq('propriedade_id',pid).order('nome_produto',{ascending:true}).then(function(r){
     if(r.error){return;}
     var h='<option value="">Selecione o produto</option>';
-    (r.data||[]).forEach(function(x){h+='<option value="'+esc(x.id)+'">'+esc(x.nome_produto)+' | '+esc(x.tipo_produto)+'</option>';});
+    (r.data||[]).forEach(function(x){h+='<option value="'+esc(x.id)+'">'+esc(x.nome_produto)+'</option>';});
     const lastProduto=$('lan_produto').value;setHTML('lan_produto',h);if(lastProduto)$('lan_produto').value=lastProduto;
   });
   sb.from('usuarios_app').select('id,nome_usuario,login_usuario,status_usuario').eq('propriedade_id',pid).order('nome_usuario',{ascending:true}).then(function(r){
     if(r.error){return;}
     var h='<option value="">Selecione</option>';
     (r.data||[]).forEach(function(x){h+='<option value="'+esc(x.id)+'">'+esc(x.nome_usuario)+' | '+esc(x.login_usuario)+'</option>';});
-    setHTML('lan_operador',h);
+    const operador=$('lan_operador').value||session.usuario.id;setHTML('lan_operador',h);$('lan_operador').value=operador;
   });
 }
 window.capturarGPSLancamento=function(btn){
@@ -1889,7 +1958,7 @@ window.capturarGPSLancamento=function(btn){
     $('lan_lat').value=pos.coords.latitude.toFixed(7);
     $('lan_lng').value=pos.coords.longitude.toFixed(7);
     $('lan_acc').value=pos.coords.accuracy?Math.round(pos.coords.accuracy):'';
-    $('lan_data_br').value=nowBR();
+    $('lan_data_br').value=nowBR();setTxt('gpsLanResumo','Localização capturada. Confira em Coordenadas manuais.');
     if(!$('lan_op').value){$('lan_op').value=genOperacaoCliente();}
     setOut('lanOut',{ok:true,mensagem:'GPS do lançamento capturado.',gps_status:'COM_GPS',latitude:$('lan_lat').value,longitude:$('lan_lng').value,precisao_m:$('lan_acc').value});
     btnUnlock(btn);
@@ -1898,7 +1967,7 @@ window.capturarGPSLancamento=function(btn){
     btnUnlock(btn);
   },{enableHighAccuracy:true,timeout:20000,maximumAge:0});
 };
-window.criarLancamento=function(btn){
+window.criarLancamento=async function(btn){
   if(!propRequired('lanOut')){return;}
   btnLock(btn,'Salvando...');
   var cochoId=$('lan_cocho').value, prodId=$('lan_produto').value, kg=Number($('lan_kg').value||0);
@@ -1906,9 +1975,26 @@ window.criarLancamento=function(btn){
   if(!prodId){setOut('lanOut',{ok:false,erro:'PRODUTO_OBRIGATORIO'});btnUnlock(btn);return;}
   if(!kg||kg<=0){setOut('lanOut',{ok:false,erro:'KG_OBRIGATORIO'});btnUnlock(btn);return;}
   if(!$('lan_op').value){$('lan_op').value=genOperacaoCliente();}
-  if(!$('lan_data_br').value){$('lan_data_br').value=nowBR();}
+  $('lan_data_br').value=nowBR();
   var temGps=!!($('lan_lat').value.trim()||$('lan_lng').value.trim()),pontoLan;
   if(temGps){try{pontoLan=parGPS('lan')}catch(e){setOut('lanOut',e.message);btnUnlock(btn);return;}}
+  try{
+    const base=(await withTimeout(todosEstoque('cochos',session.propriedade.id),18000)).data;
+    const atual=base.find(c=>c.id===cochoId);
+    if(!atual||!(ehCochoAtivo(atual)||pendenteCampo(atual)))throw Error('Selecione um cocho ativo ou provisório.');
+    const local=temGps?pontoLan:{lat:atual.gps_lat,lng:atual.gps_lng};
+    const locais=noLocal(base,local.lat,local.lng);
+    if(locais.length&&(temGps||locais.length>1||pendenteCampo(atual))){
+      const c=await confirmarLocal(locais,'salvar',kg+' kg · '+$('lan_produto').selectedOptions[0].textContent+(temGps?'.':'. Posição do cadastro.'));
+      if(!c){setTxt('lanOut','Nada foi salvo. Confira o cocho.');btnUnlock(btn);return;}
+      cochoId=c.id;
+      if(!Array.from($('lan_cocho').options).some(o=>o.value===c.id))$('lan_cocho').add(new Option(c.nome_cocho,c.id));
+      $('lan_cocho').value=c.id;
+    }
+  }catch(e){setTxt('lanOut','Não foi possível conferir o cocho. Verifique a conexão e o cadastro.');btnUnlock(btn);return;}
+  if($('lan_produto').value!==prodId||Number($('lan_kg').value)!==kg){
+    setTxt('lanOut','Os dados mudaram. Confira e salve novamente.');btnUnlock(btn);return;
+  }
   var d={
     propriedade_id:session.propriedade.id,
     cocho_id:cochoId,
@@ -1928,6 +2014,8 @@ window.criarLancamento=function(btn){
   };
   withTimeout(getClient().from('lancamentos_cocho').insert(d).select('*').single(),30000).then(function(r){
     if(r.error){throw r.error;}
+    ['lan_op','lan_data_br','lan_kg','lan_lat','lan_lng','lan_acc','lan_obs'].forEach(k=>$(k).value='');
+    $('coordsLan').open=false;setTxt('gpsLanResumo','');
     setOut('lanOut',{ok:true,mensagem:'Lançamento salvo no histórico do cocho.',lancamento:r.data});
     listarLancamentos();
   }).catch(function(e){
@@ -1943,7 +2031,7 @@ window.listarLancamentos=function(btn){
     var rows=r.data||[];
     setTxt('kLanc',rows.length);
     getBaseEntidades(function(ctx){renderLancamentos(rows,'lanTable',ctx);});
-    setOut('lanOut',{ok:true,total:rows.length,lancamentos:rows});
+
   }).catch(function(e){setOut('lanOut',{ok:false,erro:String(e.message||e)});}).finally(function(){btnUnlock(btn);});
 };
 function getBaseEntidades(callback){
@@ -1967,6 +2055,39 @@ function nomeCochoObj(c){return c?((c.nome_cocho||'')+(c.codigo_cocho?' | '+c.co
 function nomeProdutoObj(p){return p?((p.nome_produto||'')+(p.tipo_produto?' | '+p.tipo_produto:'')):'-';}
 function nomeUsuarioObj(u){return u?((u.nome_usuario||'')+(u.login_usuario?' | '+u.login_usuario:'')):'-';}
 function rad(n){return n*Math.PI/180;}
+function noLocal(cochos,lat,lng){
+  return cochos.filter(c=>(!c.status_cocho||['ATIVO','PROVISORIO_PENDENTE_CONFIRMACAO'].includes(c.status_cocho))&&!c.oficial_id&&c.gps_lat!=null&&c.gps_lng!=null&&c.gps_lat!==''&&c.gps_lng!=='')
+    .map(c=>({c,d:distanciaMetros(lat,lng,c.gps_lat,c.gps_lng)}))
+    .filter(x=>Number.isFinite(x.d)&&x.d<=50).sort((a,b)=>a.d-b.d);
+}
+function confirmarLocal(lista,acao,extra=''){
+  return new Promise(resolve=>{
+    const dlg=document.createElement('dialog'), criar=acao==='novo',bloqueado=lista.some(x=>x.d<=30);
+    dlg.className='localGPS';dlg.setAttribute('aria-label','Conferir cocho pelo GPS');
+    const fim=x=>{if(dlg.close)dlg.close();dlg.remove();resolve(x)};
+    function botao(t,valor,classe=''){
+      const b=document.createElement('button');b.type='button';b.textContent=t;b.className=classe;b.onclick=()=>fim(valor);dlg.append(b);
+    }
+    const titulo=lista.length?(lista.length===1?'É este o cocho?':'Qual é o cocho?'):'Cadastrar novo cocho?';
+    dlg.innerHTML='<strong>Conferir localização</strong><h2>'+titulo+'</h2><p></p>';
+    dlg.querySelector('p').textContent=(bloqueado?'Já existe cocho neste local. ':lista.length?'Há um cocho próximo. ':'Nenhum cocho encontrado em até 50 m. ')+(criar&&bloqueado?'Até 30 m, use o cadastro existente ou confira o GPS. ':'')+extra;
+    lista.forEach(({c,d})=>{
+      const prov=c.status_cocho==='PROVISORIO_PENDENTE_CONFIRMACAO'||String(c.id).startsWith('PROV-COCHO-');
+      const item=document.createElement('div');item.className='opcaoLocal';
+      const info=document.createElement('small');info.textContent=(prov?'Provisório':'Oficial')+' · '+d.toLocaleString('pt-BR',{maximumFractionDigits:1})+' m';
+      const nome=document.createElement('b');nome.textContent=[c.nome_cocho||'Cocho',c.codigo_cocho].filter(Boolean).join(' · ');
+      item.append(info,nome);dlg.append(item);
+      botao(acao==='salvar'?'Confirmar e salvar neste cocho':acao==='enviar'?'Usar este cocho e enviar':'Usar este cocho',c);
+    });
+    if(criar&&!bloqueado)botao(lista.length?'É outro cocho, criar novo':'Criar cocho provisório','novo',lista.length?'alternativa':'');
+    botao(lista.length?'Não é esse · voltar':'Cancelar',null,'voltar');
+    dlg.oncancel=e=>{e.preventDefault();fim(null)};
+    document.body.append(dlg);
+    if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+    dlg.scrollTop=0;
+  });
+}
+
 function distanciaMetros(lat1,lng1,lat2,lng2){
   if([lat1,lng1,lat2,lng2].some(v=>v==null||v===''))return null;
   lat1=Number(lat1);lng1=Number(lng1);lat2=Number(lat2);lng2=Number(lng2);
@@ -1989,6 +2110,13 @@ function classificarGpsLancamento(x,cocho){
 function renderLancamentos(rows,target,ctx){
   ctx=ctx||{cochos:[],produtos:[],usuarios:[]};
   var cochos=mapaPorId(ctx.cochos), produtos=mapaPorId(ctx.produtos), usuarios=mapaPorId(ctx.usuarios);
+  if(target==='lanTable'){
+    setHTML(target,rows.slice(0,5).map(x=>{
+      const c=cochos[x.cocho_id],p=produtos[x.produto_id];
+      const data=x.data_hora_brasilia||new Date(x.created_at).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'});
+      return '<div class="itemRec"><div class="linhaRec"><b>'+esc(c?.nome_cocho||'Cocho')+'</b><strong>'+vgNum(x.quantidade_kg,3)+' kg</strong></div><small>'+esc(p?.nome_produto||'Produto')+' · '+esc(data)+'</small>'+(pendenteCampo(c)?'<span>Provisório · '+esc(c.codigo_cocho||'A confirmar')+'</span>':'')+'</div>';
+    }).join('')||'<p>Nenhum lançamento recebido.</p>');return;
+  }
   var h='<table><tr><th>Data</th><th>Cocho</th><th>Produto</th><th>Operador</th><th>Kg</th><th>GPS</th><th>Distância</th><th>Status raio</th><th>Operação</th><th>Obs</th></tr>';
   rows.forEach(function(x){
     var c=cochos[x.cocho_id], p=produtos[x.produto_id], u=usuarios[x.usuario_id];
@@ -2627,10 +2755,10 @@ function cmSalvarEdicao(btn){if(pendenteCampo(_cmSelecionado)&&$('cm_status').va
   }
   if(!Object.keys(d).length)return avisoGPS('cmMsg','Nenhuma alteração para salvar.');
   d.updated_at=new Date().toISOString();
-  var motivo=($('cm_motivo')&&$('cm_motivo').value)||'Edição Central V9.4.0';btnLock(btn,'Salvando...');let atualizacao=getClient().from('cochos').update(d).eq('id',alvo.id).eq('propriedade_id',session.propriedade.id);
+  var motivo=($('cm_motivo')&&$('cm_motivo').value)||'Edição Central V9.5.0';btnLock(btn,'Salvando...');let atualizacao=getClient().from('cochos').update(d).eq('id',alvo.id).eq('propriedade_id',session.propriedade.id);
   if(alvo.updated_at)atualizacao=atualizacao.eq('updated_at',alvo.updated_at);
   atualizacao.select('id').single().then(function(r){if(r.error)throw r.error;removerPonto();avisoGPS('cmMsg','Cocho atualizado.');cmSetDiag('cmFichaOut',{ok:true,mensagem:'Cocho atualizado.',motivo:motivo,antes:_cmSelecionado,depois:d});cmCarregarTudo();}).catch(function(e){avisoGPS("cmMsg","Não foi possível salvar. Atualize os cochos e confira a ficha.",true);cmSetDiag('cmFichaOut',{ok:false,erro:String(e.message||e)});}).finally(function(){btnUnlock(btn);});}
-function cmArquivarSelecionado(btn){if(!_cmSelecionado){cmSetDiag('cmFichaOut',{ok:false,erro:'SELECIONE_COCHO'});return;}if(!confirm('Arquivar/inativar este cocho? O histórico não será apagado.'))return;btnLock(btn,'Arquivando...');getClient().from('cochos').update({status_cocho:'DUPLICADO_ARQUIVADO',observacoes:(($('cm_obs')&&$('cm_obs').value)||'')+' | Arquivado V9.4.0: '+(($('cm_motivo')&&$('cm_motivo').value)||'sem motivo')}).eq('id',_cmSelecionado.id).then(function(r){if(r.error)throw r.error;cmSetDiag('cmFichaOut',{ok:true,mensagem:'Cocho arquivado sem apagar histórico.'});cmCarregarTudo();}).catch(function(e){cmSetDiag('cmFichaOut',{ok:false,erro:String(e.message||e)});}).finally(function(){btnUnlock(btn);});}
+function cmArquivarSelecionado(btn){if(!_cmSelecionado){cmSetDiag('cmFichaOut',{ok:false,erro:'SELECIONE_COCHO'});return;}if(!confirm('Arquivar/inativar este cocho? O histórico não será apagado.'))return;btnLock(btn,'Arquivando...');getClient().from('cochos').update({status_cocho:'DUPLICADO_ARQUIVADO',observacoes:(($('cm_obs')&&$('cm_obs').value)||'')+' | Arquivado V9.5.0: '+(($('cm_motivo')&&$('cm_motivo').value)||'sem motivo')}).eq('id',_cmSelecionado.id).then(function(r){if(r.error)throw r.error;cmSetDiag('cmFichaOut',{ok:true,mensagem:'Cocho arquivado sem apagar histórico.'});cmCarregarTudo();}).catch(function(e){cmSetDiag('cmFichaOut',{ok:false,erro:String(e.message||e)});}).finally(function(){btnUnlock(btn);});}
 function cmReativarSelecionado(btn){if(pendenteCampo(_cmSelecionado)){showTab('cochosprov');return;}if(!_cmSelecionado){cmSetDiag('cmFichaOut',{ok:false,erro:'SELECIONE_COCHO'});return;}btnLock(btn,'Reativando...');getClient().from('cochos').update({status_cocho:'ATIVO'}).eq('id',_cmSelecionado.id).then(function(r){if(r.error)throw r.error;cmSetDiag('cmFichaOut',{ok:true,mensagem:'Cocho reativado.'});cmCarregarTudo();}).catch(function(e){cmSetDiag('cmFichaOut',{ok:false,erro:String(e.message||e)});}).finally(function(){btnUnlock(btn);});}
 function cmMarcarPrincipal(){if(!_cmSelecionado){cmSetDiag('cmFichaOut',{ok:false,erro:'SELECIONE_COCHO'});return;}setVal('mm_keep_id',_cmSelecionado.id);cmSetDiag('cmFichaOut',{ok:true,mensagem:'Marcado como principal para mesclagem.',id:_cmSelecionado.id});}
 function cmMarcarDuplicado(){if(!_cmSelecionado){cmSetDiag('cmFichaOut',{ok:false,erro:'SELECIONE_COCHO'});return;}adicionarDuplicadoManual(_cmSelecionado.id);cmSetDiag('cmFichaOut',{ok:true,mensagem:'Marcado como duplicado para mesclagem.',id:_cmSelecionado.id});}
