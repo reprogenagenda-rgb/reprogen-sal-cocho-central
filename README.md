@@ -1,4 +1,8 @@
-# Cocho Central 9.2.0
+# Cocho Central 9.3.0
+
+[Manual da Central e do Campo](downloads/Manual-Cocho-9.3.pdf)
+
+No APK Android 9 ou superior, ative a digital no login em aparelho pessoal compatível. Bloquear mantém a entrada biométrica. Sair remove o acesso salvo. No Início, confira os cochos sem registro recente e os cadastros provisórios.
 
 As telas de trabalho exibem avisos curtos. Os diagnósticos técnicos ficam em Gestão → Suporte.
 
@@ -23,7 +27,7 @@ Em Mapa, use Localizar por coordenadas. Digite latitude e longitude em graus dec
 
 ## Android
 
-[Baixar CochoCentral-9.2.0.apk](https://raw.githubusercontent.com/reprogenagenda-rgb/reprogen-sal-cocho-central/main/downloads/CochoCentral-9.2.0.apk) · [Ver SHA-256](downloads/CochoCentral-9.2.0.apk.sha256)
+[Baixar CochoCentral-9.3.0.apk](https://raw.githubusercontent.com/reprogenagenda-rgb/reprogen-sal-cocho-central/main/downloads/CochoCentral-9.3.0.apk) · [Ver SHA-256](downloads/CochoCentral-9.3.0.apk.sha256)
 
 Android 8 ou mais recente, com WebView atualizado. Abra o APK baixado e confirme a instalação. Entre com internet no primeiro acesso e permita a localização durante o uso. A versão Android possui armazenamento separado da versão web. Envie os lançamentos pendentes no navegador antes de mudar de versão.
 

@@ -17,6 +17,7 @@ public final class CochoActivity extends Activity {
     private static final String HOME = "https://" + HOST + "/index.html";
     private static final int GPS = 10, OPEN = 11, SAVE = 12;
     private WebView web;
+    private Biometria biometria;
     private GeolocationPermissions.Callback location;
     private String origin;
     private ValueCallback<Uri[]> picker;
@@ -57,6 +58,10 @@ public final class CochoActivity extends Activity {
         settings.setAllowContentAccess(false);
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         settings.setUserAgentString(settings.getUserAgentString()+" ReprogenCocho/"+getPackageName());
+        if(android.os.Build.VERSION.SDK_INT>=28){
+            biometria=new Biometria(this,web);
+            web.addJavascriptInterface(biometria,"CentralSegura");
+        }
         web.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest req) {
                 return !local(req.getUrl());
@@ -138,6 +143,7 @@ public final class CochoActivity extends Activity {
     }
     @Override protected void onDestroy() {
         if (picker!=null) picker.onReceiveValue(null);
+        if(biometria!=null)biometria.cancelar();
         web.destroy();
         super.onDestroy();
     }

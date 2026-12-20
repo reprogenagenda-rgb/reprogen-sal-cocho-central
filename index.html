@@ -151,6 +151,12 @@ button.ampliarMapa:focus-visible{outline:3px solid #efae31}
 #instalarPC{color:#103f33;background:#fff;border:1px solid #c8e9d2;padding:9px 14px;margin:0;font-size:14px}
 #comoInstalar{background:#eef8f1;color:#133f30;border-radius:10px;padding:12px;margin-top:8px;font-size:15px}
 @media(display-mode:standalone){#instalarPC,#comoInstalar{display:none}}
+#vgCochos .pendLinha{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid #dde7df;padding:12px 0}
+#vgCochos .pendLinha div{flex:1 1 150px;overflow-wrap:anywhere}
+#vgCochos small{display:block;color:#4b6257;margin-top:5px;font-size:14px}
+#vgCochos button{min-height:44px;font-size:14px;margin:0}
+#vgCochos .atencao{padding:12px 14px;background:#fff3d8;border-radius:12px;color:#784307;margin:10px 0}
+#vgCochos summary{padding:14px 0;font-weight:700;cursor:pointer}
 </style>
 <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
 <script src="./vendor/leaflet/leaflet.js"></script>
@@ -202,11 +208,13 @@ nav .tab.active{background:#124c3e;color:white}nav .active svg{color:#d6ef94}
 
 <div id="view-painel" class="view">
 <div class="card" id="acesso"><h2>Entrar na Central</h2>
+<div id="bioMenu" hidden><button id="bioEntrar">Entrar com digital</button><button class="gray" id="bioExcluir">Remover acesso salvo</button><p class="small">Entrar com chave, usuário e PIN remove a digital salva após o login.</p></div>
 <div class="grid">
 <div class="col-6"><label>Chave da fazenda</label><input id="login_chave"></div>
 <div class="col-3"><label>Usuário</label><input autocomplete="username" id="login_usuario"></div>
 <div class="col-3"><label>PIN</label><input id="login_pin" type="password" inputmode="numeric" autocomplete="current-password"></div></div>
-<button onclick="validarLogin(this)">Entrar</button>
+<div id="bioOpcao" hidden><label style="display:flex;align-items:center;gap:10px"><input type="checkbox" style="width:22px;height:22px" id="bioAtivar">Ativar entrada por digital neste aparelho</label><p class="small">Use apenas em celular pessoal. A Central protege os dados de acesso no aparelho. Qualquer biometria compatível cadastrada nele pode entrar. É preciso internet.</p></div>
+<button id="entrarCentral" onclick="validarLogin(this)">Entrar</button>
 <details id="novaFicha" style="margin:18px 0;padding:16px;border-radius:16px;background:#eff7f1;border:1px solid #bad8c9">
 <summary style="cursor:pointer;color:#124c38;font-weight:800;font-size:18px">Cadastrar nova fazenda</summary>
 <p>Use seu convite privado para criar uma fazenda independente. Para editar uma fazenda existente, entre com a chave dela.</p>
@@ -230,6 +238,7 @@ nav .tab.active{background:#124c3e;color:white}nav .active svg{color:#d6ef94}
 <div class="vg-cab"><div><h2>Visão geral da fazenda</h2><div class="small" id="vgStatus" role="status">Carregando…</div></div>
 <div class="vg-periodo" role="group" aria-label="Período"><button type="button" data-dias="7">7 dias</button><button type="button" data-dias="30">30 dias</button><button type="button" data-dias="90">90 dias</button><button type="button" class="vg-atualizar" onclick="carregarVisao()" aria-label="Atualizar visão geral">↻</button></div></div>
 <div class="vg-tiles" id="vgTiles"></div>
+<section class="vg-bloco" aria-labelledby="tituloAviso"><h3 id="tituloAviso">Cochos para conferir</h3><div id="vgCochos" role="status"></div></section>
 <section class="vg-bloco"><div class="vg-titulo"><h3>Sal colocado por dia</h3><span class="small">kg por dia, horário de Brasília</span></div>
 <div class="vg-grafico" id="vgGrafico"></div><div class="vg-tip" id="vgTip" role="tooltip" hidden></div>
 <details class="vg-tabela"><summary>Ver como tabela</summary><div id="vgTabela" class="tablewrap"></div></details></section>
@@ -239,7 +248,7 @@ nav .tab.active{background:#124c3e;color:white}nav .active svg{color:#d6ef94}
 <div id="vgLotes"></div><p class="small">Sal mineral costuma ficar entre 60 e 120 g/cab/dia. Ajuste a faixa para proteinado ou ração.</p></section>
 <section class="vg-bloco"><div class="vg-titulo"><h3>Estoque e autonomia</h3><span class="small">no ritmo do período</span></div><div id="vgEstoque"></div></section>
 </div>
-<section class="vg-bloco"><div class="vg-titulo"><h3>Cochos sem abastecimento</h3><span class="small">há mais de 7 dias</span></div><div id="vgCochos"></div></section>
+
 </div><div class="card" id="diaCard">
 <div class="linhaDia"><h2>Abastecimentos do dia</h2>
 <div><input type="date" aria-label="Dia dos lançamentos" id="diaFiltro" onchange="carregarDia()">
@@ -410,7 +419,7 @@ nav .tab.active{background:#124c3e;color:white}nav .active svg{color:#d6ef94}
       <div><label>Largura da boca (m) opcional</label><input id="cm_largura" type="number" step="0.01"></div>
       <div><label>Foto URL/base64 opcional</label><input id="cm_foto"></div>
       <div class="col-12"><label>Observações</label><input id="cm_obs"></div>
-      <div class="col-12"><label>Motivo da alteração/arquivamento</label><input id="cm_motivo" value="Ajuste pela Central V9.2.0"></div>
+      <div class="col-12"><label>Motivo da alteração/arquivamento</label><input id="cm_motivo" value="Ajuste pela Central V9.3.0"></div>
     </div>
     <div class="fichaActions">
       <div class="xyHint" id="cmMsg" role="status"></div><button id="cmVer" class="blue">Conferir posição no mapa</button><button class="green" onclick="cmSalvarEdicao(this)">Salvar edição</button>
@@ -673,15 +682,38 @@ nav .tab.active{background:#124c3e;color:white}nav .active svg{color:#d6ef94}
 <div id="view-campo" class="view hidden"><div class="card"><h2>Base manual do Campo</h2><p class="small">Mostra o que o App Campo deverá baixar antes do serviço para funcionar offline.</p><div class="sessionbar"><b>Propriedade ativa:</b> <span id="campoPropAtiva">-</span><br><b>Chave:</b> <span id="campoChave">-</span><br><b>Última atualização:</b> <span id="campoAtualizacao">-</span></div><div class="kpirow"><div class="kpi"><b id="bcUsuarios">0</b><br><span class="small">Usuários</span></div><div class="kpi"><b id="bcProdutos">0</b><br><span class="small">Produtos</span></div><div class="kpi"><b id="bcLotes">0</b><br><span class="small">Lotes</span></div><div class="kpi"><b id="bcCochos">0</b><br><span class="small">Cochos</span></div><div class="kpi"><b id="bcAreas">0</b><br><span class="small">Áreas</span></div><div class="kpi"><b id="bcStatus">-</b><br><span class="small">Status</span></div></div><button class="blue" onclick="montarBaseCampo(this)">Montar Base Campo</button><button onclick="baixarBaseCampo()">Baixar JSON da Base</button><button class="gray" onclick="limparBaseCampo()">Limpar Base Local</button><pre id="campoOut">Monte a base depois de ativar uma propriedade.</pre></div></div>
 
 <div id="view-diagnostico" class="view hidden"><div class="card"><h2>Diagnóstico</h2><button class="blue" onclick="testSupabase(this)">Testar conexão</button><button onclick="diagnostico()">Diagnóstico completo</button><button class="gray" onclick="downloadLocalState()">Baixar estado local</button><pre id="diagOut">Sem diagnóstico.</pre></div></div>
-<div class="footer">Cocho Central 9.2.0 · Reprogen</div>
+<div class="footer">Cocho Central 9.3.0 · Reprogen</div>
 </main>
 <script>
 (function(){
 'use strict';
-var APP_VERSION='APP COCHO CENTRAL V9.2.0 SUPABASE — BOTÕES FIX';
+var APP_VERSION='APP COCHO CENTRAL V9.3.0 SUPABASE — BOTÕES FIX';
 var DEFAULT_URL='https://wxnsyozjiosbdwxpodbf.supabase.co';
 var LS_CFG='APP_COCHO_SUPABASE_CFG_V1';
 var LS_SESSION='APP_COCHO_SUPABASE_SESSION_V1';
+const bio=window.CentralSegura;
+const dadosSessao=bio?.ativo()?sessionStorage:localStorage;
+if(bio?.ativo()){
+  localStorage.removeItem(LS_SESSION+'_token');localStorage.removeItem(LS_SESSION);
+  $('bioMenu').hidden=false;
+}else if(bio)$('bioOpcao').hidden=false;
+let respostaBio=null;
+window.retornoBiometria=valor=>{const responder=respostaBio;respostaBio=null;if(responder)responder(valor);};
+function solicitarBio(valor){
+  if(respostaBio)return Promise.resolve('');
+  return new Promise(resolve=>{respostaBio=resolve;bio.usar(valor);});
+}
+$('bioExcluir').onclick=()=>{
+  if(respostaBio||!confirm('Remover a entrada por digital deste aparelho? Você precisará do PIN.'))return;
+  bio.esquecer();location.reload();
+};
+$('bioEntrar').onclick=async()=>{
+  if(respostaBio)return;
+  const valor=await solicitarBio('');
+  if(!valor)return setOut('loginOut','Digital não confirmada. Tente novamente ou use o PIN.');
+  await validarLogin($('bioEntrar'),JSON.parse(valor));
+};
+
 var BASE_CAMPO_LS='APP_COCHO_BASE_CAMPO_V1';
 var sbClient=null;
 var session={propriedade:null,usuario:null};
@@ -739,7 +771,7 @@ function getClient(){
   var c=cfg(),url=c.url,key=c.key;
   if(!url||!key){throw new Error('CONFIG_SUPABASE_OBRIGATORIA');}
   if(!window.supabase){throw new Error('BIBLIOTECA_SUPABASE_NAO_CARREGOU');}
-  if(!sbClient||sbClient._u!==url||sbClient._k!==key){var token=localStorage.getItem(LS_SESSION+'_token');
+  if(!sbClient||sbClient._u!==url||sbClient._k!==key){var token=dadosSessao.getItem(LS_SESSION+'_token');
     sbClient=window.supabase.createClient(url,key,{
       global:{headers:token?{'x-cocho-session':token}:{}},
       auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}
@@ -754,7 +786,7 @@ function updateBadges(){
     setTxt('sessBadge',session.propriedade.nome_fazenda||'Propriedade ativa');
     setTxt('u_prop_ativa',(session.propriedade.nome_fazenda||'-')+' | '+(session.propriedade.chave_fazenda||'-'));
     var _lab=(session.propriedade.nome_fazenda||'-')+' | '+(session.propriedade.chave_fazenda||'-'); setTxt('pr_prop_ativa',_lab); setTxt('l_prop_ativa',_lab); setTxt('c_prop_ativa',_lab);
-    setHTML('sessionCompact','<b>Sessão:</b> '+esc(session.propriedade.nome_fazenda)+' • <b>Chave:</b> '+esc(session.propriedade.chave_fazenda)+' <button class="gray" onclick="limparSessao()" style="padding:6px 9px;font-size:12px">Sair</button>');
+    setHTML('sessionCompact',(bio?.ativo()?'<button onclick="limparSessao(true)">Bloquear</button> <span>Digital ativa · Sair remove a digital</span><br>':'')+'<b>Sessão:</b> '+esc(session.propriedade.nome_fazenda)+' • <b>Chave:</b> '+esc(session.propriedade.chave_fazenda)+' <button class="gray" onclick="limparSessao()" style="padding:6px 9px;font-size:12px">Sair</button>');
   }else{
     setTxt('sessBadge','Sem propriedade ativa');
     setTxt('u_prop_ativa','-');
@@ -764,7 +796,7 @@ function updateBadges(){
   try{renderBaseCampo(JSON.parse(localStorage.getItem(BASE_CAMPO_LS)||'{}'));}catch(e){}
 }
 window.showTab=function(tab){
-  if(!session.usuario||!localStorage.getItem(LS_SESSION+'_token')||Date.parse(session.expira)<=Date.now())tab='painel';
+  if(!session.usuario||!dadosSessao.getItem(LS_SESSION+'_token')||Date.parse(session.expira)<=Date.now())tab='painel';
   var views=document.querySelectorAll('.view'),tabs=document.querySelectorAll('.tab'),i;
   for(i=0;i<views.length;i++){views[i].classList.add('hidden');}
   for(i=0;i<tabs.length;i++){tabs[i].classList.remove('active');}
@@ -961,7 +993,7 @@ window.salvarPropriedade=function(btn){
     return withTimeout(getClient().rpc('cocho_salvar_propriedade',{p_dados:d}),30000);
   }).then(function(r){
     if(r.error){throw r.error;}
-    var x=r.data;session.propriedade=Object.assign({},session.propriedade,{nome_fazenda:x.nome_fazenda});localStorage.setItem(LS_SESSION,JSON.stringify(session));
+    var x=r.data;session.propriedade=Object.assign({},session.propriedade,{nome_fazenda:x.nome_fazenda});dadosSessao.setItem(LS_SESSION,JSON.stringify(session));
     var pendente=JSON.stringify(v)!==JSON.stringify(pfValores());
     renderProps([x]);updateBadges();
     if(pendente){_pfOriginal=v;pfSujo();pfAviso('aviso','Dados enviados. Há novas alterações por salvar.');return;}
@@ -2424,28 +2456,37 @@ window.montarBaseCampo=function(btn){
 };
 window.baixarBaseCampo=function(){var raw=localStorage.getItem(BASE_CAMPO_LS);if(!raw){setOut('campoOut',{ok:false,erro:'BASE_CAMPO_NAO_MONTADA'});return;}var blob=new Blob([raw],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='base_campo_'+(((session.propriedade||{}).chave_fazenda)||'sem_fazenda')+'.json';a.click();};
 window.limparBaseCampo=function(){localStorage.removeItem(BASE_CAMPO_LS);renderBaseCampo({});setOut('campoOut',{ok:true,mensagem:'Base Campo local limpa.'});};
-window.validarLogin=async function(btn){
+window.validarLogin=async function(btn,salvo){
+  if(respostaBio)return;
   btnLock(btn,'Entrando...');
   try{
     var pin=$('login_pin').value.trim(),login=$('login_usuario').value.trim(),chave=$('login_chave').value.trim();
+    if(salvo)({pin,login,chave}=salvo);
     if(!pin||!login||!chave)throw new Error('Preencha chave da fazenda, usuário e PIN.');
     var r=await withTimeout(getClient().rpc('cocho_login',{p_chave:chave,p_login:login,p_pin:pin,p_central:true}),25000);
     if(r.error)throw r.error;
     if(!r.data||!r.data.token)throw new Error('Acesso não autorizado. Confira os dados e o perfil. Após 5 erros, aguarde 15 minutos.');
-    var anterior=localStorage.getItem(LS_SESSION+'_token');
+    var anterior=dadosSessao.getItem(LS_SESSION+'_token');
     if(anterior)await withTimeout(getClient().rpc('cocho_sair'),4000).catch(()=>{});
-    localStorage.setItem(LS_SESSION+'_token',r.data.token);
+    if(bio&&!salvo){
+      if(bio.ativo())bio.esquecer();
+      if($('bioAtivar').checked && await solicitarBio(JSON.stringify({chave,login,pin}))!=='ok')
+        alert('Digital não ativada. Você pode continuar com o PIN.');
+    }
+    const destino=bio?.ativo()?sessionStorage:localStorage;
+    destino.setItem(LS_SESSION+'_token',r.data.token);
     delete r.data.token;
     session=r.data;sbClient=null;
-    localStorage.setItem(LS_SESSION,JSON.stringify(session));
+    destino.setItem(LS_SESSION,JSON.stringify(session));
     setOut('loginOut','Conectado à fazenda '+session.propriedade.nome_fazenda);
     location.reload();
   }catch(e){setOut('loginOut',String(e.message||e));}
   finally{$('login_pin').value='';btnUnlock(btn);}
 };
-window.limparSessao=async function(){
+window.limparSessao=async function(bloquear){
+  if(bio?.ativo()&&!bloquear)bio.esquecer();
   try{await withTimeout(getClient().rpc('cocho_sair'),4000);}catch(e){}
-  localStorage.removeItem(LS_SESSION+'_token');localStorage.removeItem(LS_SESSION);
+  dadosSessao.removeItem(LS_SESSION+'_token');dadosSessao.removeItem(LS_SESSION);
   localStorage.removeItem(BASE_CAMPO_LS);
   location.reload();
 };
@@ -2666,10 +2707,10 @@ function cmSalvarEdicao(btn){if(!_cmSelecionado){avisoGPS('cmMsg','Selecione um 
   }
   if(!Object.keys(d).length)return avisoGPS('cmMsg','Nenhuma alteração para salvar.');
   d.updated_at=new Date().toISOString();
-  var motivo=($('cm_motivo')&&$('cm_motivo').value)||'Edição Central V9.2.0';btnLock(btn,'Salvando...');let atualizacao=getClient().from('cochos').update(d).eq('id',alvo.id).eq('propriedade_id',session.propriedade.id);
+  var motivo=($('cm_motivo')&&$('cm_motivo').value)||'Edição Central V9.3.0';btnLock(btn,'Salvando...');let atualizacao=getClient().from('cochos').update(d).eq('id',alvo.id).eq('propriedade_id',session.propriedade.id);
   if(alvo.updated_at)atualizacao=atualizacao.eq('updated_at',alvo.updated_at);
   atualizacao.select('id').single().then(function(r){if(r.error)throw r.error;removerPonto();avisoGPS('cmMsg','Cocho atualizado.');cmSetDiag('cmFichaOut',{ok:true,mensagem:'Cocho atualizado.',motivo:motivo,antes:_cmSelecionado,depois:d});cmCarregarTudo();}).catch(function(e){avisoGPS("cmMsg","Não foi possível salvar. Atualize os cochos e confira a ficha.",true);cmSetDiag('cmFichaOut',{ok:false,erro:String(e.message||e)});}).finally(function(){btnUnlock(btn);});}
-function cmArquivarSelecionado(btn){if(!_cmSelecionado){cmSetDiag('cmFichaOut',{ok:false,erro:'SELECIONE_COCHO'});return;}if(!confirm('Arquivar/inativar este cocho? O histórico não será apagado.'))return;btnLock(btn,'Arquivando...');getClient().from('cochos').update({status_cocho:'DUPLICADO_ARQUIVADO',observacoes:(($('cm_obs')&&$('cm_obs').value)||'')+' | Arquivado V9.2.0: '+(($('cm_motivo')&&$('cm_motivo').value)||'sem motivo')}).eq('id',_cmSelecionado.id).then(function(r){if(r.error)throw r.error;cmSetDiag('cmFichaOut',{ok:true,mensagem:'Cocho arquivado sem apagar histórico.'});cmCarregarTudo();}).catch(function(e){cmSetDiag('cmFichaOut',{ok:false,erro:String(e.message||e)});}).finally(function(){btnUnlock(btn);});}
+function cmArquivarSelecionado(btn){if(!_cmSelecionado){cmSetDiag('cmFichaOut',{ok:false,erro:'SELECIONE_COCHO'});return;}if(!confirm('Arquivar/inativar este cocho? O histórico não será apagado.'))return;btnLock(btn,'Arquivando...');getClient().from('cochos').update({status_cocho:'DUPLICADO_ARQUIVADO',observacoes:(($('cm_obs')&&$('cm_obs').value)||'')+' | Arquivado V9.3.0: '+(($('cm_motivo')&&$('cm_motivo').value)||'sem motivo')}).eq('id',_cmSelecionado.id).then(function(r){if(r.error)throw r.error;cmSetDiag('cmFichaOut',{ok:true,mensagem:'Cocho arquivado sem apagar histórico.'});cmCarregarTudo();}).catch(function(e){cmSetDiag('cmFichaOut',{ok:false,erro:String(e.message||e)});}).finally(function(){btnUnlock(btn);});}
 function cmReativarSelecionado(btn){if(!_cmSelecionado){cmSetDiag('cmFichaOut',{ok:false,erro:'SELECIONE_COCHO'});return;}btnLock(btn,'Reativando...');getClient().from('cochos').update({status_cocho:'ATIVO'}).eq('id',_cmSelecionado.id).then(function(r){if(r.error)throw r.error;cmSetDiag('cmFichaOut',{ok:true,mensagem:'Cocho reativado.'});cmCarregarTudo();}).catch(function(e){cmSetDiag('cmFichaOut',{ok:false,erro:String(e.message||e)});}).finally(function(){btnUnlock(btn);});}
 function cmMarcarPrincipal(){if(!_cmSelecionado){cmSetDiag('cmFichaOut',{ok:false,erro:'SELECIONE_COCHO'});return;}setVal('mm_keep_id',_cmSelecionado.id);cmSetDiag('cmFichaOut',{ok:true,mensagem:'Marcado como principal para mesclagem.',id:_cmSelecionado.id});}
 function cmMarcarDuplicado(){if(!_cmSelecionado){cmSetDiag('cmFichaOut',{ok:false,erro:'SELECIONE_COCHO'});return;}adicionarDuplicadoManual(_cmSelecionado.id);cmSetDiag('cmFichaOut',{ok:true,mensagem:'Marcado como duplicado para mesclagem.',id:_cmSelecionado.id});}
@@ -2689,7 +2730,7 @@ function vgSt(tipo,icone,txt){return '<span class="vg-st '+tipo+'"><span aria-hi
 window.carregarVisao=async function(){
   if(!session.propriedade||!session.propriedade.id||!$('visaoCard')){return;}
   var numero=++_vgConsulta,pid=session.propriedade.id,sb=getClient();
-  setTxt('vgStatus','Consultando a fazenda…');
+  _vgDados=null;setTxt('vgStatus','Consultando a fazenda…');setTxt('vgCochos','Consultando…');
   var desde=new Date(new Date(hojeISO()+'T00:00:00-03:00').getTime()-91*864e5).toISOString();
   try{
     var r=await withTimeout(Promise.all([
@@ -2704,7 +2745,7 @@ window.carregarVisao=async function(){
     if(r[0].count>(r[0].data||[]).length){throw Error('Consulta incompleta');}
     _vgDados={lanc:r[0].data||[],cochos:r[1].data||[],lotes:r[2].data||[],produtos:r[3].data||[],estoque:(r[4].data&&r[4].data.estoque)||[],cheio:false,em:new Date()};
     renderVisao();
-  }catch(e){if(numero===_vgConsulta){setTxt('vgStatus','Não foi possível carregar a visão geral. Confira a internet e toque em ↻.');}}
+  }catch(e){if(numero===_vgConsulta){_vgDados=null;setTxt('vgCochos','Sem atualização. Confira a conexão e tente novamente.');setTxt('vgStatus','Não foi possível carregar a visão geral. Confira a internet e toque em ↻.');}}
 };
 function renderVisao(){
   var D=_vgDados;if(!D){return;}
@@ -2714,9 +2755,10 @@ function renderVisao(){
   var porDia={},total=0,comGps=0,cochosAt={},porLote={},porProd={},ultimo={};
   dias.forEach(function(d){porDia[d]=0;});
   var cochoMap=mapaPorId(D.cochos),loteMap=mapaPorId(D.lotes);
+  const inicioAviso=vgListaDias(90)[0],fimAviso=hojeISO();
   D.lanc.forEach(function(x){
     var d=vgDiaBR(x),kg=Number(x.quantidade_kg||0);
-    if(x.cocho_id&&(!ultimo[x.cocho_id]||d>ultimo[x.cocho_id])){ultimo[x.cocho_id]=d;}
+    if(d&&d<=fimAviso&&d>=inicioAviso&&kg>0&&x.cocho_id&&(!ultimo[x.cocho_id]||d>ultimo[x.cocho_id])){ultimo[x.cocho_id]=d;}
     if(!(d in porDia)){return;}
     porDia[d]+=kg;total+=kg;
     if(x.gps_lat!=null&&x.gps_lng!=null){comGps++;}
@@ -2758,8 +2800,26 @@ function renderVisao(){
   // Cochos parados
   var limite=new Date(new Date(hojeISO()+'T12:00:00Z').getTime()-7*864e5).toISOString().slice(0,10);
   var parados=ativos.filter(function(c){return !ultimo[c.id]||ultimo[c.id]<limite;}).sort(function(a,b){return String(ultimo[a.id]||'').localeCompare(String(ultimo[b.id]||''));});
-  setHTML('vgCochos',parados.length?'<div class="vg-cochos">'+parados.slice(0,40).map(function(c){var u=ultimo[c.id];var d=u?Math.round((new Date(hojeISO()+'T12:00:00Z')-new Date(u+'T12:00:00Z'))/864e5):null;
-    return '<div class="vg-cocho"><b>'+esc(c.nome_cocho||c.codigo_cocho||'Cocho')+'</b><small>'+(d==null?'Sem abastecimento em 90 dias':'Último há '+d+' dias ('+vgCurta(u)+')')+'</small></div>';}).join('')+'</div>'+(parados.length>40?'<p class="small">E mais '+(parados.length-40)+' cochos.</p>':''):'<div class="vg-vazio">'+vgSt('ok','✓','Todos os cochos ativos foram abastecidos nos últimos 7 dias.')+'</div>');
+  const prov=D.cochos.filter(c=>String(c.status_cocho||c.status_cadastro||'').toUpperCase()==='PROVISORIO_PENDENTE_CONFIRMACAO');
+  const linha=c=>{
+    const u=ultimo[c.id], dias=u?Math.round((Date.parse(hojeISO())-Date.parse(u))/864e5):null;
+    const novo=!u && c.created_at && vgDiaBR(c)>=limite;
+    const motivo=u?'Último registro em '+u.split('-').reverse().join('/')+' · há '+dias+' dias':novo?'Cadastro recente · sem registro na consulta':'Sem registro nos últimos 90 dias';
+    return '<div class="pendLinha"><div><b>'+esc(c.nome_cocho||c.codigo_cocho||'Cocho')+'</b><small>'+motivo+'</small></div><button data-hist="'+esc(c.id)+'">Ver histórico</button></div>';
+  };
+  let painel=parados.length?'<div class="atencao"><b>'+parados.length+' de '+ativos.length+' ativos para conferir</b><small>Sem registro ou último abastecimento há mais de 7 dias. Confira o envio do Campo antes de lançar de novo.</small></div>'+parados.slice(0,3).map(linha).join(''):'<p>'+(ativos.length?'✓ Todos os cochos ativos têm registro há 7 dias ou menos.':'Nenhum cocho ativo cadastrado.')+'</p>';
+  if(parados.length>3)painel+='<details><summary>Ver mais '+(parados.length-3)+'</summary>'+parados.slice(3).map(linha).join('')+'</details>';
+  if(prov.length)painel+='<div class="pendLinha"><div><b>Cadastro provisório ('+prov.length+')</b><small>Confira o nome e a posição antes de confirmar.</small></div><button id="abrirProv">Revisar cadastros</button></div>';
+  setHTML('vgCochos',painel+'<small>Dados enviados à Central · regra fixa de 7 dias, independente do período do gráfico. O aviso não mede o sal restante.</small>');
+  if($('abrirProv'))$('abrirProv').onclick=()=>showTab('cochosprov');
+  $('vgCochos').querySelectorAll('[data-hist]').forEach(btn=>btn.onclick=()=>{
+    const c=cochoMap[btn.dataset.hist];
+    showTab('historico');
+    $('hist_cocho').replaceChildren(new Option(c.nome_cocho||'Cocho',c.id,true,true));
+    $('hist_ini').value='';$('hist_fim').value='';
+    consultarHistorico();
+    $('view-historico').scrollIntoView({block:'start'});
+  });
 }
 function vgGrafico(dias,porDia,media){
   var el=$('vgGrafico'),W=Math.max(300,el.clientWidth||600),H=240,m={t:14,r:12,b:26,l:46},iw=W-m.l-m.r,ih=H-m.t-m.b;
@@ -2793,7 +2853,7 @@ function vgGrafico(dias,porDia,media){
   };
   if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',ligar);}else{ligar();}
 })();
-function loadSession(){try{session=JSON.parse(localStorage.getItem(LS_SESSION)||'{}')||{};}catch(e){session={};}}
+function loadSession(){try{session=JSON.parse(dadosSessao.getItem(LS_SESSION)||'{}')||{};}catch(e){session={};}}
 Object.assign(window,{cmArquivarSelecionado,cmCarregarTudo,cmCentralizar,cmCentralizarSelecionado,cmMarcarDuplicado,cmMarcarPrincipal,cmReativarSelecionado,cmSalvarEdicao,cmSelecionar,cmVerHistoricoCocho,limparHigieneCochos,listarDuplicadosCochos,mesclarDuplicadosSelecionados,selecionarGrupoDuplicadoCocho});
 (function organizarSuporte(){
   const sec=document.createElement('div');sec.id='view-suporte';sec.className='view hidden';
@@ -2808,8 +2868,8 @@ Object.assign(window,{cmArquivarSelecionado,cmCarregarTudo,cmCentralizar,cmCentr
   $('kProps').closest('.card').hidden=true;
 })();
 loadConfig();loadSession();
-if(!localStorage.getItem(LS_SESSION+'_token')||!session.usuario||!(Date.parse(session.expira)>Date.now())){
-  session={};localStorage.removeItem(LS_SESSION);
+if(!dadosSessao.getItem(LS_SESSION+'_token')||!session.usuario||!(Date.parse(session.expira)>Date.now())){
+  session={};dadosSessao.removeItem(LS_SESSION);
   document.querySelector('nav').hidden=true;
   document.querySelectorAll('.tab:not([data-tab="painel"]),#view-painel>.card:not(#acesso)').forEach(el=>el.hidden=true);
 }else{
