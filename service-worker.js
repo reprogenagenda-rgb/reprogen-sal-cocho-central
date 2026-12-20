@@ -1,5 +1,5 @@
 const PREFIX='app-cocho-central-';
-const CACHE=PREFIX+'9.3.0';
+const CACHE=PREFIX+'9.4.0';
 const CORE=['./mapas.js','./vendor/fflate-0.8.2.js','./vendor/shpjs-6.2.0.js','./index.html','./manifest.json','./vendor/supabase-2.89.0.js','./icons/icon-192.png','./icons/icon-512.png','./vendor/leaflet/leaflet.js','./vendor/leaflet/leaflet.css','./vendor/leaflet/images/marker-icon.png','./vendor/leaflet/images/marker-shadow.png'];
 self.addEventListener('install',e=>e.waitUntil(
   caches.open(CACHE).then(cache=>cache.addAll(CORE.map(path=>new Request(path,{cache:'reload'})))).then(()=>self.skipWaiting())

@@ -157,6 +157,21 @@ button.ampliarMapa:focus-visible{outline:3px solid #efae31}
 #vgCochos button{min-height:44px;font-size:14px;margin:0}
 #vgCochos .atencao{padding:12px 14px;background:#fff3d8;border-radius:12px;color:#784307;margin:10px 0}
 #vgCochos summary{padding:14px 0;font-weight:700;cursor:pointer}
+#avisoNovo,.fichaNova{background:#fff6de;border:1px solid #eab45a;border-left:6px solid #c85a10;border-radius:16px;padding:16px;margin:0 0 16px;overflow-wrap:anywhere;color:#542e0e}
+#avisoNovo h2,.fichaNova h3{font-size:clamp(21px,3vw,27px);line-height:1.15;margin:7px 0;color:#672c08}
+#avisoNovo strong,.fichaNova strong{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:#92410a}
+#avisoNovo p,.fichaNova p{margin:8px 0;line-height:1.4}
+#avisoNovo button,.fichaNova button{min-height:52px;margin:9px 0 0;width:100%;font-size:17px;border-radius:12px}
+#avisoNovo button{background:#953e09;color:white}
+.fichaNova{background:white;color:#163c32}
+.fichaNova .entrega{background:#e7f5ee;border-radius:12px;padding:12px;margin:10px 0}
+.entrega b,.entrega small{display:block;line-height:1.4}
+.entrega b{font-size:18px}
+.fichaNova summary{cursor:pointer;padding:15px 0;font-weight:700}
+.fichaNova .possivel{padding:12px;border-radius:8px;background:#fff0ce;color:#733706}
+#provSucesso:not(:empty){margin:12px 0;padding:15px;background:#ddf4e7;color:#064936;border-radius:12px;font-weight:700}
+.fichaNova .error{font-weight:bold;color:#972c18}
+#avisoNovo,#view-cochosprov,.fichaNova{scroll-margin-top:145px}
 </style>
 <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
 <script src="./vendor/leaflet/leaflet.js"></script>
@@ -235,6 +250,7 @@ nav .tab.active{background:#124c3e;color:white}nav .active svg{color:#d6ef94}
 <div class="col-4"><label>Novo PIN</label><input id="adm_pin" type="password" inputmode="numeric" autocomplete="new-password"></div></div>
 <button onclick="ativarAdministrador(this)">Criar administrador</button></details>
 <p id="loginOut" role="status"></p></div><div class="card" id="visaoCard">
+<div id="avisoNovo" role="status" hidden></div>
 <div class="vg-cab"><div><h2>Visão geral da fazenda</h2><div class="small" id="vgStatus" role="status">Carregando…</div></div>
 <div class="vg-periodo" role="group" aria-label="Período"><button type="button" data-dias="7">7 dias</button><button type="button" data-dias="30">30 dias</button><button type="button" data-dias="90">90 dias</button><button type="button" class="vg-atualizar" onclick="carregarVisao()" aria-label="Atualizar visão geral">↻</button></div></div>
 <div class="vg-tiles" id="vgTiles"></div>
@@ -419,7 +435,7 @@ nav .tab.active{background:#124c3e;color:white}nav .active svg{color:#d6ef94}
       <div><label>Largura da boca (m) opcional</label><input id="cm_largura" type="number" step="0.01"></div>
       <div><label>Foto URL/base64 opcional</label><input id="cm_foto"></div>
       <div class="col-12"><label>Observações</label><input id="cm_obs"></div>
-      <div class="col-12"><label>Motivo da alteração/arquivamento</label><input id="cm_motivo" value="Ajuste pela Central V9.3.0"></div>
+      <div class="col-12"><label>Motivo da alteração/arquivamento</label><input id="cm_motivo" value="Ajuste pela Central V9.4.0"></div>
     </div>
     <div class="fichaActions">
       <div class="xyHint" id="cmMsg" role="status"></div><button id="cmVer" class="blue">Conferir posição no mapa</button><button class="green" onclick="cmSalvarEdicao(this)">Salvar edição</button>
@@ -518,21 +534,11 @@ nav .tab.active{background:#124c3e;color:white}nav .active svg{color:#d6ef94}
 </div>
 
 <div id="view-cochosprov" class="view hidden">
-<div class="card"><h2>Revisar cochos provisórios</h2><div class="okbox">Cochos provisórios vêm do Campo. A Central confirma como oficial, consolida duplicados por código/GPS e transfere todo o histórico para o cocho oficial.</div><button class="blue" onclick="listarCochosProvisorios(this)">Listar Provisórios</button><button onclick="limparEditorCochoProv()">Limpar editor</button><div class="xyHint retorno" role="status" id="provOut"></div></div>
-<div class="card tablewrap"><h3>Provisórios encontrados</h3><div id="provTable"></div></div>
-<div class="card"><h3>Revisar e confirmar</h3><div class="grid">
-<div class="col-6"><label>ID provisório</label><input id="prov_id" readonly></div>
-<div class="col-3"><label>Distância oficial próximo</label><input id="prov_dist" readonly></div>
-<div class="col-3"><label>Status revisão</label><input id="prov_status" readonly></div>
-<div class="col-6"><label>Nome oficial</label><input id="prov_nome_oficial" placeholder="COCHO PASTO 02"></div>
-<div class="col-3"><label>Código oficial</label><input id="prov_codigo_oficial" placeholder="CCH-02"></div>
-<div class="col-3"><label>Lote vinculado</label><select id="prov_lote_oficial"><option value="">Sem lote</option></select></div>
-<div class="col-3"><label>Latitude</label><input id="prov_lat" readonly></div>
-<div class="col-3"><label>Longitude</label><input id="prov_lng" readonly></div>
-<div class="col-3"><label>Precisão GPS</label><input id="prov_acc" readonly></div>
-<div class="col-3"><label>Raio aceito m</label><input id="prov_raio" type="number" value="50"></div>
-<div class="col-12"><label>Observação</label><input id="prov_obs_confirm" placeholder="confirmado pela Central"></div>
-</div><div class="okbox"><b>Importante:</b> ao confirmar, a Central mantém a seleção do provisório mesmo se a lista interna perder estado; busca novamente no Supabase quando necessário.</div><button class="blue" onclick="confirmarCochoProvisorio(this)">Confirmar/usar oficial + transferir histórico</button><button class="warn" onclick="marcarProvisorioDuplicado(this)">Marcar possível duplicado</button></div></div>
+<div class="card"><h2>Confirmar cochos novos</h2>
+<div id="provSucesso" role="status"></div><div id="provOut" role="status"></div>
+<button class="gray" id="provAtualizar" onclick="listarCochosProvisorios()">Atualizar lista</button>
+<button onclick="showTab('painel')">Voltar ao início</button></div>
+<div id="provTable"></div></div>
 
 <div id="view-lancamentos" class="view hidden">
   <div class="card">
@@ -682,12 +688,12 @@ nav .tab.active{background:#124c3e;color:white}nav .active svg{color:#d6ef94}
 <div id="view-campo" class="view hidden"><div class="card"><h2>Base manual do Campo</h2><p class="small">Mostra o que o App Campo deverá baixar antes do serviço para funcionar offline.</p><div class="sessionbar"><b>Propriedade ativa:</b> <span id="campoPropAtiva">-</span><br><b>Chave:</b> <span id="campoChave">-</span><br><b>Última atualização:</b> <span id="campoAtualizacao">-</span></div><div class="kpirow"><div class="kpi"><b id="bcUsuarios">0</b><br><span class="small">Usuários</span></div><div class="kpi"><b id="bcProdutos">0</b><br><span class="small">Produtos</span></div><div class="kpi"><b id="bcLotes">0</b><br><span class="small">Lotes</span></div><div class="kpi"><b id="bcCochos">0</b><br><span class="small">Cochos</span></div><div class="kpi"><b id="bcAreas">0</b><br><span class="small">Áreas</span></div><div class="kpi"><b id="bcStatus">-</b><br><span class="small">Status</span></div></div><button class="blue" onclick="montarBaseCampo(this)">Montar Base Campo</button><button onclick="baixarBaseCampo()">Baixar JSON da Base</button><button class="gray" onclick="limparBaseCampo()">Limpar Base Local</button><pre id="campoOut">Monte a base depois de ativar uma propriedade.</pre></div></div>
 
 <div id="view-diagnostico" class="view hidden"><div class="card"><h2>Diagnóstico</h2><button class="blue" onclick="testSupabase(this)">Testar conexão</button><button onclick="diagnostico()">Diagnóstico completo</button><button class="gray" onclick="downloadLocalState()">Baixar estado local</button><pre id="diagOut">Sem diagnóstico.</pre></div></div>
-<div class="footer">Cocho Central 9.3.0 · Reprogen</div>
+<div class="footer">Cocho Central 9.4.0 · Reprogen</div>
 </main>
 <script>
 (function(){
 'use strict';
-var APP_VERSION='APP COCHO CENTRAL V9.3.0 SUPABASE — BOTÕES FIX';
+var APP_VERSION='APP COCHO CENTRAL V9.4.0 SUPABASE — BOTÕES FIX';
 var DEFAULT_URL='https://wxnsyozjiosbdwxpodbf.supabase.co';
 var LS_CFG='APP_COCHO_SUPABASE_CFG_V1';
 var LS_SESSION='APP_COCHO_SUPABASE_SESSION_V1';
@@ -819,7 +825,6 @@ window.showTab=function(tab){
   if(tab==='cochos')listarCochos();
   if(tab==='propriedades'){listarPropriedades();pfPrepararMapa();}
   if(tab==='cochos'){listarLotesParaSelect();}
-  if(tab==='cochosprov'){carregarLotesConfirmacao();}
   if(tab==='estoque'){carregarSelectEstoque();atualizarEstoque();}
   if(tab==='painel'&&session.usuario){carregarDia();carregarVisao();}
   if(tab==='lancamentos'||tab==='historico'){carregarSelectsLancamento();}
@@ -1546,7 +1551,7 @@ function renderCochos(rows){
 
 
 
-var _provisoriosCentral=[];
+
 function setVal(id,v){var el=$(id);if(el){el.value=(v===null||v===undefined)?'':v;}}
 function isProvId(id){return String(id||'').indexOf('PROV-COCHO-')===0;}
 function snapProv(x){var s=x.cocho_provisorio_snapshot||{};if(typeof s==='string'){try{s=JSON.parse(s);}catch(e){s={};}}return s||{};}
@@ -1554,202 +1559,116 @@ function isProvLanc(x){return !!(x&&(x.cocho_provisorio===true||x.requer_confirm
 function gpsProv(x){var s=snapProv(x);return {lat:Number(s.gps_lat||x.gps_lat||0)||null,lng:Number(s.gps_lng||x.gps_lng||0)||null,acc:Number(s.gps_precisao_m||x.gps_precisao_m||0)||null};}
 function oficiais(cochos){return (cochos||[]).filter(ehCochoAtivo);}
 function oficialProximo(lat,lng,cochos){var best=null;oficiais(cochos).forEach(function(c){if(c.gps_lat==null||c.gps_lng==null)return;var d=distanciaMetros(lat,lng,c.gps_lat,c.gps_lng);if(d!==null&&(!best||d<best.dist))best={cocho:c,dist:d};});return best;}
-function carregarLotesConfirmacao(){if(!session.propriedade||!session.propriedade.id)return;getClient().from('lotes').select('*').eq('propriedade_id',session.propriedade.id).order('nome_lote',{ascending:true}).then(function(r){var h='<option value="">Sem lote</option>';(r.data||[]).forEach(function(l){h+='<option value="'+esc(l.id)+'">'+esc(l.nome_lote||l.nome||l.id)+'</option>';});setHTML('prov_lote_oficial',h);});}
-window.listarCochosProvisorios=function(btn){
-  if(!propRequired('provOut'))return;
-  btnLock(btn,'Listando...');
-  carregarLotesConfirmacao();
-  var sb=getClient(),pid=session.propriedade.id;
-  Promise.all([
-    todosEstoque('cochos',pid),
-    paginar(sb.from('lancamentos_cocho').select('*').eq('propriedade_id',pid).order('created_at',{ascending:false}))
-  ]).then(function(res){
-    if(res[0].error)throw res[0].error;
-    if(res[1].error)throw res[1].error;
-    var cochos=res[0].data||[],lanc=res[1].data||[],oficiaisArr=oficiais(cochos),mapLanc={};
-    lanc.forEach(function(x){if(!mapLanc[x.cocho_id])mapLanc[x.cocho_id]={lanc:0,kg:0,ultimo:x.created_at||x.data_hora_iso||''};mapLanc[x.cocho_id].lanc++;mapLanc[x.cocho_id].kg+=Number(x.quantidade_kg||0);});
-    var out=[];
-    cochos.forEach(function(c){
-      var tipo=String(c.tipo_cocho||'').toUpperCase(),st=String(c.status_cocho||c.status_cadastro||'').toUpperCase(),obs=String(c.observacoes||'').toUpperCase();
-      var ehProv=(tipo.indexOf('PROVISORIO')>=0||st.indexOf('PROVISORIO')>=0||obs.indexOf('PROVISORIO')>=0);
-      if(st!=='PROVISORIO_PENDENTE_CONFIRMACAO')return;
-      var prox=(c.gps_lat&&c.gps_lng)?oficialProximo(c.gps_lat,c.gps_lng,oficiaisArr):null,ml=mapLanc[c.id]||{lanc:0,kg:0,ultimo:c.created_at||''};
-      out.push({id:c.id,nome:c.nome_cocho||'COCHO PROVISÓRIO',codigo:c.codigo_cocho||'',lote_id:c.lote_id||'',lat:c.gps_lat||null,lng:c.gps_lng||null,acc:c.gps_precisao_m||null,lanc:ml.lanc,kg:ml.kg,ultimo:ml.ultimo,prox:prox,snap:c,cloud:true});
-    });
-    lanc.forEach(function(x){
-      if(!isProvLanc(x))return;
-      var sp=snapProv(x),id=sp.id||x.cocho_id||('PROV-LANC-'+x.id);
-      if(out.some(function(o){return String(o.id)===String(id);}))return;
-      var g=gpsProv(x),p=(g.lat&&g.lng)?oficialProximo(g.lat,g.lng,oficiaisArr):null;
-      out.push({id:id,nome:sp.nome_cocho||x.cocho_nome||'COCHO PROVISÓRIO',codigo:sp.codigo_cocho||'',lote_id:sp.lote_id||'',lat:g.lat,lng:g.lng,acc:g.acc,lanc:1,kg:Number(x.quantidade_kg||0),ultimo:x.created_at||x.data_hora_iso||'',prox:p,snap:sp,cloud:false});
-    });
-    out.sort(function(a,b){return String(b.ultimo||'').localeCompare(String(a.ultimo||''));});
-    _provisoriosCentral=out;renderProvCentral(out);
-    setOut('provOut',{ok:true,total_provisorios:out.length,origem:'cochos_cloud_com_fallback_lancamentos',provisorios:out.map(function(x){return {id:x.id,nome:x.nome,codigo:x.codigo,lancamentos:x.lanc,kg:x.kg,cloud:x.cloud,distancia_oficial_m:x.prox?Number(x.prox.dist.toFixed(1)):null};})});
-  }).catch(function(e){setOut('provOut',{ok:false,erro:String(e.message||e)});}).finally(function(){btnUnlock(btn);});
+function pendenteCampo(c){return String(c?.status_cocho||c?.status_cadastro||'').toUpperCase()==='PROVISORIO_PENDENTE_CONFIRMACAO';}
+function resumoEntrega(l,p){return esc(p[l.produto_id]?.nome_produto||'Produto não identificado')+' · '+vgNum(l.quantidade_kg,3)+' kg';}
+function atualizarNovo(prov,lanc,produtos){
+  const box=$('avisoNovo'),n=prov.length;
+  box.hidden=!n;
+  if(!n){box.replaceChildren();return;}
+  const primeiro=prov[0], itens=lanc.filter(l=>l.cocho_id===primeiro.id);
+  box.innerHTML='<strong>! Cadastro pendente</strong><h2>'+(n===1?'1 cocho novo para confirmar':n+' cochos novos para confirmar')+'</h2><p><b>'+esc(primeiro.nome_cocho||'Novo cocho')+'</b>'+
+    (itens.length?'<br>'+resumoEntrega(itens[0],mapaPorId(produtos))+(itens.length>1?' e mais '+(itens.length-1):''):'')+'</p><p>Confira o produto e o peso enviados pelo Campo.</p><button id="abrirProv">Revisar e confirmar</button>';
+  $('abrirProv').onclick=()=>{showTab('cochosprov');$('view-cochosprov').scrollIntoView({block:'start'});};
+}
+let rodadaProv=0,gravandoProv=false;
+window.listarCochosProvisorios=async function(){
+  if(gravandoProv||!propRequired('provOut'))return;
+  const rodada=++rodadaProv, pid=session.propriedade.id,sb=getClient();
+  $('provAtualizar').disabled=true;
+  $('provTable').replaceChildren();$('provSucesso').textContent='';
+  setTxt('provOut','Conferindo os envios do Campo…');
+  try{
+    const {data:cochos}=await todosEstoque('cochos',pid);
+    if(rodada!==rodadaProv)return;
+    const pend=cochos.filter(pendenteCampo);
+    if(!pend.length){atualizarNovo([],[],[]);setTxt('provOut','Nenhum cocho novo aguardando confirmação.');return;}
+    const grupos=[];
+    for(let i=0;i<pend.length;i+=30)grupos.push(paginar(sb.from('lancamentos_cocho').select('id,cocho_id,produto_id,quantidade_kg,data_hora_iso,data_hora,created_at').eq('propriedade_id',pid).in('cocho_id',pend.slice(i,i+30).map(c=>c.id)).order('created_at',{ascending:false})));
+    const [produtos,lotes,...partes]=await Promise.all([todosEstoque('produtos',pid),todosEstoque('lotes',pid),...grupos]);
+    if(rodada!==rodadaProv)return;
+    const lanc=partes.flatMap(g=>g.data),prod=mapaPorId(produtos.data);
+    atualizarNovo(pend,lanc,produtos.data);
+    const atv=oficiais(cochos);
+    pend.forEach(c=>fichaCampo(c,lanc.filter(l=>l.cocho_id===c.id),prod,lotes.data,atv));
+    contarPendencias();
+  }catch(e){if(rodada===rodadaProv)setTxt('provOut','Não foi possível carregar os envios. Confira a internet e atualize a lista.');}
+  finally{if(rodada===rodadaProv)$('provAtualizar').disabled=false;}
 };
-function renderProvCentral(rows){var h='<table><tr><th>Ação</th><th>Provisório</th><th>GPS</th><th>Lanç.</th><th>Kg</th><th>Oficial próximo</th><th>Status</th></tr>';rows.forEach(function(x,i){var prox=x.prox?(esc(x.prox.cocho.nome_cocho||'Cocho')+'<br>'+Number(x.prox.dist).toFixed(1)+' m'):'sem oficial próximo';var dupCodigo=rows.filter(function(y){return y.codigo&&x.codigo&&y.codigo===x.codigo;}).length;var st=dupCodigo>1?'DUPLICADO_MESMO_CODIGO':(x.prox&&x.prox.dist<=30?'POSSÍVEL_DUPLICADO_ATE_30M':(x.prox&&x.prox.dist<=50?'ATENÇÃO_ATE_50M':'PODE_CONFIRMAR'));h+='<tr><td><button onclick="selecionarProvisorioCentral('+i+')">Selecionar</button></td><td>'+esc(x.nome)+'<br><span class="small">'+esc(x.codigo||x.id)+'</span></td><td>'+esc(x.lat||'-')+', '+esc(x.lng||'-')+'</td><td>'+esc(x.lanc)+'</td><td>'+esc(fmt3(x.kg))+'</td><td>'+prox+'</td><td>'+esc(st)+'</td></tr>';});setHTML('provTable',h+'</table>');}
-window.selecionarProvisorioCentral=function(i){var x=_provisoriosCentral[i];if(!x)return;setVal('prov_id',x.id);setVal('prov_nome_oficial',String(x.nome||'').replace('PROVISÓRIO','').trim()||x.nome);setVal('prov_codigo_oficial','');setVal('prov_lat',x.lat||'');setVal('prov_lng',x.lng||'');setVal('prov_acc',x.acc||'');setVal('prov_raio',50);if($('prov_lote_oficial'))$('prov_lote_oficial').value=x.lote_id||'';setVal('prov_dist',x.prox?Number(x.prox.dist).toFixed(1)+' m':'-');setVal('prov_status',x.prox&&x.prox.dist<=30?'POSSÍVEL DUPLICADO':(x.prox&&x.prox.dist<=50?'ATENÇÃO':'OK PARA CONFIRMAR'));try{localStorage.setItem('cocho_provisorio_selecionado_id',x.id);}catch(e){}setOut('provOut',{ok:true,selecionado:x});};
-function provSelecionado(){
-  var id=$('prov_id')?$('prov_id').value.trim():'';
-  if(!id){return null;}
-  for(var i=0;i<_provisoriosCentral.length;i++){
-    if(String(_provisoriosCentral[i].id)===String(id)){return _provisoriosCentral[i];}
+function contarPendencias(){
+  const n=$('provTable').childElementCount;
+  setTxt('provOut',n===0?'Todos os novos cadastros foram conferidos.':n===1?'1 cadastro pendente':n+' cadastros pendentes');
+}
+function fichaCampo(c,itens,prod,lotes,atv){
+  const el=document.createElement('article');el.className='fichaNova';
+  const existeGps=c.gps_lat!=null&&c.gps_lng!=null;
+
+  const sugestao=String(c.nome_cocho||'').replace(/\bprovis[oó]rio\b/ig,'').trim()||c.nome_cocho||'';
+  const codigo='CCH-'+c.id.slice(0,8).toUpperCase();
+  const invalido=itens.some(l=>!prod[l.produto_id]||!(Number(l.quantidade_kg)>0));
+  el.innerHTML='<strong>Cocho provisório</strong><h3>'+esc(c.nome_cocho||'Novo cocho')+'</h3>'+
+    (itens.length?itens.map(l=>'<div class="entrega"><b>'+resumoEntrega(l,prod)+'</b><small>Recebido do Campo · '+esc(vgDiaBR(l).split('-').reverse().join('/'))+'</small></div>').join('')+'<p>O sal já foi descontado do estoque. Confirme sem lançar de novo.</p>':'<p class="possivel">Nenhum abastecimento recebido. A confirmação cadastra apenas o cocho.</p>')+
+    '<label>Nome do cocho<input name="nome" maxlength="120" value="'+esc(sugestao)+'"></label>'+
+    '<p class="small">'+(existeGps?'GPS · '+esc(c.gps_lat)+', '+esc(c.gps_lng):'Sem GPS. Confira a posição no mapa.')+'</p>'+
+    '<div class="possivel" hidden></div><details><summary>Ajustar lote, código e observação</summary><label>Lote<select name="lote"><option value="">Sem lote</option>'+lotes.map(l=>'<option value="'+esc(l.id)+'" '+(l.id===c.lote_id?'selected':'')+'>'+esc(l.nome_lote||l.nome||'Lote')+'</option>').join('')+'</select></label><label>Código<input name="codigo" value="'+esc(codigo)+'"></label><label>Raio em metros<input name="raio" type="number" min="1" value="'+esc(c.raio_aceito_m||50)+'"></label><label>Observação<input name="obs"></label></details>'+
+    '<div class="error" role="alert"></div><button class="confirmar"></button>';
+  $('provTable').append(el);
+  const q=s=>el.querySelector(s),botao=q('.confirmar'),aviso=q('div.possivel'),erro=q('.error');
+  const valor=n=>q('[name="'+n+'"]').value.trim();
+  let alvo=null;
+  function revisar(){
+    const perto=existeGps?oficialProximo(c.gps_lat,c.gps_lng,atv):null;
+    const mesmo=atv.find(a=>(valor('nome')&&normalizar(a.nome_cocho)===normalizar(valor('nome')))||(valor('codigo')&&String(a.codigo_cocho||'').toUpperCase()===valor('codigo').toUpperCase()));
+    alvo=mesmo||(perto&&perto.dist<=15?perto.cocho:null);
+    aviso.hidden=!alvo&&!(perto&&perto.dist<=50);
+    aviso.textContent=alvo?'Possível duplicidade. '+alvo.nome_cocho+(mesmo?' tem o mesmo nome ou código.':' fica a '+vgNum(perto.dist,1)+' m.')+' Confira antes de vincular.':aviso.hidden?'':'Próximo de '+perto.cocho.nome_cocho+' · '+vgNum(perto.dist,1)+' m. Confira a posição.';
+    botao.textContent=alvo?'Vincular ao cocho existente':itens.length?'Confirmar cocho e abastecimento':'Confirmar só o cocho';
   }
-  // Fallback: reconstrói provisório a partir dos campos da tela quando a lista interna perdeu estado.
-  return {
-    id:id,
-    nome:($('prov_nome_oficial')&&$('prov_nome_oficial').value)||'COCHO PROVISÓRIO',
-    codigo:'',
-    lote_id:($('prov_lote_oficial')&&$('prov_lote_oficial').value)||'',
-    lat:($('prov_lat')&&$('prov_lat').value)?Number($('prov_lat').value):null,
-    lng:($('prov_lng')&&$('prov_lng').value)?Number($('prov_lng').value):null,
-    acc:($('prov_acc')&&$('prov_acc').value)?Number($('prov_acc').value):null,
-    lanc:0,
-    kg:0,
-    prox:null,
-    snap:{id:id},
-    cloud:true,
-    reconstruido_da_tela:true
+  revisar();el.oninput=revisar;
+  if(invalido){botao.disabled=true;erro.textContent='Confira o produto e o peso antes de prosseguir. Atualize a lista.';}
+  botao.onclick=async()=>{
+    if(gravandoProv||invalido)return;
+    revisar();
+    const dados={nome:valor('nome'),codigo:valor('codigo')||codigo,raio:Number(valor('raio')),lote:valor('lote')||null,obs:valor('obs'),versao:c.updated_at||null};
+    if(!dados.nome||!(dados.raio>0)){erro.textContent='Confira o nome e o raio do cocho.';return;}
+    const destino=alvo;
+    if(destino&&!confirm('Vincular o histórico de '+c.nome_cocho+' a '+destino.nome_cocho+'? Nenhum cocho novo será criado.'))return;
+    const conferido=Object.fromEntries(itens.map(l=>[l.id,[l.produto_id,Number(l.quantidade_kg)]]));
+    gravandoProv=true;erro.textContent='';$('provAtualizar').disabled=true;
+    el.querySelectorAll('button,input,select').forEach(x=>x.disabled=true);
+    botao.textContent='Confirmando…';
+    try{
+      const r=await withTimeout(getClient().rpc('cocho_revisar_campo',{p_fazenda:session.propriedade.id,p_id:c.id,p_dados:dados,p_conferido:conferido,p_destino:destino?.id||null}),25000);
+      if(r.error||!r.data)throw r.error||Error();
+      if(!destino)atv.push({...c,nome_cocho:dados.nome,codigo_cocho:dados.codigo,status_cocho:'ATIVO'});
+      el.remove();$('provTable').querySelectorAll('.fichaNova').forEach(f=>f.oninput());contarPendencias();
+      setTxt('provSucesso',(destino?'Vinculado a '+destino.nome_cocho:dados.nome+' cadastrado.')+(itens.length?' Abastecimento conferido. Histórico preservado.':' Nenhum abastecimento lançado.'));
+      $('provSucesso').scrollIntoView({block:'center'});
+      $('avisoNovo').hidden=true;carregarVisao();
+    }catch(e){
+      erro.textContent=e.code==='23505'?'Nome ou código já cadastrado. Atualize a lista e confira o cocho existente.':/RECARREGUE|ENTREGAS_ALTERADAS/.test(e.message)?'O envio mudou ou já foi confirmado. Atualize a lista para conferir.':'Não foi possível confirmar. Confira a conexão, o GPS e atualize a lista.';
+    }finally{
+      el.querySelectorAll('button,input,select').forEach(x=>x.disabled=false);revisar();
+      gravandoProv=false;$('provAtualizar').disabled=false;
+    }
   };
 }
-window.confirmarCochoProvisorio=function(btn){
-  var x=provSelecionado();
-  if(!x){setOut('provOut',{ok:false,erro:'SELECIONE_PROVISORIO',orientacao:'Clique em Selecionar na tabela ou mantenha o ID provisório preenchido.'});return;}
-  var nome=$('prov_nome_oficial').value.trim();
-  if(!nome){setOut('provOut',{ok:false,erro:'NOME_OFICIAL_OBRIGATORIO'});return;}
-  btnLock(btn,'Consolidando...');
-  var sb=getClient();
-  var codigoOficial=$('prov_codigo_oficial').value.trim()||('CCH-'+Date.now().toString().slice(-5));
-
-  function completarProvisorioSelecionado(){
-    if(x.lat&&x.lng){return Promise.resolve(x);}
-    // Busca novamente no Supabase pelo UUID do provisório quando a tela perdeu a lista interna.
-    return sb.from('cochos').select('*').eq('id',x.id).limit(1).then(function(r){
-      if(r.error){throw r.error;}
-      if(!r.data||!r.data.length){throw new Error('PROVISORIO_NAO_ENCONTRADO_NO_SUPABASE');}
-      var c=r.data[0];
-      x.nome=c.nome_cocho||x.nome;
-      x.codigo=c.codigo_cocho||x.codigo||'';
-      x.lote_id=c.lote_id||x.lote_id||'';
-      x.lat=c.gps_lat?Number(c.gps_lat):x.lat;
-      x.lng=c.gps_lng?Number(c.gps_lng):x.lng;
-      x.acc=c.gps_precisao_m?Number(c.gps_precisao_m):x.acc;
-      x.snap=c;
-      x.cloud=true;
-      return x;
-    });
-  }
-
-  completarProvisorioSelecionado().then(function(xx){
-    x=xx;
-    if(!x.lat||!x.lng){throw new Error('GPS_PROVISORIO_AUSENTE');}
-
-  // Proximidade e códigos parecidos não autorizam mover outros históricos.
-  var familia=[x], idsCloud=[x.id];
-  if(!x.cloud)throw new Error('ATUALIZE_A_LISTA_DE_PROVISORIOS');
-
-  function buscarOuCriarOficial(){
-    // Regra profissional: cocho é ponto fixo. Não criar oficial se já existir oficial ativo com mesmo nome, código ou GPS até 15 m.
-    return sb.from('cochos').select('*')
-      .eq('propriedade_id',session.propriedade.id)
-      .eq('status_cocho','ATIVO')
-      .limit(5000)
-      .then(function(r){
-        if(r.error){throw r.error;}
-        var oficiais=(r.data||[]);
-        var alvoLat=Number(x.lat), alvoLng=Number(x.lng);
-
-        var porNomeCodigo=null;
-        for(var i=0;i<oficiais.length;i++){
-          var c=oficiais[i];
-          if(String(c.nome_cocho||'').toUpperCase()===String(nome).toUpperCase() || String(c.codigo_cocho||'').toUpperCase()===String(codigoOficial).toUpperCase()){
-            porNomeCodigo=c; break;
-          }
-        }
-        if(porNomeCodigo){if(!confirm('Vincular ao cocho existente '+porNomeCodigo.nome_cocho+' pelo nome ou código?'))throw new Error('VÍNCULO CANCELADO');return {oficial:porNomeCodigo,criado:false,alerta:'OFICIAL_EXISTENTE_NOME_CODIGO'};}
-
-        var porGps=null, menorDist=null;
-        for(var j=0;j<oficiais.length;j++){
-          var g=oficiais[j];
-          if(!g.gps_lat||!g.gps_lng){continue;}
-          var dGps=distanciaMetros(alvoLat,alvoLng,g.gps_lat,g.gps_lng);
-          if(dGps!==null && (menorDist===null || dGps<menorDist)){menorDist=dGps;porGps=g;}
-        }
-        if(porGps && menorDist!==null && menorDist<=15){
-          if(!confirm('Vincular ao cocho '+porGps.nome_cocho+' a '+menorDist.toFixed(1)+' m?'))throw new Error('VÍNCULO CANCELADO');
-          return {oficial:porGps,criado:false,alerta:'OFICIAL_EXISTENTE_GPS_ATE_15M',distancia_m:Number(menorDist.toFixed(1))};
-        }
-
-        var d={
-          propriedade_id:session.propriedade.id,
-          nome_cocho:nome,
-          codigo_cocho:codigoOficial,
-          tipo_cocho:'COCHO_SAL',
-          lote_id:$('prov_lote_oficial').value||null,
-          area_pasto:'',
-          gps_lat:alvoLat,
-          gps_lng:alvoLng,
-          gps_precisao_m:x.acc?Number(x.acc):null,
-          gps_data_hora:new Date().toISOString(),
-          responsavel_gps:'CENTRAL',
-          status_cocho:'ATIVO',
-          observacoes:($('prov_obs_confirm').value.trim()||'Confirmado e consolidado a partir de cocho provisório')+' | origem_provisoria='+x.id,
-          raio_aceito_m:Number($('prov_raio').value||50)
-        };
-        return sb.from('cochos').insert(d).select('*').single().then(function(ins){
-          if(ins.error){
-            var msg=String(ins.error.message||ins.error);
-            if(msg.indexOf('duplicate key')>=0 || msg.indexOf('ux_cochos_ativos_nome')>=0){
-              return sb.from('cochos').select('*')
-                .eq('propriedade_id',session.propriedade.id)
-                .eq('status_cocho','ATIVO')
-                .eq('nome_cocho',nome)
-                .limit(1)
-                .then(function(r2){
-                  if(r2.error){throw r2.error;}
-                  if(r2.data&&r2.data.length){return {oficial:r2.data[0],criado:false,alerta:'OFICIAL_EXISTENTE_USADO_APOS_DUPLICIDADE'};}
-                  throw ins.error;
-                });
-            }
-            throw ins.error;
-          }
-          return {oficial:ins.data,criado:true};
-        });
-      });
-  }
-
-  return buscarOuCriarOficial().then(function(ctx){
-    var oficial=ctx.oficial;
-    return sb.rpc('cocho_confirmar',{
-      p_fazenda:session.propriedade.id,p_origens:idsCloud,p_oficial:oficial.id
-    }).then(function(result){
-      if(result.error)throw result.error;
-      limparEditorCochoProv();
-      setOut('provOut',{
-        ok:true,
-        mensagem:ctx.criado?'Cocho oficial criado, provisório confirmado e histórico transferido.':'Cocho oficial existente usado, provisório confirmado e histórico transferido.',
-        alerta:ctx.alerta||null,
-        distancia_oficial_existente_m:ctx.distancia_m||null,
-        cocho_oficial:oficial,
-        cocho_oficial_criado:ctx.criado,
-        provisorio_origem:x.id,
-        familia_consolidada:familia.map(function(p){return {id:p.id,codigo:p.codigo,kg:p.kg,lancamentos:p.lanc,cloud:p.cloud};}),
-        provisores_cloud_confirmados:idsCloud.length
-      });
-      listarCochosProvisorios();
-      listarCochos();
-    });
-  }).catch(function(e){
-      throw e;
-    });
-  }).catch(function(e){
-    setOut('provOut',{ok:false,erro:String(e.message||e),orientacao:'A Central mantém a seleção pelo ID e busca o provisório no Supabase quando necessário. Se persistir, envie este erro.'});
-  }).finally(function(){btnUnlock(btn);});
-};
-window.marcarProvisorioDuplicado=function(btn){var x=provSelecionado();if(!x){setOut('provOut',{ok:false,erro:'SELECIONE_PROVISORIO'});return;}setOut('provOut',{ok:true,status:'MARCADO_COMO_POSSIVEL_DUPLICADO',provisorio:x.id,oficial_proximo:x.prox?{id:x.prox.cocho.id,nome:x.prox.cocho.nome_cocho,distancia_m:Number(x.prox.dist.toFixed(1))}:null});};
-window.limparEditorCochoProv=function(){['prov_id','prov_dist','prov_status','prov_nome_oficial','prov_codigo_oficial','prov_lat','prov_lng','prov_acc','prov_obs_confirm'].forEach(function(id){setVal(id,'');});if($('prov_lote_oficial'))$('prov_lote_oficial').value='';};
-
+let verificandoNovos=false;
+async function consultarNovos(){
+  if(verificandoNovos||document.hidden||!session.usuario||$('view-painel').classList.contains('hidden')||!$('acesso').hidden)return;
+  verificandoNovos=true;
+  const ciclo=_vgConsulta;
+  try{
+    const r=await withTimeout(getClient().from('cochos').select('id,nome_cocho').eq('propriedade_id',session.propriedade.id).eq('status_cocho','PROVISORIO_PENDENTE_CONFIRMACAO').order('id'),15000);
+    if(r.error)throw r.error;
+    if(ciclo!==_vgConsulta||$('view-painel').classList.contains('hidden'))return;
+    const antes=(_vgDados?.cochos||[]).filter(pendenteCampo);
+    if(!_vgDados||antes.length!==r.data.length||antes.some((c,i)=>r.data[i].id!==c.id))await carregarVisao();
+    else atualizarNovo(antes,_vgDados.lanc,_vgDados.produtos);
+  }catch(e){if(!$('avisoNovo').hidden)$('avisoNovo').querySelector('strong').textContent='Sem atualização · confira a conexão';}
+  finally{verificandoNovos=false;}
+}
+document.addEventListener('visibilitychange',consultarNovos);
+setInterval(consultarNovos,60000);
 
 var _gruposDuplicadosCochos=[];
 function ehProvisorioCocho(c){
@@ -2049,8 +1968,9 @@ function nomeProdutoObj(p){return p?((p.nome_produto||'')+(p.tipo_produto?' | '+
 function nomeUsuarioObj(u){return u?((u.nome_usuario||'')+(u.login_usuario?' | '+u.login_usuario:'')):'-';}
 function rad(n){return n*Math.PI/180;}
 function distanciaMetros(lat1,lng1,lat2,lng2){
+  if([lat1,lng1,lat2,lng2].some(v=>v==null||v===''))return null;
   lat1=Number(lat1);lng1=Number(lng1);lat2=Number(lat2);lng2=Number(lng2);
-  if(!lat1||!lng1||!lat2||!lng2){return null;}
+  if(![lat1,lng1,lat2,lng2].every(Number.isFinite)){return null;}
   var R=6371000;
   var dLat=rad(lat2-lat1), dLng=rad(lng2-lng1);
   var a=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(rad(lat1))*Math.cos(rad(lat2))*Math.sin(dLng/2)*Math.sin(dLng/2);
@@ -2694,7 +2614,7 @@ function cmSelecionar(id){var c=null;_cmData.forEach(function(x){if(String(x.id)
 }
 setVal('cm_tipo',c.tipo_cocho||'COCHO_SAL');setVal('cm_status',c.status_cocho||'ATIVO');setVal('cm_lote',c.lote_id||'');setVal('cm_raio',c.raio_aceito_m||50);setVal('cm_lat',c.gps_lat??'');setVal('cm_lng',c.gps_lng??'');setVal('cm_acc',c.gps_precisao_m||'');setVal('cm_comprimento',c.comprimento_m||'');setVal('cm_largura',c.largura_boca_m||'');setVal('cm_foto',c.foto_url||'');setVal('cm_obs',c.observacoes||'');setHTML('cmFichaResumo','<b>'+esc((c.nome_cocho||'')+' | '+(c.codigo_cocho||''))+'</b><br>Status: '+esc(c.status_cocho||'')+' · Tipo: '+esc(c.tipo_cocho||'')+'<br>GPS: '+esc(c.gps_lat||'')+', '+esc(c.gps_lng||''));fichaInicial=cmDadosFicha();cmSetDiag('cmFichaOut',{ok:true,selecionado:c});}
 function cmDadosFicha(){return {nome_cocho:($('cm_nome')&&$('cm_nome').value||'').trim(),codigo_cocho:($('cm_codigo')&&$('cm_codigo').value||'').trim(),tipo_cocho:($('cm_tipo')&&$('cm_tipo').value)||'COCHO_SAL',status_cocho:($('cm_status')&&$('cm_status').value)||'ATIVO',lote_id:($('cm_lote')&&$('cm_lote').value)||null,raio_aceito_m:Number(($('cm_raio')&&$('cm_raio').value)||50),comprimento_m:($('cm_comprimento')&&$('cm_comprimento').value)?Number($('cm_comprimento').value):null,largura_boca_m:($('cm_largura')&&$('cm_largura').value)?Number($('cm_largura').value):null,foto_url:($('cm_foto')&&$('cm_foto').value||'').trim(),observacoes:($('cm_obs')&&$('cm_obs').value||'').trim()};}
-function cmSalvarEdicao(btn){if(!_cmSelecionado){avisoGPS('cmMsg','Selecione um cocho no mapa ou na lista.',true);cmSetDiag('cmFichaOut',{ok:false,erro:'SELECIONE_COCHO'});return;}var d=cmDadosFicha();
+function cmSalvarEdicao(btn){if(pendenteCampo(_cmSelecionado)&&$('cm_status').value==='ATIVO'){showTab('cochosprov');return;}if(!_cmSelecionado){avisoGPS('cmMsg','Selecione um cocho no mapa ou na lista.',true);cmSetDiag('cmFichaOut',{ok:false,erro:'SELECIONE_COCHO'});return;}var d=cmDadosFicha();
   const alvo=_cmSelecionado;
   if(!d.nome_cocho)return avisoGPS('cmMsg','Informe o nome do cocho.',true);
   for(const key in d)if(fichaInicial&&d[key]===fichaInicial[key])delete d[key];
@@ -2707,11 +2627,11 @@ function cmSalvarEdicao(btn){if(!_cmSelecionado){avisoGPS('cmMsg','Selecione um 
   }
   if(!Object.keys(d).length)return avisoGPS('cmMsg','Nenhuma alteração para salvar.');
   d.updated_at=new Date().toISOString();
-  var motivo=($('cm_motivo')&&$('cm_motivo').value)||'Edição Central V9.3.0';btnLock(btn,'Salvando...');let atualizacao=getClient().from('cochos').update(d).eq('id',alvo.id).eq('propriedade_id',session.propriedade.id);
+  var motivo=($('cm_motivo')&&$('cm_motivo').value)||'Edição Central V9.4.0';btnLock(btn,'Salvando...');let atualizacao=getClient().from('cochos').update(d).eq('id',alvo.id).eq('propriedade_id',session.propriedade.id);
   if(alvo.updated_at)atualizacao=atualizacao.eq('updated_at',alvo.updated_at);
   atualizacao.select('id').single().then(function(r){if(r.error)throw r.error;removerPonto();avisoGPS('cmMsg','Cocho atualizado.');cmSetDiag('cmFichaOut',{ok:true,mensagem:'Cocho atualizado.',motivo:motivo,antes:_cmSelecionado,depois:d});cmCarregarTudo();}).catch(function(e){avisoGPS("cmMsg","Não foi possível salvar. Atualize os cochos e confira a ficha.",true);cmSetDiag('cmFichaOut',{ok:false,erro:String(e.message||e)});}).finally(function(){btnUnlock(btn);});}
-function cmArquivarSelecionado(btn){if(!_cmSelecionado){cmSetDiag('cmFichaOut',{ok:false,erro:'SELECIONE_COCHO'});return;}if(!confirm('Arquivar/inativar este cocho? O histórico não será apagado.'))return;btnLock(btn,'Arquivando...');getClient().from('cochos').update({status_cocho:'DUPLICADO_ARQUIVADO',observacoes:(($('cm_obs')&&$('cm_obs').value)||'')+' | Arquivado V9.3.0: '+(($('cm_motivo')&&$('cm_motivo').value)||'sem motivo')}).eq('id',_cmSelecionado.id).then(function(r){if(r.error)throw r.error;cmSetDiag('cmFichaOut',{ok:true,mensagem:'Cocho arquivado sem apagar histórico.'});cmCarregarTudo();}).catch(function(e){cmSetDiag('cmFichaOut',{ok:false,erro:String(e.message||e)});}).finally(function(){btnUnlock(btn);});}
-function cmReativarSelecionado(btn){if(!_cmSelecionado){cmSetDiag('cmFichaOut',{ok:false,erro:'SELECIONE_COCHO'});return;}btnLock(btn,'Reativando...');getClient().from('cochos').update({status_cocho:'ATIVO'}).eq('id',_cmSelecionado.id).then(function(r){if(r.error)throw r.error;cmSetDiag('cmFichaOut',{ok:true,mensagem:'Cocho reativado.'});cmCarregarTudo();}).catch(function(e){cmSetDiag('cmFichaOut',{ok:false,erro:String(e.message||e)});}).finally(function(){btnUnlock(btn);});}
+function cmArquivarSelecionado(btn){if(!_cmSelecionado){cmSetDiag('cmFichaOut',{ok:false,erro:'SELECIONE_COCHO'});return;}if(!confirm('Arquivar/inativar este cocho? O histórico não será apagado.'))return;btnLock(btn,'Arquivando...');getClient().from('cochos').update({status_cocho:'DUPLICADO_ARQUIVADO',observacoes:(($('cm_obs')&&$('cm_obs').value)||'')+' | Arquivado V9.4.0: '+(($('cm_motivo')&&$('cm_motivo').value)||'sem motivo')}).eq('id',_cmSelecionado.id).then(function(r){if(r.error)throw r.error;cmSetDiag('cmFichaOut',{ok:true,mensagem:'Cocho arquivado sem apagar histórico.'});cmCarregarTudo();}).catch(function(e){cmSetDiag('cmFichaOut',{ok:false,erro:String(e.message||e)});}).finally(function(){btnUnlock(btn);});}
+function cmReativarSelecionado(btn){if(pendenteCampo(_cmSelecionado)){showTab('cochosprov');return;}if(!_cmSelecionado){cmSetDiag('cmFichaOut',{ok:false,erro:'SELECIONE_COCHO'});return;}btnLock(btn,'Reativando...');getClient().from('cochos').update({status_cocho:'ATIVO'}).eq('id',_cmSelecionado.id).then(function(r){if(r.error)throw r.error;cmSetDiag('cmFichaOut',{ok:true,mensagem:'Cocho reativado.'});cmCarregarTudo();}).catch(function(e){cmSetDiag('cmFichaOut',{ok:false,erro:String(e.message||e)});}).finally(function(){btnUnlock(btn);});}
 function cmMarcarPrincipal(){if(!_cmSelecionado){cmSetDiag('cmFichaOut',{ok:false,erro:'SELECIONE_COCHO'});return;}setVal('mm_keep_id',_cmSelecionado.id);cmSetDiag('cmFichaOut',{ok:true,mensagem:'Marcado como principal para mesclagem.',id:_cmSelecionado.id});}
 function cmMarcarDuplicado(){if(!_cmSelecionado){cmSetDiag('cmFichaOut',{ok:false,erro:'SELECIONE_COCHO'});return;}adicionarDuplicadoManual(_cmSelecionado.id);cmSetDiag('cmFichaOut',{ok:true,mensagem:'Marcado como duplicado para mesclagem.',id:_cmSelecionado.id});}
 function cmCentralizar(){if(_cmMap&&_cmBounds){_cmMap.fitBounds(_cmBounds,{padding:[30,30]});setTimeout(function(){_cmMap.invalidateSize();},200);}}
@@ -2745,7 +2665,7 @@ window.carregarVisao=async function(){
     if(r[0].count>(r[0].data||[]).length){throw Error('Consulta incompleta');}
     _vgDados={lanc:r[0].data||[],cochos:r[1].data||[],lotes:r[2].data||[],produtos:r[3].data||[],estoque:(r[4].data&&r[4].data.estoque)||[],cheio:false,em:new Date()};
     renderVisao();
-  }catch(e){if(numero===_vgConsulta){_vgDados=null;setTxt('vgCochos','Sem atualização. Confira a conexão e tente novamente.');setTxt('vgStatus','Não foi possível carregar a visão geral. Confira a internet e toque em ↻.');}}
+  }catch(e){if(numero===_vgConsulta){_vgDados=null;if(!$('avisoNovo').hidden)$('avisoNovo').querySelector('strong').textContent='Sem atualização · confira a conexão';setTxt('vgCochos','Sem atualização. Confira a conexão e tente novamente.');setTxt('vgStatus','Não foi possível carregar a visão geral. Confira a internet e toque em ↻.');}}
 };
 function renderVisao(){
   var D=_vgDados;if(!D){return;}
@@ -2800,7 +2720,7 @@ function renderVisao(){
   // Cochos parados
   var limite=new Date(new Date(hojeISO()+'T12:00:00Z').getTime()-7*864e5).toISOString().slice(0,10);
   var parados=ativos.filter(function(c){return !ultimo[c.id]||ultimo[c.id]<limite;}).sort(function(a,b){return String(ultimo[a.id]||'').localeCompare(String(ultimo[b.id]||''));});
-  const prov=D.cochos.filter(c=>String(c.status_cocho||c.status_cadastro||'').toUpperCase()==='PROVISORIO_PENDENTE_CONFIRMACAO');
+  const prov=D.cochos.filter(pendenteCampo);
   const linha=c=>{
     const u=ultimo[c.id], dias=u?Math.round((Date.parse(hojeISO())-Date.parse(u))/864e5):null;
     const novo=!u && c.created_at && vgDiaBR(c)>=limite;
@@ -2809,9 +2729,9 @@ function renderVisao(){
   };
   let painel=parados.length?'<div class="atencao"><b>'+parados.length+' de '+ativos.length+' ativos para conferir</b><small>Sem registro ou último abastecimento há mais de 7 dias. Confira o envio do Campo antes de lançar de novo.</small></div>'+parados.slice(0,3).map(linha).join(''):'<p>'+(ativos.length?'✓ Todos os cochos ativos têm registro há 7 dias ou menos.':'Nenhum cocho ativo cadastrado.')+'</p>';
   if(parados.length>3)painel+='<details><summary>Ver mais '+(parados.length-3)+'</summary>'+parados.slice(3).map(linha).join('')+'</details>';
-  if(prov.length)painel+='<div class="pendLinha"><div><b>Cadastro provisório ('+prov.length+')</b><small>Confira o nome e a posição antes de confirmar.</small></div><button id="abrirProv">Revisar cadastros</button></div>';
+  atualizarNovo(prov,D.lanc,D.produtos);
   setHTML('vgCochos',painel+'<small>Dados enviados à Central · regra fixa de 7 dias, independente do período do gráfico. O aviso não mede o sal restante.</small>');
-  if($('abrirProv'))$('abrirProv').onclick=()=>showTab('cochosprov');
+
   $('vgCochos').querySelectorAll('[data-hist]').forEach(btn=>btn.onclick=()=>{
     const c=cochoMap[btn.dataset.hist];
     showTab('historico');
